@@ -1,0 +1,935 @@
+{
+  "schema_version": "capstone3.factory.v1",
+  "generated_at": "2026-12-28T16:33:21+08:00",
+  "source_dxf": "CAD_Models/R2_DataExtract_PathPlanning/factory_layout.dxf",
+  "dxf_version": "AC1024",
+  "units": "mm",
+  "coordinate_system": "DXF WCS: origin bottom-left, X right, Y up; mm in CAD, m also provided",
+  "layout": {
+    "x_min": 0.0,
+    "y_min": 0.0,
+    "x_max": 40000.0,
+    "y_max": 24000.0,
+    "width_mm": 40000.0,
+    "height_mm": 24000.0,
+    "width_m": 40.0,
+    "height_m": 24.0,
+    "area_m2": 960.0
+  },
+  "machines": [
+    {
+      "id": "CNC-01",
+      "type": "CNC",
+      "name": "CNC-01 CNC 加工中心",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "capabilities": [
+        "OP10",
+        "OP20"
+      ],
+      "center_mm": [
+        10500.0,
+        18500.0
+      ],
+      "center_m": [
+        10.5,
+        18.5
+      ],
+      "footprint_mm": {
+        "x_min": 8700.0,
+        "y_min": 17200.0,
+        "x_max": 12300.0,
+        "y_max": 19800.0,
+        "width": 3600.0,
+        "height": 2600.0,
+        "area_m2": 9.36
+      },
+      "polygon_mm": [
+        [
+          8700.0,
+          17200.0
+        ],
+        [
+          12300.0,
+          17200.0
+        ],
+        [
+          12300.0,
+          19800.0
+        ],
+        [
+          8700.0,
+          19800.0
+        ]
+      ],
+      "sensors": [
+        "S-CNC-01-T",
+        "S-CNC-01-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    },
+    {
+      "id": "CNC-02",
+      "type": "CNC",
+      "name": "CNC-02 CNC 加工中心",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "capabilities": [
+        "OP10",
+        "OP20"
+      ],
+      "center_mm": [
+        21500.0,
+        18500.0
+      ],
+      "center_m": [
+        21.5,
+        18.5
+      ],
+      "footprint_mm": {
+        "x_min": 19700.0,
+        "y_min": 17200.0,
+        "x_max": 23300.0,
+        "y_max": 19800.0,
+        "width": 3600.0,
+        "height": 2600.0,
+        "area_m2": 9.36
+      },
+      "polygon_mm": [
+        [
+          19700.0,
+          17200.0
+        ],
+        [
+          23300.0,
+          17200.0
+        ],
+        [
+          23300.0,
+          19800.0
+        ],
+        [
+          19700.0,
+          19800.0
+        ]
+      ],
+      "sensors": [
+        "S-CNC-02-T",
+        "S-CNC-02-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    },
+    {
+      "id": "CNC-03",
+      "type": "CNC",
+      "name": "CNC-03 CNC 加工中心",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "capabilities": [
+        "OP10",
+        "OP20"
+      ],
+      "center_mm": [
+        10500.0,
+        10500.0
+      ],
+      "center_m": [
+        10.5,
+        10.5
+      ],
+      "footprint_mm": {
+        "x_min": 8700.0,
+        "y_min": 9200.0,
+        "x_max": 12300.0,
+        "y_max": 11800.0,
+        "width": 3600.0,
+        "height": 2600.0,
+        "area_m2": 9.36
+      },
+      "polygon_mm": [
+        [
+          8700.0,
+          9200.0
+        ],
+        [
+          12300.0,
+          9200.0
+        ],
+        [
+          12300.0,
+          11800.0
+        ],
+        [
+          8700.0,
+          11800.0
+        ]
+      ],
+      "sensors": [
+        "S-CNC-03-T",
+        "S-CNC-03-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    },
+    {
+      "id": "CNC-04",
+      "type": "CNC",
+      "name": "CNC-04 CNC 加工中心",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "capabilities": [
+        "OP10",
+        "OP20"
+      ],
+      "center_mm": [
+        21500.0,
+        10500.0
+      ],
+      "center_m": [
+        21.5,
+        10.5
+      ],
+      "footprint_mm": {
+        "x_min": 19700.0,
+        "y_min": 9200.0,
+        "x_max": 23300.0,
+        "y_max": 11800.0,
+        "width": 3600.0,
+        "height": 2600.0,
+        "area_m2": 9.36
+      },
+      "polygon_mm": [
+        [
+          19700.0,
+          9200.0
+        ],
+        [
+          23300.0,
+          9200.0
+        ],
+        [
+          23300.0,
+          11800.0
+        ],
+        [
+          19700.0,
+          11800.0
+        ]
+      ],
+      "sensors": [
+        "S-CNC-04-T",
+        "S-CNC-04-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    }
+  ],
+  "inspection": [
+    {
+      "id": "CMM-01",
+      "type": "CMM",
+      "name": "CMM-01 三坐标质检站",
+      "layer": "INSPECTION",
+      "block": "CMM_STATION",
+      "capabilities": [
+        "OP30"
+      ],
+      "center_mm": [
+        10500.0,
+        5000.0
+      ],
+      "center_m": [
+        10.5,
+        5.0
+      ],
+      "footprint_mm": {
+        "x_min": 9200.0,
+        "y_min": 3900.0,
+        "x_max": 11800.0,
+        "y_max": 6100.0,
+        "width": 2600.0,
+        "height": 2200.0,
+        "area_m2": 5.72
+      },
+      "polygon_mm": [
+        [
+          9200.0,
+          3900.0
+        ],
+        [
+          11800.0,
+          3900.0
+        ],
+        [
+          11800.0,
+          6100.0
+        ],
+        [
+          9200.0,
+          6100.0
+        ]
+      ],
+      "sensors": [
+        "S-CMM-01-T",
+        "S-CMM-01-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    }
+  ],
+  "areas": {
+    "raw_buffer": {
+      "id": "RAW-BUF",
+      "type": "raw_buffer",
+      "name": "原料缓冲区",
+      "layer": "BUFFER",
+      "center_mm": [
+        4000.0,
+        19500.0
+      ],
+      "center_m": [
+        4.0,
+        19.5
+      ],
+      "footprint_mm": {
+        "x_min": 1500.0,
+        "y_min": 17000.0,
+        "x_max": 6500.0,
+        "y_max": 22000.0,
+        "width": 5000.0,
+        "height": 5000.0,
+        "area_m2": 25.0
+      },
+      "polygon_mm": [
+        [
+          1500.0,
+          17000.0
+        ],
+        [
+          6500.0,
+          17000.0
+        ],
+        [
+          6500.0,
+          22000.0
+        ],
+        [
+          1500.0,
+          22000.0
+        ]
+      ],
+      "sensors": [
+        "S-RAW-BUF-T"
+      ]
+    },
+    "conveyor": {
+      "id": "CONV-01",
+      "type": "conveyor",
+      "name": "成品输送带",
+      "layer": "CONVEYOR",
+      "center_mm": [
+        21500.0,
+        4300.0
+      ],
+      "center_m": [
+        21.5,
+        4.3
+      ],
+      "footprint_mm": {
+        "x_min": 14000.0,
+        "y_min": 3950.0,
+        "x_max": 29000.0,
+        "y_max": 4650.0,
+        "width": 15000.0,
+        "height": 700.0,
+        "area_m2": 10.5
+      },
+      "polygon_mm": [
+        [
+          14000.0,
+          3950.0
+        ],
+        [
+          29000.0,
+          3950.0
+        ],
+        [
+          29000.0,
+          4650.0
+        ],
+        [
+          14000.0,
+          4650.0
+        ]
+      ],
+      "sensors": []
+    },
+    "warehouse": {
+      "id": "WAREHOUSE",
+      "type": "warehouse",
+      "name": "成品仓储区",
+      "layer": "WAREHOUSE",
+      "center_mm": [
+        34000.0,
+        5250.0
+      ],
+      "center_m": [
+        34.0,
+        5.25
+      ],
+      "footprint_mm": {
+        "x_min": 29500.0,
+        "y_min": 2500.0,
+        "x_max": 38500.0,
+        "y_max": 8000.0,
+        "width": 9000.0,
+        "height": 5500.0,
+        "area_m2": 49.5
+      },
+      "polygon_mm": [
+        [
+          29500.0,
+          2500.0
+        ],
+        [
+          38500.0,
+          2500.0
+        ],
+        [
+          38500.0,
+          8000.0
+        ],
+        [
+          29500.0,
+          8000.0
+        ]
+      ],
+      "sensors": [
+        "S-WH-01-H",
+        "S-WH-01-T"
+      ]
+    },
+    "agv_depot": {
+      "id": "AGV-DEPOT",
+      "type": "agv_depot",
+      "name": "AGV待命点",
+      "layer": "AGV",
+      "center_mm": [
+        27000.0,
+        4200.0
+      ],
+      "center_m": [
+        27.0,
+        4.2
+      ],
+      "footprint_mm": {
+        "x_min": 26100.0,
+        "y_min": 3600.0,
+        "x_max": 27900.0,
+        "y_max": 4800.0,
+        "width": 1800.0,
+        "height": 1200.0,
+        "area_m2": 2.16
+      },
+      "polygon_mm": [
+        [
+          26100.0,
+          3600.0
+        ],
+        [
+          27900.0,
+          3600.0
+        ],
+        [
+          27900.0,
+          4800.0
+        ],
+        [
+          26100.0,
+          4800.0
+        ]
+      ],
+      "sensors": []
+    },
+    "warehouse_zones": [
+      {
+        "id": "WH-A",
+        "type": "warehouse_zone",
+        "name": "WH-A",
+        "layer": "WAREHOUSE_ZONE",
+        "center_mm": [
+          31500.0,
+          4200.0
+        ],
+        "center_m": [
+          31.5,
+          4.2
+        ],
+        "footprint_mm": {
+          "x_min": 30300.0,
+          "y_min": 3300.0,
+          "x_max": 32700.0,
+          "y_max": 5100.0,
+          "width": 2400.0,
+          "height": 1800.0,
+          "area_m2": 4.32
+        },
+        "polygon_mm": [
+          [
+            30300.0,
+            3300.0
+          ],
+          [
+            32700.0,
+            3300.0
+          ],
+          [
+            32700.0,
+            5100.0
+          ],
+          [
+            30300.0,
+            5100.0
+          ]
+        ],
+        "sensors": []
+      },
+      {
+        "id": "WH-B",
+        "type": "warehouse_zone",
+        "name": "WH-B",
+        "layer": "WAREHOUSE_ZONE",
+        "center_mm": [
+          36000.0,
+          4200.0
+        ],
+        "center_m": [
+          36.0,
+          4.2
+        ],
+        "footprint_mm": {
+          "x_min": 34800.0,
+          "y_min": 3300.0,
+          "x_max": 37200.0,
+          "y_max": 5100.0,
+          "width": 2400.0,
+          "height": 1800.0,
+          "area_m2": 4.32
+        },
+        "polygon_mm": [
+          [
+            34800.0,
+            3300.0
+          ],
+          [
+            37200.0,
+            3300.0
+          ],
+          [
+            37200.0,
+            5100.0
+          ],
+          [
+            34800.0,
+            5100.0
+          ]
+        ],
+        "sensors": []
+      },
+      {
+        "id": "WH-C",
+        "type": "warehouse_zone",
+        "name": "WH-C",
+        "layer": "WAREHOUSE_ZONE",
+        "center_mm": [
+          31500.0,
+          6400.0
+        ],
+        "center_m": [
+          31.5,
+          6.4
+        ],
+        "footprint_mm": {
+          "x_min": 30300.0,
+          "y_min": 5500.0,
+          "x_max": 32700.0,
+          "y_max": 7300.0,
+          "width": 2400.0,
+          "height": 1800.0,
+          "area_m2": 4.32
+        },
+        "polygon_mm": [
+          [
+            30300.0,
+            5500.0
+          ],
+          [
+            32700.0,
+            5500.0
+          ],
+          [
+            32700.0,
+            7300.0
+          ],
+          [
+            30300.0,
+            7300.0
+          ]
+        ],
+        "sensors": []
+      },
+      {
+        "id": "WH-D",
+        "type": "warehouse_zone",
+        "name": "WH-D",
+        "layer": "WAREHOUSE_ZONE",
+        "center_mm": [
+          36000.0,
+          6400.0
+        ],
+        "center_m": [
+          36.0,
+          6.4
+        ],
+        "footprint_mm": {
+          "x_min": 34800.0,
+          "y_min": 5500.0,
+          "x_max": 37200.0,
+          "y_max": 7300.0,
+          "width": 2400.0,
+          "height": 1800.0,
+          "area_m2": 4.32
+        },
+        "polygon_mm": [
+          [
+            34800.0,
+            5500.0
+          ],
+          [
+            37200.0,
+            5500.0
+          ],
+          [
+            37200.0,
+            7300.0
+          ],
+          [
+            34800.0,
+            7300.0
+          ]
+        ],
+        "sensors": []
+      }
+    ]
+  },
+  "sensors": [
+    {
+      "id": "S-CMM-01-T",
+      "target_id": "CMM-01",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 35.0,
+      "label": "CMM 温度",
+      "center_mm": [
+        11200.0,
+        5600.0
+      ],
+      "center_m": [
+        11.2,
+        5.6
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CMM-01-V",
+      "target_id": "CMM-01",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 2.5,
+      "label": "CMM 振动",
+      "center_mm": [
+        9800.0,
+        5600.0
+      ],
+      "center_m": [
+        9.8,
+        5.6
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-01-T",
+      "target_id": "CNC-01",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 80.0,
+      "label": "CNC-01 温度",
+      "center_mm": [
+        11400.0,
+        19120.0
+      ],
+      "center_m": [
+        11.4,
+        19.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-01-V",
+      "target_id": "CNC-01",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "label": "CNC-01 振动",
+      "center_mm": [
+        9600.0,
+        19120.0
+      ],
+      "center_m": [
+        9.6,
+        19.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-02-T",
+      "target_id": "CNC-02",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 80.0,
+      "label": "CNC-02 温度",
+      "center_mm": [
+        22400.0,
+        19120.0
+      ],
+      "center_m": [
+        22.4,
+        19.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-02-V",
+      "target_id": "CNC-02",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "label": "CNC-02 振动",
+      "center_mm": [
+        20600.0,
+        19120.0
+      ],
+      "center_m": [
+        20.6,
+        19.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-03-T",
+      "target_id": "CNC-03",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 80.0,
+      "label": "CNC-03 温度",
+      "center_mm": [
+        11400.0,
+        11120.0
+      ],
+      "center_m": [
+        11.4,
+        11.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-03-V",
+      "target_id": "CNC-03",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "label": "CNC-03 振动",
+      "center_mm": [
+        9600.0,
+        11120.0
+      ],
+      "center_m": [
+        9.6,
+        11.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-04-T",
+      "target_id": "CNC-04",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 80.0,
+      "label": "CNC-04 温度",
+      "center_mm": [
+        22400.0,
+        11120.0
+      ],
+      "center_m": [
+        22.4,
+        11.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-04-V",
+      "target_id": "CNC-04",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "label": "CNC-04 振动",
+      "center_mm": [
+        20600.0,
+        11120.0
+      ],
+      "center_m": [
+        20.6,
+        11.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-RAW-BUF-T",
+      "target_id": "RAW-BUF",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 38.0,
+      "label": "原料区温度",
+      "center_mm": [
+        2400.0,
+        21200.0
+      ],
+      "center_m": [
+        2.4,
+        21.2
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-WH-01-H",
+      "target_id": "WAREHOUSE",
+      "metric": "humidity",
+      "unit": "%RH",
+      "alarm_high": 70.0,
+      "label": "仓储区湿度",
+      "center_mm": [
+        31000.0,
+        5950.0
+      ],
+      "center_m": [
+        31.0,
+        5.95
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-WH-01-T",
+      "target_id": "WAREHOUSE",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 35.0,
+      "label": "仓储区温度",
+      "center_mm": [
+        31000.0,
+        6750.0
+      ],
+      "center_m": [
+        31.0,
+        6.75
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    }
+  ],
+  "spatial_summary": {
+    "machine_count": 4,
+    "cnc_count": 4,
+    "inspection_count": 1,
+    "sensor_count": 13,
+    "warehouse_zone_count": 4,
+    "all_sensors_inside_target": true,
+    "sensors_inside_building": 13,
+    "machine_overlaps": [],
+    "all_machines_have_sensors": true,
+    "spatial_engine": "shapely"
+  },
+  "layer_entity_counts": {
+    "AGV": 1,
+    "BUFFER": 1,
+    "CHARGER": 3,
+    "CONVEYOR": 22,
+    "DIM": 14,
+    "HEAT_TREAT": 3,
+    "INSPECTION": 1,
+    "MACHINE": 4,
+    "ROUTE": 1,
+    "SENSOR": 13,
+    "TEXT": 29,
+    "WALL": 2,
+    "WAREHOUSE": 1,
+    "WAREHOUSE_ZONE": 4
+  },
+  "text_entities": [
+    "RAW MATERIAL BUFFER / 原料缓冲区",
+    "RAW-BUF",
+    "CNC-01 · CNC",
+    "CNC-02 · CNC",
+    "CNC-03 · CNC",
+    "CNC-04 · CNC",
+    "CMM-01 · 质检站",
+    "CONV-01 · 成品输送带",
+    "WAREHOUSE / 成品仓储区",
+    "WH-A",
+    "WH-B",
+    "WH-C",
+    "WH-D",
+    "AGV-DEPOT",
+    "HT-01 · 热处理区 / HEAT TREATMENT",
+    "HT-FURN-01 · 去应力退火炉",
+    "HT-FURN-02 · 调质/淬火回火炉",
+    "工艺：550±10°C 去应力退火 | 840±10°C 淬火 + 560±10°C 回火",
+    "CHG-ZONE · AGV 充电区",
+    "CHG-01",
+    "CHG-02",
+    "LAYOUT NOTES / 图纸说明:",
+    "1. CONV-01 ELEVATED CONVEYOR: 成品输送带架空布置，底面标高 +2200 mm；AGV-DEPOT 位于输送带投影下方。",
+    "AGV 整机高度 <= 1400 mm，垂直净空 VERTICAL CLEARANCE >= 800 mm；平面投影重叠 1.26 m2 属已确认的立体交叉，不构成碰撞。",
+    "2. HT-01 热处理区（10.0 m x 6.0 m = 60.0 m2）：HT-FURN-01 去应力退火炉、HT-FURN-02 调质/淬火回火炉。",
+    "3. CHG-ZONE 充电区（2.8 m x 1.2 m = 3.36 m2）：CHG-01 / CHG-02 两台 AGV 充电桩（单台 7 kW），紧邻 AGV-DEPOT。",
+    "4. 零件工序流转见《工艺流转说明_两个零件.md》；几何校验见《几何校验记录.md》。",
+    "NEXUS GEARWORKS · DIGITAL TWIN SHOP FLOOR · CAPSTONE 3 · UNITS: mm",
+    "4 x CNC | 1 x CMM | RAW BUFFER | HEAT TREAT HT-01 | FINISHED CONVEYOR | WAREHOUSE | AGV CHARGING | 13 IoT SENSORS"
+  ]
+}
