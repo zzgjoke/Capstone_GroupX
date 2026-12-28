@@ -27,6 +27,7 @@ Capstone_GroupX/
 
 - [成员分工与 WBS](Documentation/成员分工与WBS.md)
 - [Documentation 文档索引](Documentation/README.md)
+- [项目看板 Project](https://github.com/users/zzgjoke/projects/1)
 
 ## 协作规范
 
