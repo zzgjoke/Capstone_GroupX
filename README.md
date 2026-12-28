@@ -15,24 +15,28 @@ Capstone_GroupX/
 
 ## 团队成员与角色分工
 
-| 成员 | 角色 | 主要职责 | 负责目录 |
-| ---- | ---- | -------- | -------- |
-| zzgjoke | 组长 / 项目负责人 | 统筹进度、仓库与计划文档、集成验收 | 根目录、Documentation |
-| zzgjack | CAD 建模负责人 | 机械结构建模、工程图绘制与装配检查 | CAD_Models |
-| xunyu129 | Python 开发负责人 | 参数化绘图脚本、数据处理脚本开发 | Python_Scripts |
-| XZHJAKE | 仿真与数据分析 | 实验/仿真计算、数据整理与结果校核 | Output_Data |
-| yexi68 | 文档与测试 | 测试验证、设计说明书、答辩材料整理 | Documentation |
+| 成员 | 主岗代码/角色 | 兼岗 | 核心职责 | 唯一主要产出 |
+| ---- | ------------- | ---- | -------- | ------------ |
+| 江星宇 | R1 CAD/图纸 + 工艺场景 | 无 | 梳理两个零件工序流转，规划车间布局，AutoCAD 绘制 2D 平面/工位图并做几何校验 | 车间布局/工位 DXF 图纸、几何校验记录 |
+| 汤圣峰 | R2 数据提取 | B 路径规划 | DXF→CSV 提取工位坐标与 AGV 通道节点/边；A* 路径规划与路径平滑 | CSV 坐标/路网表 + A* 模块 |
+| 张智高 | R3 数据组织 | C 多车调度 | CSV→MES JSON 生成 map.json、tasks.json；任务分配与多车调度、路口冲突/等待 | map.json、tasks.json + 调度模块 |
+| 朱文峰 | R4 MQTT 通信 | 无 | 建立发布/订阅与主题体系，负责运输任务下发、状态/位置上报的 MQTT 收发与联调 | MQTT 主题规范、发布/订阅通信模块 |
+| 许泽昊 | R5 管道/看板集成 | 无 | 编写 run_all 端到端管道，集成 MQTT 与调度结果，实现 2D 动画/Dashboard，接入 AI 自动测试四道防线 | 端到端管道、2D 动画/看板、run_all |
+
+> 仓库协作者（Write 权限）：zzgjack、xunyu129、XZHJAKE、yexi68；管理员：zzgjoke。
+> 分工原则：一人一岗、主岗 R1–R5 与兼岗互斥，详细任务落点见 Documentation。
 
 ## 项目文档
 
 - [成员分工与 WBS](Documentation/成员分工与WBS.md)
+- [5人分工与任务落点方案](Documentation/5人分工与任务落点方案.md)
 - [Documentation 文档索引](Documentation/README.md)
 - [项目看板 Project](https://github.com/users/zzgjoke/projects/1)
 
 ## 协作规范
 
 - 每人优先在自己的负责目录内提交，跨目录修改先同步。
-- 提交信息写清“模块 + 改动内容”，例如：`CAD_Models: 添加齿轮零件图`。
+- 提交信息写清“模块 + 改动内容”，例如：`Python_Scripts: 添加 DXF 解析脚本`。
 - 不提交临时文件、缓存文件夹和本地绝对路径。
 - 每周同步一次进度，里程碑节点由组长汇总到计划文档。
 
