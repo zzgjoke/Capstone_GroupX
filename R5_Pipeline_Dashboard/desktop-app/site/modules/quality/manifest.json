@@ -1,0 +1,16 @@
+{
+  "id": "quality",
+  "order": 4,
+  "name": "质量管理",
+  "tab": "质量",
+  "entry": "modules/quality/index.html",
+  "script": "modules/quality/module.js",
+  "style": "modules/quality/module.css",
+  "kernel": "core/nexus-modules.js",
+  "standalone": true,
+  "dependencies": [
+    "styles.css",
+    "core/nexus-modules.js",
+    "app.js"
+  ]
+}

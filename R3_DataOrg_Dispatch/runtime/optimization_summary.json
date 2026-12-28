@@ -1,0 +1,159 @@
+{
+  "process_route": {
+    "task": "process_route",
+    "objective": "processing + family setup + inter-op transfer + convex CNC congestion cost (equivalent minutes)",
+    "algorithm": "A* over family CNC route choices",
+    "disabled_machines": [],
+    "families": [
+      "F-A",
+      "F-B",
+      "F-C",
+      "F-D"
+    ],
+    "astar_routes": {
+      "F-A": "CNC-01->CNC-04",
+      "F-B": "CNC-03->CNC-03",
+      "F-C": "CNC-02->CNC-02",
+      "F-D": "CNC-01->CNC-04"
+    },
+    "baseline_routes": {
+      "F-A": "CNC-01->CNC-02",
+      "F-B": "CNC-01->CNC-02",
+      "F-C": "CNC-01->CNC-02",
+      "F-D": "CNC-01->CNC-02"
+    },
+    "astar_cost": 269.474,
+    "baseline_cost": 357.22,
+    "astar_base_cost": 252.986,
+    "astar_congestion_cost": 16.488,
+    "baseline_congestion_cost": 97.38,
+    "cnc_loads_min": {
+      "CNC-01": 49.0,
+      "CNC-02": 58.26,
+      "CNC-03": 48.06,
+      "CNC-04": 55.0
+    },
+    "baseline_cnc_loads_min": {
+      "CNC-01": 96.2,
+      "CNC-02": 108.0,
+      "CNC-03": 0.0,
+      "CNC-04": 0.0
+    },
+    "congestion_threshold_min": 48.0,
+    "congestion_rate": 0.9,
+    "saving": 87.746,
+    "improvement_pct": 24.56,
+    "astar_stats": {
+      "expanded": 198,
+      "generated": 1773,
+      "pushed": 1774,
+      "reopened": 0,
+      "max_frontier": 1577,
+      "elapsed_ms": 7.92,
+      "optimal": true
+    },
+    "rows": 32
+  },
+  "schedule": {
+    "task": "production_schedule",
+    "objective": "minimize makespan under fixed A* process routes (list-schedule decoder)",
+    "algorithm": "A* over order permutations with admissible machine-load / job-chain lower bound",
+    "disabled_machines": [],
+    "astar_sequence": [
+      "WO-1002",
+      "WO-1005",
+      "WO-1004",
+      "WO-1001",
+      "WO-1003",
+      "WO-1008",
+      "WO-1006",
+      "WO-1007"
+    ],
+    "baseline_sequence": [
+      "WO-1004",
+      "WO-1001",
+      "WO-1003",
+      "WO-1006",
+      "WO-1008",
+      "WO-1002",
+      "WO-1005",
+      "WO-1007"
+    ],
+    "astar_makespan_min": 71.04,
+    "baseline_makespan_min": 76.79,
+    "saving_min": 5.75,
+    "improvement_pct": 7.49,
+    "astar_total_tardiness_min": 0.0,
+    "baseline_total_tardiness_min": 0.0,
+    "astar_stats": {
+      "expanded": 3573,
+      "generated": 8872,
+      "pushed": 7917,
+      "reopened": 0,
+      "max_frontier": 4346,
+      "elapsed_ms": 71.0,
+      "optimal": true
+    },
+    "optimality_note": "strictly better than greedy incumbent (A* optimal under list-schedule decoder)",
+    "rows": 32
+  },
+  "warehouse_sequence": {
+    "task": "warehouse_sequence",
+    "objective": "AGV rectilinear travel metres + urgent deadline-slot penalty (80 equiv. metres)",
+    "algorithm": "A* over (served-mask, last-task) with admissible return-to-depot lower bound",
+    "num_tasks": 12,
+    "urgent_penalty_m": 80.0,
+    "depot_m": [
+      27.0,
+      4.2
+    ],
+    "astar_sequence": [
+      "WH-T07",
+      "WH-T01",
+      "WH-T03",
+      "WH-T05",
+      "WH-T06",
+      "WH-T04",
+      "WH-T10",
+      "WH-T09",
+      "WH-T02",
+      "WH-T11",
+      "WH-T12",
+      "WH-T08"
+    ],
+    "baseline_sequence": [
+      "WH-T01",
+      "WH-T09",
+      "WH-T05",
+      "WH-T08",
+      "WH-T04",
+      "WH-T11",
+      "WH-T07",
+      "WH-T03",
+      "WH-T10",
+      "WH-T02",
+      "WH-T12",
+      "WH-T06"
+    ],
+    "astar_total_cost_m": 240.8,
+    "baseline_total_cost_m": 405.2,
+    "astar_travel_m": 240.8,
+    "baseline_travel_m": 325.2,
+    "astar_penalty_m": 0.0,
+    "baseline_penalty_m": 80.0,
+    "saving_m": 164.4,
+    "improvement_pct": 40.57,
+    "astar_return_leg_m": 1.3,
+    "baseline_return_leg_m": 11.2,
+    "astar_stats": {
+      "expanded": 21985,
+      "generated": 32171,
+      "pushed": 32172,
+      "reopened": 7606,
+      "max_frontier": 11102,
+      "elapsed_ms": 300.89,
+      "optimal": true
+    },
+    "rows": 12
+  }
+}

@@ -1,0 +1,972 @@
+{
+  "record": "成员1（R1）车间布局/工位 DXF 几何校验记录",
+  "generated_at": "2026-12-28T16:31:24+08:00",
+  "tool": "ezdxf + shapely (tools/verify_layout_geometry.py)",
+  "dxf": {
+    "path": "CAD_Models/factory_layout.dxf",
+    "filename": "factory_layout.dxf",
+    "size_bytes": 95167,
+    "sha256": "e6dd8ccb04cda748496804de6eda154429448309d298512e25b2f42d1b20819f",
+    "dxf_version": "AC1024",
+    "insunits": 4,
+    "project_name": "CAPSTONE3_DIGITAL_TWIN_SHOP_FLOOR"
+  },
+  "overall_status": "PASS",
+  "summary": {
+    "checks_total": 10,
+    "pass": 10,
+    "warn": 0,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "G-01",
+      "name": "DXF 可读性、版本与单位",
+      "status": "PASS",
+      "detail": "ezdxf 打开成功，版本 AC1024（AutoCAD R2010），$INSUNITS=4（mm），audit errors=0，fixes=0",
+      "evidence": {
+        "dxf_version": "AC1024",
+        "insunits": 4,
+        "audit_errors": 0,
+        "audit_fixes": 0
+      }
+    },
+    {
+      "id": "G-02",
+      "name": "车间外轮廓、600 mm 内墙边距与业务图层",
+      "status": "PASS",
+      "detail": "外轮廓 40000×24000 mm（960.00 m²），内轮廓边距 600 mm；业务图层 14/14 齐全",
+      "evidence": {
+        "outer_bounds_mm": [
+          0.0,
+          0.0,
+          40000.0,
+          24000.0
+        ],
+        "inner_bounds_mm": [
+          600.0,
+          600.0,
+          39400.0,
+          23400.0
+        ],
+        "outer_area_m2": 960.0,
+        "inner_area_m2": 884.64,
+        "business_layers_present": [
+          "WALL",
+          "MACHINE",
+          "INSPECTION",
+          "BUFFER",
+          "CONVEYOR",
+          "WAREHOUSE",
+          "WAREHOUSE_ZONE",
+          "AGV",
+          "HEAT_TREAT",
+          "CHARGER",
+          "SENSOR",
+          "ROUTE",
+          "TEXT",
+          "DIM"
+        ],
+        "system_layers_present": [
+          "0",
+          "Defpoints"
+        ]
+      }
+    },
+    {
+      "id": "G-03",
+      "name": "设备块数量、属性与传感器块完整性",
+      "status": "PASS",
+      "detail": "设备块 5 个（4 CNC + 1 CMM），传感器块 13 个；块属性缺失 0 处",
+      "evidence": {
+        "cnc_count": 4,
+        "cmm_count": 1,
+        "sensor_count": 13,
+        "missing_attributes": []
+      }
+    },
+    {
+      "id": "G-04",
+      "name": "设备定位落入内墙且设备间无重叠",
+      "status": "PASS",
+      "detail": "设备越界 0 个，设备间重叠 0 对",
+      "evidence": {
+        "outside_inner_wall": [],
+        "machine_overlaps": []
+      }
+    },
+    {
+      "id": "G-05",
+      "name": "原料区/输送带/仓储区/AGV 待命点及 4 个仓储分区",
+      "status": "PASS",
+      "detail": "主要功能区 4/4，仓储分区 4/4 均位于成品仓储区内且互不重叠（缺失 0，越界 0，重叠 0）",
+      "evidence": {
+        "zones": [
+          "WH-A",
+          "WH-B",
+          "WH-C",
+          "WH-D"
+        ],
+        "zones_outside_warehouse": [],
+        "zone_overlaps": []
+      }
+    },
+    {
+      "id": "G-06",
+      "name": "13 个传感器坐标均落入其 TARGET 设备/区域",
+      "status": "PASS",
+      "detail": "传感器 13/13，目标缺失 0，越界 0；分布 {'CMM-01': 2, 'CNC-01': 2, 'CNC-02': 2, 'CNC-03': 2, 'CNC-04': 2, 'RAW-BUF': 1, 'WAREHOUSE': 2}",
+      "evidence": {
+        "count": 13,
+        "outside_target": [],
+        "missing_target": [],
+        "target_counts": {
+          "CMM-01": 2,
+          "CNC-01": 2,
+          "CNC-02": 2,
+          "CNC-03": 2,
+          "CNC-04": 2,
+          "RAW-BUF": 1,
+          "WAREHOUSE": 2
+        }
+      }
+    },
+    {
+      "id": "G-07",
+      "name": "设备与主要功能区平面投影干涉检查",
+      "status": "PASS",
+      "detail": "平面投影重叠 1 处，均为图纸说明确认的立体交叉（CONV-01 ∩ AGV-DEPOT = 1.26 m²：CONV-01 架空，AGV-DEPOT 位于其下，垂直净空 >=800 mm），未确认干涉 0 处",
+      "evidence": {
+        "overlaps": [
+          {
+            "a": "CONV-01",
+            "b": "AGV-DEPOT",
+            "overlap_m2": 1.26,
+            "overlap_bounds_mm": [
+              26100.0,
+              3950.0,
+              27900.0,
+              4650.0
+            ]
+          }
+        ],
+        "accepted_overlaps": [
+          {
+            "a": "CONV-01",
+            "b": "AGV-DEPOT",
+            "overlap_m2": 1.26,
+            "overlap_bounds_mm": [
+              26100.0,
+              3950.0,
+              27900.0,
+              4650.0
+            ],
+            "resolution": "图纸说明已注明：CONV-01 架空（底面 +2200 mm），AGV-DEPOT 位于其下（AGV 高度 <=1400 mm，垂直净空 >=800 mm）"
+          }
+        ],
+        "unresolved_overlaps": [],
+        "elevation_note_documented": true
+      }
+    },
+    {
+      "id": "G-08",
+      "name": "实时同步 DXF（factory_layout_live.dxf）状态标注",
+      "status": "PASS",
+      "detail": "实时图纸含 22 个插入块（与基础图纸 22 个一致）；禁用设备 ['CNC-02']；状态图层 ['STATUS_DISABLED', 'STATUS_RUNNING', 'STATUS_TEXT_ALARM', 'STATUS_TEXT']",
+      "evidence": {
+        "disabled_machines": [
+          "CNC-02"
+        ],
+        "insert_count": 22,
+        "expected_insert_count": 22,
+        "status_layers": [
+          "STATUS_DISABLED",
+          "STATUS_RUNNING",
+          "STATUS_TEXT_ALARM",
+          "STATUS_TEXT"
+        ]
+      }
+    },
+    {
+      "id": "G-09",
+      "name": "热处理区（HT-01）与热处理炉完整性/定位",
+      "status": "PASS",
+      "detail": "热处理区 HT-01 存在（60.0 m²，位于内墙内）；热处理炉 2/2（缺失 0，越界 0，出内墙 0，重叠 0 对，属性缺失 0）",
+      "evidence": {
+        "zone": {
+          "id": "HT-01",
+          "name": "热处理区",
+          "layer": "HEAT_TREAT",
+          "bounds_mm": [
+            27000.0,
+            16000.0,
+            37000.0,
+            22000.0
+          ],
+          "area_m2": 60.0
+        },
+        "furnaces": [
+          {
+            "id": "HT-FURN-01",
+            "type": "热处理炉",
+            "label": "HT-FURN-01 去应力退火炉",
+            "process": "STRESS RELIEF ANNEAL 550C",
+            "layer": "HEAT_TREAT",
+            "block": "HEAT_TREAT_FURNACE",
+            "center_mm": [
+              29600.0,
+              19100.0
+            ],
+            "bounds_mm": [
+              28200.0,
+              18100.0,
+              31000.0,
+              20100.0
+            ],
+            "size_mm": [
+              2800.0,
+              2000.0
+            ],
+            "area_m2": 5.6
+          },
+          {
+            "id": "HT-FURN-02",
+            "type": "热处理炉",
+            "label": "HT-FURN-02 调质/淬火回火炉",
+            "process": "QUENCH 840C + TEMPER 560C",
+            "layer": "HEAT_TREAT",
+            "block": "HEAT_TREAT_FURNACE",
+            "center_mm": [
+              34400.0,
+              19100.0
+            ],
+            "bounds_mm": [
+              33000.0,
+              18100.0,
+              35800.0,
+              20100.0
+            ],
+            "size_mm": [
+              2800.0,
+              2000.0
+            ],
+            "area_m2": 5.6
+          }
+        ],
+        "missing_furnaces": [],
+        "furnaces_outside_zone": [],
+        "furnaces_outside_inner_wall": [],
+        "furnace_overlaps": [],
+        "missing_attributes": []
+      }
+    },
+    {
+      "id": "G-10",
+      "name": "AGV 充电区（CHG-ZONE）与充电桩完整性/定位",
+      "status": "PASS",
+      "detail": "充电区 CHG-ZONE 存在（3.36 m²，距 AGV-DEPOT 1.5 m）；充电桩 2/2（缺失 0，越出充电区 0，出内墙 0，重叠 0 对，属性缺失 0）",
+      "evidence": {
+        "zone": {
+          "id": "CHG-ZONE",
+          "name": "AGV 充电区",
+          "layer": "CHARGER",
+          "bounds_mm": [
+            25400.0,
+            900.0,
+            28200.0,
+            2100.0
+          ],
+          "area_m2": 3.36
+        },
+        "chargers": [
+          {
+            "id": "CHG-01",
+            "type": "AGV充电桩",
+            "label": "AGV 充电桩 CHG-01",
+            "rated_kw": "7 kW",
+            "layer": "CHARGER",
+            "block": "AGV_CHARGER",
+            "center_mm": [
+              26250.0,
+              1400.0
+            ],
+            "bounds_mm": [
+              25800.0,
+              1050.0,
+              26700.0,
+              1750.0
+            ],
+            "size_mm": [
+              900.0,
+              700.0
+            ],
+            "area_m2": 0.63
+          },
+          {
+            "id": "CHG-02",
+            "type": "AGV充电桩",
+            "label": "AGV 充电桩 CHG-02",
+            "rated_kw": "7 kW",
+            "layer": "CHARGER",
+            "block": "AGV_CHARGER",
+            "center_mm": [
+              27350.0,
+              1400.0
+            ],
+            "bounds_mm": [
+              26900.0,
+              1050.0,
+              27800.0,
+              1750.0
+            ],
+            "size_mm": [
+              900.0,
+              700.0
+            ],
+            "area_m2": 0.63
+          }
+        ],
+        "missing_chargers": [],
+        "chargers_outside_zone": [],
+        "chargers_outside_inner_wall": [],
+        "charger_overlaps": [],
+        "missing_attributes": [],
+        "distance_to_agv_depot_m": 1.5
+      }
+    }
+  ],
+  "findings": [],
+  "closure": [
+    {
+      "item": "CONV-01 与 AGV-DEPOT 平面投影重叠 1.26 m²",
+      "status": "已闭环",
+      "resolution": "图纸说明确认 CONV-01 成品输送带架空（底面 +2200 mm），AGV-DEPOT 位于其下（AGV 高度 <=1400 mm，垂直净空 >=800 mm），属允许的立体交叉；G-07 依据图纸说明判 PASS。"
+    },
+    {
+      "item": "热处理区未建模",
+      "status": "已闭环",
+      "resolution": "新增图层 HEAT_TREAT、区域 HT-01（10.0 m × 6.0 m = 60.0 m²）及 HT-FURN-01 去应力退火炉、HT-FURN-02 调质/淬火回火炉（块 HEAT_TREAT_FURNACE，属性齐全），见 G-09。"
+    },
+    {
+      "item": "AGV 充电桩未建模",
+      "status": "已闭环",
+      "resolution": "新增图层 CHARGER、充电区 CHG-ZONE（2.8 m × 1.2 m = 3.36 m²）及 CHG-01、CHG-02 两台 7 kW 充电桩（块 AGV_CHARGER，属性齐全），紧邻 AGV-DEPOT，见 G-10。"
+    },
+    {
+      "item": "两个零件的工序流转说明待补",
+      "status": "已闭环",
+      "resolution": "新增《工艺流转说明_两个零件.md》，覆盖 GBX-220 减速箱壳体与 SHF-120 花键轴套的工序流转、热处理参数、检测与物流衔接，并与 R3 的 OP10/OP20/OP30/OP40 数据模型口径对齐。"
+    }
+  ],
+  "layout": {
+    "outer_bounds_mm": [
+      0.0,
+      0.0,
+      40000.0,
+      24000.0
+    ],
+    "inner_bounds_mm": [
+      600.0,
+      600.0,
+      39400.0,
+      23400.0
+    ],
+    "width_mm": 40000.0,
+    "height_mm": 24000.0,
+    "area_m2": 960.0,
+    "inner_area_m2": 884.64,
+    "business_layers": [
+      "WALL",
+      "MACHINE",
+      "INSPECTION",
+      "BUFFER",
+      "CONVEYOR",
+      "WAREHOUSE",
+      "WAREHOUSE_ZONE",
+      "AGV",
+      "HEAT_TREAT",
+      "CHARGER",
+      "SENSOR",
+      "ROUTE",
+      "TEXT",
+      "DIM"
+    ],
+    "system_layers": [
+      "0",
+      "Defpoints"
+    ]
+  },
+  "entities": {
+    "modelspace_total": 99,
+    "by_type": {
+      "INSERT": 22,
+      "LINE": 35,
+      "LWPOLYLINE": 13,
+      "TEXT": 29
+    },
+    "by_layer": {
+      "AGV": 1,
+      "BUFFER": 1,
+      "CHARGER": 3,
+      "CONVEYOR": 22,
+      "DIM": 14,
+      "HEAT_TREAT": 3,
+      "INSPECTION": 1,
+      "MACHINE": 4,
+      "ROUTE": 1,
+      "SENSOR": 13,
+      "TEXT": 29,
+      "WALL": 2,
+      "WAREHOUSE": 1,
+      "WAREHOUSE_ZONE": 4
+    },
+    "blocks": [
+      "_ARCHTICK",
+      "_CLOSEDFILLED",
+      "_CLOSEDBLANK",
+      "CNC_MACHINE",
+      "CMM_STATION",
+      "HEAT_TREAT_FURNACE",
+      "AGV_CHARGER",
+      "SENSOR_POINT"
+    ]
+  },
+  "machines": [
+    {
+      "id": "CNC-01",
+      "type": "CNC",
+      "label": "CNC-01 CNC 加工中心",
+      "capability": "OP10|OP20",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "center_mm": [
+        10500.0,
+        18500.0
+      ],
+      "bounds_mm": [
+        8700.0,
+        17200.0,
+        12300.0,
+        19800.0
+      ],
+      "size_mm": [
+        3600.0,
+        2600.0
+      ],
+      "area_m2": 9.36
+    },
+    {
+      "id": "CNC-02",
+      "type": "CNC",
+      "label": "CNC-02 CNC 加工中心",
+      "capability": "OP10|OP20",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "center_mm": [
+        21500.0,
+        18500.0
+      ],
+      "bounds_mm": [
+        19700.0,
+        17200.0,
+        23300.0,
+        19800.0
+      ],
+      "size_mm": [
+        3600.0,
+        2600.0
+      ],
+      "area_m2": 9.36
+    },
+    {
+      "id": "CNC-03",
+      "type": "CNC",
+      "label": "CNC-03 CNC 加工中心",
+      "capability": "OP10|OP20",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "center_mm": [
+        10500.0,
+        10500.0
+      ],
+      "bounds_mm": [
+        8700.0,
+        9200.0,
+        12300.0,
+        11800.0
+      ],
+      "size_mm": [
+        3600.0,
+        2600.0
+      ],
+      "area_m2": 9.36
+    },
+    {
+      "id": "CNC-04",
+      "type": "CNC",
+      "label": "CNC-04 CNC 加工中心",
+      "capability": "OP10|OP20",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "center_mm": [
+        21500.0,
+        10500.0
+      ],
+      "bounds_mm": [
+        19700.0,
+        9200.0,
+        23300.0,
+        11800.0
+      ],
+      "size_mm": [
+        3600.0,
+        2600.0
+      ],
+      "area_m2": 9.36
+    },
+    {
+      "id": "CMM-01",
+      "type": "CMM",
+      "label": "CMM-01 三坐标质检站",
+      "capability": "OP30",
+      "layer": "INSPECTION",
+      "block": "CMM_STATION",
+      "center_mm": [
+        10500.0,
+        5000.0
+      ],
+      "bounds_mm": [
+        9200.0,
+        3900.0,
+        11800.0,
+        6100.0
+      ],
+      "size_mm": [
+        2600.0,
+        2200.0
+      ],
+      "area_m2": 5.72
+    }
+  ],
+  "heat_treatment": {
+    "area": {
+      "id": "HT-01",
+      "name": "热处理区",
+      "layer": "HEAT_TREAT",
+      "bounds_mm": [
+        27000.0,
+        16000.0,
+        37000.0,
+        22000.0
+      ],
+      "area_m2": 60.0
+    },
+    "furnaces": [
+      {
+        "id": "HT-FURN-01",
+        "type": "热处理炉",
+        "label": "HT-FURN-01 去应力退火炉",
+        "process": "STRESS RELIEF ANNEAL 550C",
+        "layer": "HEAT_TREAT",
+        "block": "HEAT_TREAT_FURNACE",
+        "center_mm": [
+          29600.0,
+          19100.0
+        ],
+        "bounds_mm": [
+          28200.0,
+          18100.0,
+          31000.0,
+          20100.0
+        ],
+        "size_mm": [
+          2800.0,
+          2000.0
+        ],
+        "area_m2": 5.6
+      },
+      {
+        "id": "HT-FURN-02",
+        "type": "热处理炉",
+        "label": "HT-FURN-02 调质/淬火回火炉",
+        "process": "QUENCH 840C + TEMPER 560C",
+        "layer": "HEAT_TREAT",
+        "block": "HEAT_TREAT_FURNACE",
+        "center_mm": [
+          34400.0,
+          19100.0
+        ],
+        "bounds_mm": [
+          33000.0,
+          18100.0,
+          35800.0,
+          20100.0
+        ],
+        "size_mm": [
+          2800.0,
+          2000.0
+        ],
+        "area_m2": 5.6
+      }
+    ]
+  },
+  "chargers": {
+    "area": {
+      "id": "CHG-ZONE",
+      "name": "AGV 充电区",
+      "layer": "CHARGER",
+      "bounds_mm": [
+        25400.0,
+        900.0,
+        28200.0,
+        2100.0
+      ],
+      "area_m2": 3.36
+    },
+    "chargers": [
+      {
+        "id": "CHG-01",
+        "type": "AGV充电桩",
+        "label": "AGV 充电桩 CHG-01",
+        "rated_kw": "7 kW",
+        "layer": "CHARGER",
+        "block": "AGV_CHARGER",
+        "center_mm": [
+          26250.0,
+          1400.0
+        ],
+        "bounds_mm": [
+          25800.0,
+          1050.0,
+          26700.0,
+          1750.0
+        ],
+        "size_mm": [
+          900.0,
+          700.0
+        ],
+        "area_m2": 0.63
+      },
+      {
+        "id": "CHG-02",
+        "type": "AGV充电桩",
+        "label": "AGV 充电桩 CHG-02",
+        "rated_kw": "7 kW",
+        "layer": "CHARGER",
+        "block": "AGV_CHARGER",
+        "center_mm": [
+          27350.0,
+          1400.0
+        ],
+        "bounds_mm": [
+          26900.0,
+          1050.0,
+          27800.0,
+          1750.0
+        ],
+        "size_mm": [
+          900.0,
+          700.0
+        ],
+        "area_m2": 0.63
+      }
+    ],
+    "distance_to_agv_depot_m": 1.5
+  },
+  "areas": [
+    {
+      "id": "RAW-BUF",
+      "name": "原料缓冲区（毛坯库）",
+      "layer": "BUFFER",
+      "bounds_mm": [
+        1500.0,
+        17000.0,
+        6500.0,
+        22000.0
+      ],
+      "area_m2": 25.0
+    },
+    {
+      "id": "CONV-01",
+      "name": "成品输送带",
+      "layer": "CONVEYOR",
+      "bounds_mm": [
+        14000.0,
+        3950.0,
+        29000.0,
+        4650.0
+      ],
+      "area_m2": 10.5
+    },
+    {
+      "id": "WAREHOUSE",
+      "name": "成品仓储区",
+      "layer": "WAREHOUSE",
+      "bounds_mm": [
+        29500.0,
+        2500.0,
+        38500.0,
+        8000.0
+      ],
+      "area_m2": 49.5
+    },
+    {
+      "id": "AGV-DEPOT",
+      "name": "AGV 待命点",
+      "layer": "AGV",
+      "bounds_mm": [
+        26100.0,
+        3600.0,
+        27900.0,
+        4800.0
+      ],
+      "area_m2": 2.16
+    },
+    {
+      "id": "HT-01",
+      "name": "热处理区",
+      "layer": "HEAT_TREAT",
+      "bounds_mm": [
+        27000.0,
+        16000.0,
+        37000.0,
+        22000.0
+      ],
+      "area_m2": 60.0
+    },
+    {
+      "id": "CHG-ZONE",
+      "name": "AGV 充电区",
+      "layer": "CHARGER",
+      "bounds_mm": [
+        25400.0,
+        900.0,
+        28200.0,
+        2100.0
+      ],
+      "area_m2": 3.36
+    },
+    {
+      "id": "WH-A",
+      "name": "仓储分区 WH-A",
+      "layer": "WAREHOUSE_ZONE",
+      "bounds_mm": [
+        30300.0,
+        3300.0,
+        32700.0,
+        5100.0
+      ],
+      "area_m2": 4.32
+    },
+    {
+      "id": "WH-B",
+      "name": "仓储分区 WH-B",
+      "layer": "WAREHOUSE_ZONE",
+      "bounds_mm": [
+        34800.0,
+        3300.0,
+        37200.0,
+        5100.0
+      ],
+      "area_m2": 4.32
+    },
+    {
+      "id": "WH-C",
+      "name": "仓储分区 WH-C",
+      "layer": "WAREHOUSE_ZONE",
+      "bounds_mm": [
+        30300.0,
+        5500.0,
+        32700.0,
+        7300.0
+      ],
+      "area_m2": 4.32
+    },
+    {
+      "id": "WH-D",
+      "name": "仓储分区 WH-D",
+      "layer": "WAREHOUSE_ZONE",
+      "bounds_mm": [
+        34800.0,
+        5500.0,
+        37200.0,
+        7300.0
+      ],
+      "area_m2": 4.32
+    }
+  ],
+  "sensors": [
+    {
+      "id": "S-CNC-01-T",
+      "target_id": "CNC-01",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": "80.0",
+      "label": "CNC-01 温度",
+      "x_mm": 11400.0,
+      "y_mm": 19120.0
+    },
+    {
+      "id": "S-CNC-01-V",
+      "target_id": "CNC-01",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": "4.5",
+      "label": "CNC-01 振动",
+      "x_mm": 9600.0,
+      "y_mm": 19120.0
+    },
+    {
+      "id": "S-CNC-02-T",
+      "target_id": "CNC-02",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": "80.0",
+      "label": "CNC-02 温度",
+      "x_mm": 22400.0,
+      "y_mm": 19120.0
+    },
+    {
+      "id": "S-CNC-02-V",
+      "target_id": "CNC-02",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": "4.5",
+      "label": "CNC-02 振动",
+      "x_mm": 20600.0,
+      "y_mm": 19120.0
+    },
+    {
+      "id": "S-CNC-03-T",
+      "target_id": "CNC-03",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": "80.0",
+      "label": "CNC-03 温度",
+      "x_mm": 11400.0,
+      "y_mm": 11120.0
+    },
+    {
+      "id": "S-CNC-03-V",
+      "target_id": "CNC-03",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": "4.5",
+      "label": "CNC-03 振动",
+      "x_mm": 9600.0,
+      "y_mm": 11120.0
+    },
+    {
+      "id": "S-CNC-04-T",
+      "target_id": "CNC-04",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": "80.0",
+      "label": "CNC-04 温度",
+      "x_mm": 22400.0,
+      "y_mm": 11120.0
+    },
+    {
+      "id": "S-CNC-04-V",
+      "target_id": "CNC-04",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": "4.5",
+      "label": "CNC-04 振动",
+      "x_mm": 20600.0,
+      "y_mm": 11120.0
+    },
+    {
+      "id": "S-CMM-01-T",
+      "target_id": "CMM-01",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": "35.0",
+      "label": "CMM 温度",
+      "x_mm": 11200.0,
+      "y_mm": 5600.0
+    },
+    {
+      "id": "S-CMM-01-V",
+      "target_id": "CMM-01",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": "2.5",
+      "label": "CMM 振动",
+      "x_mm": 9800.0,
+      "y_mm": 5600.0
+    },
+    {
+      "id": "S-RAW-BUF-T",
+      "target_id": "RAW-BUF",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": "38.0",
+      "label": "原料区温度",
+      "x_mm": 2400.0,
+      "y_mm": 21200.0
+    },
+    {
+      "id": "S-WH-01-T",
+      "target_id": "WAREHOUSE",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": "35.0",
+      "label": "仓储区温度",
+      "x_mm": 31000.0,
+      "y_mm": 6750.0
+    },
+    {
+      "id": "S-WH-01-H",
+      "target_id": "WAREHOUSE",
+      "metric": "humidity",
+      "unit": "%RH",
+      "alarm_high": "70.0",
+      "label": "仓储区湿度",
+      "x_mm": 31000.0,
+      "y_mm": 5950.0
+    }
+  ],
+  "live_dxf": {
+    "path": "factory_layout_live.dxf",
+    "sha256": "4e2fee2315c8f25347ab7acf4c8be584290c9e4a32f89fbdd02314a80e720597",
+    "dxf_version": "AC1024",
+    "insert_count": 22,
+    "disabled_machines": [
+      "CNC-02"
+    ],
+    "status_layers": [
+      "STATUS_DISABLED",
+      "STATUS_RUNNING",
+      "STATUS_TEXT_ALARM",
+      "STATUS_TEXT"
+    ],
+    "machines": [
+      {
+        "id": "CNC-01",
+        "layer": "MACHINE",
+        "status": "RUNNING"
+      },
+      {
+        "id": "CNC-02",
+        "layer": "STATUS_DISABLED",
+        "status": "DISABLED / ALARM"
+      },
+      {
+        "id": "CNC-03",
+        "layer": "MACHINE",
+        "status": "RUNNING"
+      },
+      {
+        "id": "CNC-04",
+        "layer": "MACHINE",
+        "status": "RUNNING"
+      },
+      {
+        "id": "CMM-01",
+        "layer": "INSPECTION",
+        "status": "RUNNING"
+      }
+    ]
+  }
+}

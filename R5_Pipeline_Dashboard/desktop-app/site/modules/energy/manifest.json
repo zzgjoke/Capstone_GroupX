@@ -1,0 +1,16 @@
+{
+  "id": "energy",
+  "order": 5,
+  "name": "能耗分析",
+  "tab": "能耗",
+  "entry": "modules/energy/index.html",
+  "script": "modules/energy/module.js",
+  "style": "modules/energy/module.css",
+  "kernel": "core/nexus-modules.js",
+  "standalone": true,
+  "dependencies": [
+    "styles.css",
+    "core/nexus-modules.js",
+    "app.js"
+  ]
+}

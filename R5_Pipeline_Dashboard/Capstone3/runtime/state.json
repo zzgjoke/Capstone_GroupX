@@ -1,0 +1,906 @@
+{
+  "schema_version": "capstone3.runtime.v1",
+  "sequence": 316,
+  "updated_at": "2026-12-28T12:23:44.828+08:00",
+  "phase": "COMPLETE",
+  "last_event": "simulation complete; telemetry stream closed",
+  "mqtt": {
+    "host": "127.0.0.1",
+    "port": 1883,
+    "connected": false,
+    "messages": 312,
+    "errors": []
+  },
+  "factory": {
+    "layout": {
+      "x_min": 0.0,
+      "y_min": 0.0,
+      "x_max": 40000.0,
+      "y_max": 24000.0,
+      "width_mm": 40000.0,
+      "height_mm": 24000.0,
+      "width_m": 40.0,
+      "height_m": 24.0,
+      "area_m2": 960.0
+    },
+    "areas": {
+      "raw_buffer": {
+        "id": "RAW-BUF",
+        "type": "raw_buffer",
+        "name": "原料缓冲区",
+        "layer": "BUFFER",
+        "center_mm": [
+          4000.0,
+          19500.0
+        ],
+        "center_m": [
+          4.0,
+          19.5
+        ],
+        "footprint_mm": {
+          "x_min": 1500.0,
+          "y_min": 17000.0,
+          "x_max": 6500.0,
+          "y_max": 22000.0,
+          "width": 5000.0,
+          "height": 5000.0,
+          "area_m2": 25.0
+        },
+        "polygon_mm": [
+          [
+            1500.0,
+            17000.0
+          ],
+          [
+            6500.0,
+            17000.0
+          ],
+          [
+            6500.0,
+            22000.0
+          ],
+          [
+            1500.0,
+            22000.0
+          ]
+        ],
+        "sensors": [
+          "S-RAW-BUF-T"
+        ]
+      },
+      "conveyor": {
+        "id": "CONV-01",
+        "type": "conveyor",
+        "name": "成品输送带",
+        "layer": "CONVEYOR",
+        "center_mm": [
+          21500.0,
+          4300.0
+        ],
+        "center_m": [
+          21.5,
+          4.3
+        ],
+        "footprint_mm": {
+          "x_min": 14000.0,
+          "y_min": 3950.0,
+          "x_max": 29000.0,
+          "y_max": 4650.0,
+          "width": 15000.0,
+          "height": 700.0,
+          "area_m2": 10.5
+        },
+        "polygon_mm": [
+          [
+            14000.0,
+            3950.0
+          ],
+          [
+            29000.0,
+            3950.0
+          ],
+          [
+            29000.0,
+            4650.0
+          ],
+          [
+            14000.0,
+            4650.0
+          ]
+        ],
+        "sensors": []
+      },
+      "warehouse": {
+        "id": "WAREHOUSE",
+        "type": "warehouse",
+        "name": "成品仓储区",
+        "layer": "WAREHOUSE",
+        "center_mm": [
+          34000.0,
+          5250.0
+        ],
+        "center_m": [
+          34.0,
+          5.25
+        ],
+        "footprint_mm": {
+          "x_min": 29500.0,
+          "y_min": 2500.0,
+          "x_max": 38500.0,
+          "y_max": 8000.0,
+          "width": 9000.0,
+          "height": 5500.0,
+          "area_m2": 49.5
+        },
+        "polygon_mm": [
+          [
+            29500.0,
+            2500.0
+          ],
+          [
+            38500.0,
+            2500.0
+          ],
+          [
+            38500.0,
+            8000.0
+          ],
+          [
+            29500.0,
+            8000.0
+          ]
+        ],
+        "sensors": [
+          "S-WH-01-H",
+          "S-WH-01-T"
+        ]
+      },
+      "agv_depot": {
+        "id": "AGV-DEPOT",
+        "type": "agv_depot",
+        "name": "AGV待命点",
+        "layer": "AGV",
+        "center_mm": [
+          27000.0,
+          4200.0
+        ],
+        "center_m": [
+          27.0,
+          4.2
+        ],
+        "footprint_mm": {
+          "x_min": 26100.0,
+          "y_min": 3600.0,
+          "x_max": 27900.0,
+          "y_max": 4800.0,
+          "width": 1800.0,
+          "height": 1200.0,
+          "area_m2": 2.16
+        },
+        "polygon_mm": [
+          [
+            26100.0,
+            3600.0
+          ],
+          [
+            27900.0,
+            3600.0
+          ],
+          [
+            27900.0,
+            4800.0
+          ],
+          [
+            26100.0,
+            4800.0
+          ]
+        ],
+        "sensors": []
+      },
+      "warehouse_zones": [
+        {
+          "id": "WH-A",
+          "type": "warehouse_zone",
+          "name": "WH-A",
+          "layer": "WAREHOUSE_ZONE",
+          "center_mm": [
+            31500.0,
+            4200.0
+          ],
+          "center_m": [
+            31.5,
+            4.2
+          ],
+          "footprint_mm": {
+            "x_min": 30300.0,
+            "y_min": 3300.0,
+            "x_max": 32700.0,
+            "y_max": 5100.0,
+            "width": 2400.0,
+            "height": 1800.0,
+            "area_m2": 4.32
+          },
+          "polygon_mm": [
+            [
+              30300.0,
+              3300.0
+            ],
+            [
+              32700.0,
+              3300.0
+            ],
+            [
+              32700.0,
+              5100.0
+            ],
+            [
+              30300.0,
+              5100.0
+            ]
+          ],
+          "sensors": []
+        },
+        {
+          "id": "WH-B",
+          "type": "warehouse_zone",
+          "name": "WH-B",
+          "layer": "WAREHOUSE_ZONE",
+          "center_mm": [
+            36000.0,
+            4200.0
+          ],
+          "center_m": [
+            36.0,
+            4.2
+          ],
+          "footprint_mm": {
+            "x_min": 34800.0,
+            "y_min": 3300.0,
+            "x_max": 37200.0,
+            "y_max": 5100.0,
+            "width": 2400.0,
+            "height": 1800.0,
+            "area_m2": 4.32
+          },
+          "polygon_mm": [
+            [
+              34800.0,
+              3300.0
+            ],
+            [
+              37200.0,
+              3300.0
+            ],
+            [
+              37200.0,
+              5100.0
+            ],
+            [
+              34800.0,
+              5100.0
+            ]
+          ],
+          "sensors": []
+        },
+        {
+          "id": "WH-C",
+          "type": "warehouse_zone",
+          "name": "WH-C",
+          "layer": "WAREHOUSE_ZONE",
+          "center_mm": [
+            31500.0,
+            6400.0
+          ],
+          "center_m": [
+            31.5,
+            6.4
+          ],
+          "footprint_mm": {
+            "x_min": 30300.0,
+            "y_min": 5500.0,
+            "x_max": 32700.0,
+            "y_max": 7300.0,
+            "width": 2400.0,
+            "height": 1800.0,
+            "area_m2": 4.32
+          },
+          "polygon_mm": [
+            [
+              30300.0,
+              5500.0
+            ],
+            [
+              32700.0,
+              5500.0
+            ],
+            [
+              32700.0,
+              7300.0
+            ],
+            [
+              30300.0,
+              7300.0
+            ]
+          ],
+          "sensors": []
+        },
+        {
+          "id": "WH-D",
+          "type": "warehouse_zone",
+          "name": "WH-D",
+          "layer": "WAREHOUSE_ZONE",
+          "center_mm": [
+            36000.0,
+            6400.0
+          ],
+          "center_m": [
+            36.0,
+            6.4
+          ],
+          "footprint_mm": {
+            "x_min": 34800.0,
+            "y_min": 5500.0,
+            "x_max": 37200.0,
+            "y_max": 7300.0,
+            "width": 2400.0,
+            "height": 1800.0,
+            "area_m2": 4.32
+          },
+          "polygon_mm": [
+            [
+              34800.0,
+              5500.0
+            ],
+            [
+              37200.0,
+              5500.0
+            ],
+            [
+              37200.0,
+              7300.0
+            ],
+            [
+              34800.0,
+              7300.0
+            ]
+          ],
+          "sensors": []
+        }
+      ]
+    },
+    "sensor_count": 13,
+    "cnc_count": 4
+  },
+  "machines": [
+    {
+      "id": "CNC-01",
+      "type": "CNC",
+      "name": "CNC-01 CNC 加工中心",
+      "layer": "MACHINE",
+      "center_m": [
+        10.5,
+        18.5
+      ],
+      "sensors": [
+        "S-CNC-01-T",
+        "S-CNC-01-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true,
+      "color": "#22c55e",
+      "load_min": 49.0,
+      "alarm_reason": ""
+    },
+    {
+      "id": "CNC-02",
+      "type": "CNC",
+      "name": "CNC-02 CNC 加工中心",
+      "layer": "MACHINE",
+      "center_m": [
+        21.5,
+        18.5
+      ],
+      "sensors": [
+        "S-CNC-02-T",
+        "S-CNC-02-V"
+      ],
+      "status": "DISABLED",
+      "enabled": false,
+      "color": "#ef4444",
+      "load_min": 0.0,
+      "alarm_reason": "temperature 80.90 C > 80.0"
+    },
+    {
+      "id": "CNC-03",
+      "type": "CNC",
+      "name": "CNC-03 CNC 加工中心",
+      "layer": "MACHINE",
+      "center_m": [
+        10.5,
+        10.5
+      ],
+      "sensors": [
+        "S-CNC-03-T",
+        "S-CNC-03-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true,
+      "color": "#22c55e",
+      "load_min": 106.36,
+      "alarm_reason": ""
+    },
+    {
+      "id": "CNC-04",
+      "type": "CNC",
+      "name": "CNC-04 CNC 加工中心",
+      "layer": "MACHINE",
+      "center_m": [
+        21.5,
+        10.5
+      ],
+      "sensors": [
+        "S-CNC-04-T",
+        "S-CNC-04-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true,
+      "color": "#22c55e",
+      "load_min": 55.0,
+      "alarm_reason": ""
+    },
+    {
+      "id": "CMM-01",
+      "type": "CMM",
+      "name": "CMM-01 三坐标质检站",
+      "layer": "INSPECTION",
+      "center_m": [
+        10.5,
+        5.0
+      ],
+      "sensors": [
+        "S-CMM-01-T",
+        "S-CMM-01-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true,
+      "color": "#38bdf8",
+      "load_min": 0.0,
+      "alarm_reason": ""
+    }
+  ],
+  "sensors": {
+    "S-CMM-01-T": {
+      "sensor_id": "S-CMM-01-T",
+      "target_id": "CMM-01",
+      "metric": "temperature",
+      "value": 22.44,
+      "unit": "C",
+      "alarm_high": 35.0,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CMM 温度"
+    },
+    "S-CMM-01-V": {
+      "sensor_id": "S-CMM-01-V",
+      "target_id": "CMM-01",
+      "metric": "vibration",
+      "value": 0.75,
+      "unit": "mm/s",
+      "alarm_high": 2.5,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CMM 振动"
+    },
+    "S-CNC-01-T": {
+      "sensor_id": "S-CNC-01-T",
+      "target_id": "CNC-01",
+      "metric": "temperature",
+      "value": 63.57,
+      "unit": "C",
+      "alarm_high": 80.0,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CNC-01 温度"
+    },
+    "S-CNC-01-V": {
+      "sensor_id": "S-CNC-01-V",
+      "target_id": "CNC-01",
+      "metric": "vibration",
+      "value": 2.57,
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CNC-01 振动"
+    },
+    "S-CNC-02-T": {
+      "sensor_id": "S-CNC-02-T",
+      "target_id": "CNC-02",
+      "metric": "temperature",
+      "value": 57.24,
+      "unit": "C",
+      "alarm_high": 80.0,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CNC-02 温度"
+    },
+    "S-CNC-02-V": {
+      "sensor_id": "S-CNC-02-V",
+      "target_id": "CNC-02",
+      "metric": "vibration",
+      "value": 2.28,
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CNC-02 振动"
+    },
+    "S-CNC-03-T": {
+      "sensor_id": "S-CNC-03-T",
+      "target_id": "CNC-03",
+      "metric": "temperature",
+      "value": 57.46,
+      "unit": "C",
+      "alarm_high": 80.0,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CNC-03 温度"
+    },
+    "S-CNC-03-V": {
+      "sensor_id": "S-CNC-03-V",
+      "target_id": "CNC-03",
+      "metric": "vibration",
+      "value": 2.52,
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CNC-03 振动"
+    },
+    "S-CNC-04-T": {
+      "sensor_id": "S-CNC-04-T",
+      "target_id": "CNC-04",
+      "metric": "temperature",
+      "value": 60.93,
+      "unit": "C",
+      "alarm_high": 80.0,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CNC-04 温度"
+    },
+    "S-CNC-04-V": {
+      "sensor_id": "S-CNC-04-V",
+      "target_id": "CNC-04",
+      "metric": "vibration",
+      "value": 1.75,
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "CNC-04 振动"
+    },
+    "S-RAW-BUF-T": {
+      "sensor_id": "S-RAW-BUF-T",
+      "target_id": "RAW-BUF",
+      "metric": "temperature",
+      "value": 26.43,
+      "unit": "C",
+      "alarm_high": 38.0,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "原料区温度"
+    },
+    "S-WH-01-H": {
+      "sensor_id": "S-WH-01-H",
+      "target_id": "WAREHOUSE",
+      "metric": "humidity",
+      "value": 52.75,
+      "unit": "%RH",
+      "alarm_high": 70.0,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "仓储区湿度"
+    },
+    "S-WH-01-T": {
+      "sensor_id": "S-WH-01-T",
+      "target_id": "WAREHOUSE",
+      "metric": "temperature",
+      "value": 21.99,
+      "unit": "C",
+      "alarm_high": 35.0,
+      "exceeded": false,
+      "fault_injected": false,
+      "tick": 23,
+      "timestamp": "2026-12-28T12:23:42.794+08:00",
+      "label": "仓储区温度"
+    }
+  },
+  "alarms": [
+    {
+      "alarm_id": "ALM-001",
+      "timestamp": "2026-12-28T12:23:33.773+08:00",
+      "sensor_id": "S-CNC-02-T",
+      "target_id": "CNC-02",
+      "metric": "temperature",
+      "value": 80.9,
+      "last_value": 88.09,
+      "threshold": 80.0,
+      "unit": "C",
+      "label": "CNC-02 温度",
+      "message": "CNC-02 temperature 80.90 C > threshold 80.0 C",
+      "fault_injected": true,
+      "active": false,
+      "resolved_at": "2026-12-28T12:23:37.782+08:00",
+      "action": "DISABLE_DEVICE_AND_REOPTIMIZE",
+      "replan_event_id": "REPLAN-001",
+      "last_seen": "2026-12-28T12:23:37.281+08:00"
+    },
+    {
+      "alarm_id": "ALM-002",
+      "timestamp": "2026-12-28T12:23:34.274+08:00",
+      "sensor_id": "S-CNC-02-V",
+      "target_id": "CNC-02",
+      "metric": "vibration",
+      "value": 5.06,
+      "last_value": 6.34,
+      "threshold": 4.5,
+      "unit": "mm/s",
+      "label": "CNC-02 振动",
+      "message": "CNC-02 vibration 5.06 mm/s > threshold 4.5 mm/s",
+      "fault_injected": true,
+      "active": false,
+      "resolved_at": "2026-12-28T12:23:37.782+08:00",
+      "action": "ALREADY_DISABLED",
+      "replan_event_id": null,
+      "last_seen": "2026-12-28T12:23:37.281+08:00"
+    }
+  ],
+  "disabled_machines": [
+    "CNC-02"
+  ],
+  "replan": {
+    "count": 1,
+    "last": {
+      "event_id": "REPLAN-001",
+      "timestamp": "2026-12-28T12:23:34+08:00",
+      "trigger_sensor": "S-CNC-02-T",
+      "trigger_metric": "temperature",
+      "trigger_value": 80.9,
+      "threshold": 80.0,
+      "target_device": "CNC-02",
+      "action": "DISABLE_DEVICE_AND_REOPTIMIZE",
+      "disabled_machines": "CNC-02",
+      "affected_orders": "WO-1005|WO-1006",
+      "old_process_cost": 269.474,
+      "replanned_process_cost": 311.772,
+      "old_makespan_min": 71.04,
+      "replanned_makespan_min": 112.16,
+      "replan_baseline_greedy_makespan_min": 117.56,
+      "improvement_vs_replan_greedy_pct": 4.59,
+      "schedule_file": "Output_Data/schedule_replanned.csv",
+      "process_file": "Output_Data/process_plan_replanned.csv",
+      "details": "{\"astar_routes\": {\"F-A\": \"CNC-01->CNC-04\", \"F-B\": \"CNC-03->CNC-03\", \"F-C\": \"CNC-03->CNC-03\", \"F-D\": \"CNC-01->CNC-04\"}, \"replanned_sequence\": [\"WO-1001\", \"WO-1007\", \"WO-1008\", \"WO-1002\", \"WO-1003\", \"WO-1006\", \"WO-1005\", \"WO-1004\"], \"replan_makespan_saving_min\": 5.4, \"schedule_replanned_rows\": 32}"
+    },
+    "routes": {
+      "WO-1001": {
+        "OP10": "CNC-01",
+        "OP20": "CNC-04"
+      },
+      "WO-1002": {
+        "OP10": "CNC-01",
+        "OP20": "CNC-04"
+      },
+      "WO-1003": {
+        "OP10": "CNC-03",
+        "OP20": "CNC-03"
+      },
+      "WO-1004": {
+        "OP10": "CNC-03",
+        "OP20": "CNC-03"
+      },
+      "WO-1005": {
+        "OP10": "CNC-03",
+        "OP20": "CNC-03"
+      },
+      "WO-1006": {
+        "OP10": "CNC-03",
+        "OP20": "CNC-03"
+      },
+      "WO-1007": {
+        "OP10": "CNC-01",
+        "OP20": "CNC-04"
+      },
+      "WO-1008": {
+        "OP10": "CNC-01",
+        "OP20": "CNC-04"
+      }
+    },
+    "new_process_summary": {
+      "task": "process_route",
+      "objective": "processing + family setup + inter-op transfer + convex CNC congestion cost (equivalent minutes)",
+      "algorithm": "A* over family CNC route choices",
+      "disabled_machines": [
+        "CNC-02"
+      ],
+      "families": [
+        "F-A",
+        "F-B",
+        "F-C",
+        "F-D"
+      ],
+      "astar_routes": {
+        "F-A": "CNC-01->CNC-04",
+        "F-B": "CNC-03->CNC-03",
+        "F-C": "CNC-03->CNC-03",
+        "F-D": "CNC-01->CNC-04"
+      },
+      "baseline_routes": {
+        "F-A": "CNC-01->CNC-03",
+        "F-B": "CNC-01->CNC-03",
+        "F-C": "CNC-01->CNC-03",
+        "F-D": "CNC-01->CNC-03"
+      },
+      "astar_cost": 311.772,
+      "baseline_cost": 357.496,
+      "astar_base_cost": 252.048,
+      "astar_congestion_cost": 59.724,
+      "baseline_congestion_cost": 99.36,
+      "cnc_loads_min": {
+        "CNC-01": 49.0,
+        "CNC-02": 0.0,
+        "CNC-03": 106.36,
+        "CNC-04": 55.0
+      },
+      "baseline_cnc_loads_min": {
+        "CNC-01": 96.2,
+        "CNC-02": 0.0,
+        "CNC-03": 110.2,
+        "CNC-04": 0.0
+      },
+      "congestion_threshold_min": 48.0,
+      "congestion_rate": 0.9,
+      "saving": 45.724,
+      "improvement_pct": 12.79,
+      "astar_stats": {
+        "expanded": 74,
+        "generated": 292,
+        "pushed": 293,
+        "reopened": 0,
+        "max_frontier": 220,
+        "elapsed_ms": 1.24,
+        "optimal": true
+      },
+      "rows": 32
+    },
+    "new_schedule_summary": {
+      "task": "production_schedule",
+      "objective": "minimize makespan under fixed A* process routes (list-schedule decoder)",
+      "algorithm": "A* over order permutations with admissible machine-load / job-chain lower bound",
+      "disabled_machines": [
+        "CNC-02"
+      ],
+      "astar_sequence": [
+        "WO-1001",
+        "WO-1007",
+        "WO-1008",
+        "WO-1002",
+        "WO-1003",
+        "WO-1006",
+        "WO-1005",
+        "WO-1004"
+      ],
+      "baseline_sequence": [
+        "WO-1004",
+        "WO-1001",
+        "WO-1003",
+        "WO-1006",
+        "WO-1008",
+        "WO-1002",
+        "WO-1005",
+        "WO-1007"
+      ],
+      "astar_makespan_min": 112.16,
+      "baseline_makespan_min": 117.56,
+      "saving_min": 5.4,
+      "improvement_pct": 4.59,
+      "astar_total_tardiness_min": 0.0,
+      "baseline_total_tardiness_min": 0.0,
+      "astar_stats": {
+        "expanded": 9331,
+        "generated": 25769,
+        "pushed": 25770,
+        "reopened": 0,
+        "max_frontier": 16440,
+        "elapsed_ms": 220.53,
+        "optimal": true
+      },
+      "optimality_note": "strictly better than greedy incumbent (A* optimal under list-schedule decoder)",
+      "rows": 32
+    }
+  },
+  "optimization": {
+    "process_cost_min": 269.474,
+    "process_baseline_cost_min": 357.22,
+    "baseline_routes": {
+      "F-A": "CNC-01->CNC-04",
+      "F-B": "CNC-03->CNC-03",
+      "F-C": "CNC-02->CNC-02",
+      "F-D": "CNC-01->CNC-04"
+    },
+    "schedule_makespan_min": 71.04,
+    "schedule_baseline_makespan_min": 76.79,
+    "astar_sequence": [
+      "WO-1002",
+      "WO-1005",
+      "WO-1004",
+      "WO-1001",
+      "WO-1003",
+      "WO-1008",
+      "WO-1006",
+      "WO-1007"
+    ],
+    "warehouse_cost_m": 240.8,
+    "warehouse_baseline_cost_m": 405.2,
+    "replanned_process_cost_min": 311.772,
+    "replanned_makespan_min": 112.16
+  },
+  "kpis": {
+    "orders": 8,
+    "pieces": 39,
+    "sensors_online": 13,
+    "alarms_total": 2,
+    "alarms_active": 0,
+    "telemetry_rows": 312,
+    "disabled_machines": 1,
+    "schedule_makespan_min": 71.04,
+    "replanned_makespan_min": 112.16,
+    "planned_pieces": 39
+  },
+  "replan_log": [
+    {
+      "event_id": "REPLAN-001",
+      "timestamp": "2026-12-28T12:23:34+08:00",
+      "trigger_sensor": "S-CNC-02-T",
+      "trigger_metric": "temperature",
+      "trigger_value": 80.9,
+      "threshold": 80.0,
+      "target_device": "CNC-02",
+      "action": "DISABLE_DEVICE_AND_REOPTIMIZE",
+      "disabled_machines": "CNC-02",
+      "affected_orders": "WO-1005|WO-1006",
+      "old_process_cost": 269.474,
+      "replanned_process_cost": 311.772,
+      "old_makespan_min": 71.04,
+      "replanned_makespan_min": 112.16,
+      "replan_baseline_greedy_makespan_min": 117.56,
+      "improvement_vs_replan_greedy_pct": 4.59,
+      "schedule_file": "Output_Data/schedule_replanned.csv",
+      "process_file": "Output_Data/process_plan_replanned.csv",
+      "details": "{\"astar_routes\": {\"F-A\": \"CNC-01->CNC-04\", \"F-B\": \"CNC-03->CNC-03\", \"F-C\": \"CNC-03->CNC-03\", \"F-D\": \"CNC-01->CNC-04\"}, \"replanned_sequence\": [\"WO-1001\", \"WO-1007\", \"WO-1008\", \"WO-1002\", \"WO-1003\", \"WO-1006\", \"WO-1005\", \"WO-1004\"], \"replan_makespan_saving_min\": 5.4, \"schedule_replanned_rows\": 32}"
+    }
+  ]
+}

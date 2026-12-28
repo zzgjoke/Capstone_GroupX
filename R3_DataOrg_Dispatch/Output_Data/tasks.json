@@ -1,0 +1,282 @@
+{
+  "schema": "mes.transport_tasks.v1",
+  "generated_at": "2026-12-28T16:31:29+08:00",
+  "source": "factory_data.json#warehouse_tasks",
+  "agv": {
+    "count": 2,
+    "depot": "AGV-DEPOT",
+    "default_speed_mps": 0.75
+  },
+  "task_count": 12,
+  "counts": {
+    "INBOUND": 6,
+    "OUTBOUND": 6,
+    "urgent": 3
+  },
+  "tasks": [
+    {
+      "task_id": "WH-T01",
+      "type": "OUTBOUND",
+      "order_id": "WO-1001",
+      "item": "GBX-220 成品",
+      "qty": 6,
+      "priority": "HIGH",
+      "urgent": true,
+      "deadline_slot": 2,
+      "pickup": "WH-A",
+      "dropoff": "CONV-OUT",
+      "pickup_xy_m": [
+        31.5,
+        4.2
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.68,
+      "service_s": 100.8
+    },
+    {
+      "task_id": "WH-T02",
+      "type": "INBOUND",
+      "order_id": "WO-1002",
+      "item": "GBX-220 半成品",
+      "qty": 4,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-B",
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        36.0,
+        4.2
+      ],
+      "service_min": 1.52,
+      "service_s": 91.2
+    },
+    {
+      "task_id": "WH-T03",
+      "type": "INBOUND",
+      "order_id": "WO-1003",
+      "item": "GBX-180 半成品",
+      "qty": 5,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-C",
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        31.5,
+        6.4
+      ],
+      "service_min": 1.6,
+      "service_s": 96.0
+    },
+    {
+      "task_id": "WH-T04",
+      "type": "OUTBOUND",
+      "order_id": "WO-1004",
+      "item": "GBX-180 成品",
+      "qty": 4,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "WH-D",
+      "dropoff": "CONV-OUT",
+      "pickup_xy_m": [
+        36.0,
+        6.4
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.52,
+      "service_s": 91.2
+    },
+    {
+      "task_id": "WH-T05",
+      "type": "OUTBOUND",
+      "order_id": "WO-1006",
+      "item": "FLG-260 成品",
+      "qty": 5,
+      "priority": "HIGH",
+      "urgent": true,
+      "deadline_slot": 4,
+      "pickup": "WH-C",
+      "dropoff": "CONV-OUT",
+      "pickup_xy_m": [
+        31.5,
+        6.4
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.6,
+      "service_s": 96.0
+    },
+    {
+      "task_id": "WH-T06",
+      "type": "INBOUND",
+      "order_id": "WO-1005",
+      "item": "FLG-260 半成品",
+      "qty": 6,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-D",
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        36.0,
+        6.4
+      ],
+      "service_min": 1.68,
+      "service_s": 100.8
+    },
+    {
+      "task_id": "WH-T07",
+      "type": "INBOUND",
+      "order_id": "WO-1007",
+      "item": "SHF-120 半成品",
+      "qty": 4,
+      "priority": "HIGH",
+      "urgent": true,
+      "deadline_slot": 6,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-A",
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        31.5,
+        4.2
+      ],
+      "service_min": 1.52,
+      "service_s": 91.2
+    },
+    {
+      "task_id": "WH-T08",
+      "type": "OUTBOUND",
+      "order_id": "WO-1002",
+      "item": "GBX-220 成品",
+      "qty": 4,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "WH-B",
+      "dropoff": "CONV-OUT",
+      "pickup_xy_m": [
+        36.0,
+        4.2
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.52,
+      "service_s": 91.2
+    },
+    {
+      "task_id": "WH-T09",
+      "type": "OUTBOUND",
+      "order_id": "WO-1006",
+      "item": "FLG-260 成品",
+      "qty": 5,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "WH-A",
+      "dropoff": "CONV-OUT",
+      "pickup_xy_m": [
+        31.5,
+        4.2
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.6,
+      "service_s": 96.0
+    },
+    {
+      "task_id": "WH-T10",
+      "type": "INBOUND",
+      "order_id": "WO-1008",
+      "item": "SHF-120 半成品",
+      "qty": 5,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-C",
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        31.5,
+        6.4
+      ],
+      "service_min": 1.6,
+      "service_s": 96.0
+    },
+    {
+      "task_id": "WH-T11",
+      "type": "OUTBOUND",
+      "order_id": "WO-1008",
+      "item": "SHF-120 成品",
+      "qty": 5,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "WH-D",
+      "dropoff": "CONV-OUT",
+      "pickup_xy_m": [
+        36.0,
+        6.4
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.6,
+      "service_s": 96.0
+    },
+    {
+      "task_id": "WH-T12",
+      "type": "INBOUND",
+      "order_id": "WO-1004",
+      "item": "GBX-180 半成品",
+      "qty": 4,
+      "priority": "NORMAL",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-B",
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        36.0,
+        4.2
+      ],
+      "service_min": 1.52,
+      "service_s": 91.2
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b14">
+  <title>Capstone 3 · 数字孪生车间实时调度指挥中心</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b14'/%3E%3Cpath d='M32 5 55 18v28L32 59 9 46V18Z' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Cpath d='M22 44V20h5l10 14V20h5v24h-5L27 30v14Z' fill='%237dd3fc'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/dashboard.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="top" id="top">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="brand-line"><strong>NEXUS GEARWORKS</strong><span class="tag">CAPSTONE 3</span></div>
+        <h1>数字孪生车间 · 实时调度指挥中心</h1>
+        <p class="sub">DXF 空间提取 · A* 工艺/排产/仓储优化 · MQTT 实时遥测 · 告警自动重优化</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="conn" id="connBadge"><i></i><span id="connText">连接中…</span></div>
+      <div class="phase" id="phaseBadge">STARTING</div>
+      <div class="clock"><strong id="clock">--:--:--</strong><span id="dateText">----</span></div>
+      <a class="ghost-btn" id="siteLink" href="/site/" target="_blank" rel="noopener">NEXUS 三维孪生 ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="static-notice" id="staticNotice" hidden role="note" aria-label="静态托管说明">
+      <div class="sn-mark">STATIC<small>GitHub Pages</small></div>
+      <div class="sn-body">
+        <strong>当前为纯静态托管：实时大屏需连接本地后端</strong>
+        <p>GitHub Pages / raw 只提供页面与静态资源，不会返回 MQTT 遥测或 SSE 推送。启动本地实时服务后打开 <a href="http://127.0.0.1:5055/" target="_blank" rel="noopener"><code>http://127.0.0.1:5055/</code></a> 查看完整实时大屏（13 传感器 / 312 条遥测 / 告警重优化）。</p>
+        <p>本地启动：在 <code>Capstone3</code> 运行 <code>powershell -File .\start_live.ps1 -WithSite</code>；由仓库恢复时运行 <code>Python_Scripts\capstone3_digital_twin\start_live.ps1</code>。接口 <code>/api/state</code> · <code>/api/stream</code> · <code>/api/optimization</code> 由 Flask + SSE 提供。</p>
+      </div>
+      <div class="sn-actions">
+        <a class="sn-btn primary" href="http://127.0.0.1:5055/" target="_blank" rel="noopener">打开本地实时大屏 ↗</a>
+        <a class="sn-btn" href="../">返回 NEXUS 三维站点</a>
+      </div>
+    </section>
+    <section class="kpi-row" id="kpiRow" aria-label="关键运行指标">
+      <div class="kpi"><span>运行阶段</span><strong id="kpiPhase">—</strong><em id="kpiPhaseSub">等待运行时数据</em></div>
+      <div class="kpi"><span>工单 / 计划件数</span><strong id="kpiOrders">—</strong><em id="kpiOrdersSub">A* 工艺路线已下发</em></div>
+      <div class="kpi"><span>排产 makespan</span><strong id="kpiMakespan">—<small>min</small></strong><em id="kpiMakespanSub">贪心基线 —</em></div>
+      <div class="kpi"><span>在线传感器</span><strong id="kpiSensors">—</strong><em id="kpiSensorsSub">13 个 DXF 传感器点</em></div>
+      <div class="kpi"><span>告警 / 禁用设备</span><strong id="kpiAlarm">—</strong><em id="kpiAlarmSub">阈值实时判定</em></div>
+      <div class="kpi"><span>遥测样本</span><strong id="kpiRows">—</strong><em id="kpiRowsSub">sensor_log.csv</em></div>
+    </section>
+
+    <section class="main-grid" id="layoutSection">
+      <div class="panel layout-panel">
+        <div class="panel-head">
+          <div><span class="eyebrow">FACTORY LAYOUT · DXF → SHAPELY</span><h2>车间实时布局与设备状态</h2></div>
+          <div class="legend">
+            <span><i class="dot run"></i>运行</span>
+            <span><i class="dot off"></i>告警禁用</span>
+            <span><i class="dot sen"></i>传感器</span>
+            <span><i class="dot agv-in"></i>AGV 入库</span>
+            <span><i class="dot agv-out"></i>AGV 出库</span>
+          </div>
+        </div>
+        <div class="layout-wrap"><svg id="layoutSvg" viewBox="0 0 40000 24000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="工厂实时布局：设备、传感器与 AGV 路径"></svg></div>
+        <div class="inspect-bar" id="inspectBar" aria-live="polite">
+          <span class="inspect-tag">交互提示</span>
+          <div class="inspect-body">点击布局中的设备 / 传感器，或点击甘特图任务条，查看实时状态与关联排程。</div>
+        </div>
+        <div class="layout-foot" id="layoutFoot">等待 factory_data.json …</div>
+      </div>
+
+      <aside class="side-col">
+        <div class="panel alarm-panel">
+          <div class="panel-head"><div><span class="eyebrow">ALARM → DISABLE → A* REPLAN</span><h2>告警与自动重优化</h2></div><span class="count-badge" id="alarmCount">0</span></div>
+          <div id="alarmList" class="alarm-list"><div class="empty">暂无告警，所有设备运行正常</div></div>
+          <div class="replan-card" id="replanCard">
+            <div class="replan-title"><span>自动重优化记录</span><b id="replanEvent">—</b></div>
+            <div class="replan-grid">
+              <div><span>原 makespan</span><strong id="replanOld">—</strong></div>
+              <div><span>重优化后</span><strong id="replanNew">—</strong></div>
+              <div><span>较贪心节省</span><strong id="replanSaving">—</strong></div>
+            </div>
+            <p id="replanRoutes" class="replan-routes">等待告警触发自动重优化 …</p>
+          </div>
+        </div>
+        <div class="panel event-panel">
+          <div class="panel-head"><div><span class="eyebrow">LIVE EVENT STREAM</span><h2>实时事件</h2></div></div>
+          <div id="eventList" class="event-list"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel opt-panel" aria-label="三类 A* 优化结果">
+      <div class="panel-head">
+        <div><span class="eyebrow">A* vs GREEDY BASELINE</span><h2>三类 A* 优化结果对比</h2></div>
+        <span class="meta">数据来源：optimization_summary.json / 交付 CSV</span>
+      </div>
+      <div class="opt-grid" id="optGrid">
+        <div class="opt-card" data-task="process"><span class="opt-name">① 工艺路径优化</span><div class="opt-values"><strong id="optProcA">—</strong><small>贪心 <b id="optProcB">—</b></small></div><div class="bar"><i id="optProcBar"></i></div><em id="optProcNote">—</em></div>
+        <div class="opt-card" data-task="schedule"><span class="opt-name">② 生产调度优化</span><div class="opt-values"><strong id="optSchedA">—</strong><small>贪心 <b id="optSchedB">—</b></small></div><div class="bar"><i id="optSchedBar"></i></div><em id="optSchedNote">—</em></div>
+        <div class="opt-card" data-task="warehouse"><span class="opt-name">③ 出入库/AGV 次序优化</span><div class="opt-values"><strong id="optWhA">—</strong><small>贪心 <b id="optWhB">—</b></small></div><div class="bar"><i id="optWhBar"></i></div><em id="optWhNote">—</em></div>
+      </div>
+    </section>
+
+    <section class="panel process-panel" id="processPanel" aria-label="工艺路径与 CNC 负荷">
+      <div class="panel-head">
+        <div><span class="eyebrow">PROCESS ROUTING & CNC LOAD BALANCE</span><h2>工艺路线、CNC 负荷与工单工序矩阵</h2></div>
+        <span class="meta" id="processMeta">数据来源：process_plan.csv / optimization_summary.json</span>
+      </div>
+      <div class="process-grid">
+        <div class="process-block">
+          <h3 class="sub-title">产品族工艺路线 <small>A* 与贪心对照</small></h3>
+          <div class="family-list" id="familyList"><div class="empty">等待工艺路径数据…</div></div>
+        </div>
+        <div class="process-block">
+          <h3 class="sub-title">CNC 负荷对比 <small>单位 min · 竖线为拥堵阈值</small></h3>
+          <div class="load-chart" id="loadChart"><div class="empty">等待 CNC 负荷数据…</div></div>
+        </div>
+      </div>
+      <div class="process-block process-matrix-block">
+        <h3 class="sub-title">工单 × 工序分配矩阵 <small>8 工单 / 32 工序 · 点击可回看工艺文件</small></h3>
+        <div class="matrix-wrap" id="processMatrix"><div class="empty">等待 process_plan.csv …</div></div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="panel-head"><div><span class="eyebrow">MQTT TELEMETRY · 13 SENSOR POINTS</span><h2>传感器实时遥测</h2></div><span class="meta" id="sensorMeta">等待数据 …</span></div>
+        <div class="sensor-grid" id="sensorGrid"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><span class="eyebrow">FLEXIBLE JOB SHOP · CMM-01</span><h2>工单排程甘特图</h2></div>
+          <div class="toggle" role="group" aria-label="甘特图模式"><button id="ganttBase" class="active" type="button" aria-pressed="true">A* 基线</button><button id="ganttReplan" type="button" aria-pressed="false">告警重优化</button></div>
+        </div>
+        <div class="gantt-wrap"><svg id="ganttSvg" viewBox="0 0 920 330" preserveAspectRatio="xMidYMid meet" aria-label="工单排程甘特图"></svg></div>
+        <div class="gantt-legend"><span><i style="background:#38bdf8"></i>OP10/20 CNC</span><span><i style="background:#a78bfa"></i>OP30 CMM</span><span><i style="background:#34d399"></i>OP40 CONV</span><span id="ganttMeta"></span></div>
+      </div>
+    </section>
+
+    <section class="panel wh-panel" aria-label="仓储出入库与 AGV 优化序列">
+      <div class="panel-head"><div><span class="eyebrow">AGV INBOUND / OUTBOUND SEQUENCING</span><h2>仓储出入库与 AGV 优化序列</h2></div><span class="meta" id="whMeta">—</span></div>
+      <div class="wh-list" id="whList"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Capstone 3 · 数字孪生车间 — 工艺路径、加工优先级与出入库次序优化</span>
+    <span>Flask REST + SSE · paho-mqtt · ezdxf + shapely · A* · <b id="footSeq">seq 0</b> · <a href="#top">回到顶部 ↑</a></span>
+  </footer>
+  <script src="static/dashboard.js"></script>
+</body>
+</html>

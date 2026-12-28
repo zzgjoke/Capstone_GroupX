@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07141d">
+  <meta name="description" content="NEXUS GEARWORKS 精密齿轮数字孪生车间：齿轮加工、热处理、磨削、齿轮箱总装与在线检测全流程实时三维监控。">
+  <title>NEXUS GEARWORKS · 全厂总览 · 单模块模式</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306141b'/%3E%3Cpath d='M29 8h6l1 5.8a17 17 0 0 1 4.2 1.8l5-2.7 4.2 4.2-2.7 5a17 17 0 0 1 1.8 4.2L54 27v6l-5.8 1a17 17 0 0 1-1.8 4.2l2.7 5-4.2 4.2-5-2.7a17 17 0 0 1-4.2 1.8L35 52h-6l-1-5.8a17 17 0 0 1-4.2-1.8l-5 2.7-4.2-4.2 2.7-5a17 17 0 0 1-1.8-4.2L10 33v-6l5.8-1a17 17 0 0 1 1.8-4.2l-2.7-5 4.2-4.2 5 2.7a17 17 0 0 1 4.2-1.8L29 8Zm3 16a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z' fill='%2345f0ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../modules/overview/module.css" data-module-style="overview">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="数字孪生车间三维场景"></canvas>
+    <div class="scene-vignette"></div>
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <!-- Boot screen -->
+    <div class="boot" id="boot">
+      <div class="boot-inner">
+        <div class="boot-gear">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M29 5h6l1.5 7.2a22 22 0 0 1 5.4 2.3l6.5-3.5 4.3 4.3-3.5 6.5a22 22 0 0 1 2.3 5.4L59 29v6l-7.2 1.5a22 22 0 0 1-2.3 5.4l3.5 6.5-4.3 4.3-6.5-3.5a22 22 0 0 1-5.4 2.3L35 59h-6l-1.5-7.2a22 22 0 0 1-5.4-2.3l-6.5 3.5-4.3-4.3 3.5-6.5a22 22 0 0 1-2.3-5.4L5 35v-6l7.2-1.5a22 22 0 0 1 2.3-5.4l-3.5-6.5 4.3-4.3 6.5 3.5a22 22 0 0 1 5.4-2.3L29 5Zm3 17a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/>
+          </svg>
+        </div>
+        <div class="boot-brand">NEXUS<span>GEARWORKS</span></div>
+        <div class="boot-text">正在同步数字孪生体</div>
+        <div class="boot-bar"><i></i></div>
+        <div class="boot-status"><span id="bootStatus">连接边缘网关</span><b>01 / 03</b></div>
+      </div>
+    </div>
+
+    <!-- Top navigation -->
+    <header class="topbar">
+      <div class="plant-switch">
+        <span class="live-dot"></span>
+        <span class="plant-copy">
+          <small>当前孪生体 / DIGITAL TWIN</small>
+          <strong>A-01 精密齿轮制造基地</strong>
+        </span>
+        <span class="plant-line"></span>
+        <span class="plant-meta">1:1 映射<small>12 ms</small></span>
+        <button class="chev" aria-label="切换孪生体">
+          <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+      </div>
+
+      <div class="gsearch" id="gsearch">
+        <div class="gsearch-box" id="gsearchBox">
+          <svg class="gsearch-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input type="text" id="gsearchInput" class="gsearch-input" placeholder="搜索图纸：图号 / 名称 / 规格 / 参数" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="gsearchList" aria-autocomplete="list" aria-label="搜索齿轮箱和紧固件图纸">
+          <button type="button" class="gsearch-clear" id="gsearchClear" aria-label="清空搜索" title="清空搜索" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+          <kbd class="gsearch-kbd" aria-hidden="true">Ctrl K</kbd>
+        </div>
+        <div class="gsearch-panel" id="gsearchPanel" hidden>
+          <div class="gsearch-tabs" role="group" aria-label="图纸类别筛选">
+            <button type="button" class="gsearch-tab active" data-gs-filter="all" aria-pressed="true" tabindex="-1">全部 <b data-gs-count="all">0</b></button>
+            <button type="button" class="gsearch-tab" data-gs-filter="gearbox" aria-pressed="false" tabindex="-1">齿轮箱 <b data-gs-count="gearbox">0</b></button>
+            <button type="button" class="gsearch-tab" data-gs-filter="fastener" aria-pressed="false" tabindex="-1">紧固件 <b data-gs-count="fastener">0</b></button>
+            <span class="gsearch-summary" id="gsearchSummary"></span>
+          </div>
+          <div class="gsearch-body" id="gsearchBody">
+            <div class="gsearch-list" id="gsearchList" role="listbox" aria-label="图纸搜索结果"></div>
+          </div>
+          <div class="gsearch-foot" aria-hidden="true">
+            <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+            <span><kbd>Enter</kbd> 打开图纸</span>
+            <span><kbd>Alt</kbd>+<kbd>Enter</kbd> 三维模型</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-stats">
+        <div class="top-stat">
+          <span>产线状态</span>
+          <strong class="accent-green"><i class="pulse-dot"></i>RUNNING</strong>
+        </div>
+        <div class="top-stat">
+          <span>同步频率</span>
+          <strong id="fpsStat">60 <em>FPS</em></strong>
+        </div>
+        <div class="top-stat">
+          <span>车间环境</span>
+          <strong>22.4 <em>°C</em></strong>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="clock">
+          <strong id="clock">14:28:36</strong>
+          <span id="date">2026.12.11 周五</span>
+        </div>
+        <div class="shift">
+          <span>A班</span>
+          <small>08:00 — 20:00</small>
+        </div>
+        <button class="top-icon" id="soundBtn" aria-label="提示音开关" title="提示音">
+          <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+        <button class="top-icon" id="fullscreenBtn" aria-label="全屏显示" title="全屏">
+          <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        </button>
+        <div class="user-card">
+          <span class="avatar">陈</span>
+          <span><strong>陈工</strong><small>工程师</small></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Left navigation rail -->
+    <aside class="rail" aria-label="主导航">
+      <div class="rail-group">
+        <div class="rail-views" id="railViews"></div>
+        <button class="rail-btn rail-design" data-view="design" aria-label="齿轮箱参数化设计" title="齿轮箱参数化设计">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="m12 2.8 1.2 2.3 2.5-.5.6 2.5 2.3 1.2-1.1 2.3 1.1 2.3-2.3 1.2-.6 2.5-2.5-.5-1.2 2.3-1.2-2.3-2.5.5-.6-2.5-2.3-1.2 1.1-2.3-1.1-2.3 2.3-1.2.6-2.5 2.5.5L12 2.8Z"/></svg>
+          <span>齿轮箱</span>
+        </button>
+        <button class="rail-btn rail-design" data-view="fastener" aria-label="紧固件参数化设计" title="紧固件参数化设计">
+          <svg viewBox="0 0 24 24"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><circle cx="12" cy="12" r="3.4"/></svg>
+          <span>紧固件</span>
+        </button>
+      </div>
+      <div class="rail-group rail-bottom">
+        <button class="rail-btn" data-view="help" aria-label="帮助中心" title="帮助中心">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.5-1.5 1.1-1.5 2.3"/><path d="M12 17.5h.01"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Left HUD panel -->
+    <section class="panel left-panel" aria-label="全厂运行指标">
+      <div class="panel-head">
+        <div>
+          <span class="eyebrow">PLANT PERFORMANCE</span>
+          <h2>全厂运行指数</h2>
+        </div>
+        <span class="live-chip"><i></i>LIVE</span>
+      </div>
+
+      <div class="oee-block">
+        <div class="oee-ring" id="oeeRing" style="--v:86.4">
+          <div class="oee-center">
+            <strong id="oeeValue">86.4</strong><span>%</span>
+            <small>OEE</small>
+          </div>
+        </div>
+        <div class="oee-side">
+          <div class="oee-row"><span>时间开动率</span><b>92.1%</b><i><em style="width:92.1%"></em></i></div>
+          <div class="oee-row"><span>性能开动率</span><b>95.6%</b><i><em style="width:95.6%"></em></i></div>
+          <div class="oee-row"><span>质量合格率</span><b>99.2%</b><i><em style="width:99.2%"></em></i></div>
+          <div class="oee-note"><span class="up">↗ 2.6%</span> 较昨日提升</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span>今日产量</span>
+          <strong id="kpiOutput">12,480<small>件</small></strong>
+          <b class="up">+8.6%</b>
+        </div>
+        <div class="kpi">
+          <span>一次良率</span>
+          <strong id="kpiYield">99.2<small>%</small></strong>
+          <b class="up">+0.3%</b>
+        </div>
+        <div class="kpi">
+          <span>单位能耗</span>
+          <strong id="kpiEnergy">3.82<small>kWh</small></strong>
+          <b class="down">−4.1%</b>
+        </div>
+        <div class="kpi">
+          <span>在制品</span>
+          <strong id="kpiWip">326<small>件</small></strong>
+          <b class="neutral">流转正常</b>
+        </div>
+      </div>
+
+      <div class="subhead">
+        <span>关键设备健康度</span>
+        <button class="text-btn" id="allEquipment">全部设备 <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="health-list">
+        <div class="health-item">
+          <div class="eq-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM8 10h8M8 14h5"/></svg></div>
+          <div class="health-main">
+            <div><strong>数控滚齿机</strong><small>CNC-03</small><span class="dot ok"></span></div>
+            <div class="bar"><i style="width:96%"></i></div>
+          </div>
+          <b>96<small>%</small></b>
+        </div>
+        <div class="health-item">
+          <div class="eq-icon"><svg viewBox="0 0 24 24"><path d="M6 20V8l6-4 6 4v12M9 20v-5h6v5M9 9h6"/></svg></div>
+          <div class="health-main">
+            <div><strong>可控气氛热处理炉</strong><small>HT-01</small><span class="dot warn"></span></div>
+            <div class="bar"><i class="warn" style="width:88%"></i></div>
+          </div>
+          <b>88<small>%</small></b>
+        </div>
+        <div class="health-item">
+          <div class="eq-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 5V3M19 12h2M12 19v2M5 12H3"/></svg></div>
+          <div class="health-main">
+            <div><strong>蜗杆砂轮磨齿机</strong><small>GR-02</small><span class="dot ok"></span></div>
+            <div class="bar"><i style="width:92%"></i></div>
+          </div>
+          <b>92<small>%</small></b>
+        </div>
+        <div class="health-item">
+          <div class="eq-icon"><svg viewBox="0 0 24 24"><path d="M5 18V9l4-3 4 3v9M17 6v12M13 18h8M3 18h14"/><circle cx="17" cy="4" r="2"/></svg></div>
+          <div class="health-main">
+            <div><strong>六轴装配机器人</strong><small>RB-07</small><span class="dot ok"></span></div>
+            <div class="bar"><i style="width:94%"></i></div>
+          </div>
+          <b>94<small>%</small></b>
+        </div>
+      </div>
+
+      <div class="alert-card">
+        <span class="alert-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>
+        </span>
+        <div>
+          <strong>热处理炉 #2 温度偏差</strong>
+          <small>偏差 +4.2°C · 已自动补偿 · 14:27</small>
+        </div>
+        <button aria-label="查看告警"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- Scene HUD -->
+    <div class="scene-title">
+      <span class="scene-kicker"><i class="live-dot"></i><span id="sceneKicker">REAL-TIME DIGITAL TWIN</span></span>
+      <h1 id="sceneHeading">全厂实时态势</h1>
+      <p id="sceneSubline">原料车间 <span>→</span> 齿轮加工 <span>→</span> 总装检测 <span>→</span> 成品车间</p>
+    </div>
+
+    <div class="scene-toolbar">
+      <button class="tool-btn active" id="orbitBtn" title="自动环绕">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M3 18v-4h4M21 6v4h-4"/></svg>
+        <span>环绕</span>
+      </button>
+      <button class="tool-btn active" id="labelsBtn" title="显示工位标注">
+        <svg viewBox="0 0 24 24"><path d="M20 13 11 22l-9-9V3h10l8 8v2Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+        <span>标注</span>
+      </button>
+      <button class="tool-btn active tool-route" id="routeBtn" title="显示工艺路线导光带">
+        <svg viewBox="0 0 24 24"><path d="M4 19c3 0 3.5-7 6.5-7s3.5 4 6.5 4 2.5-3 2.5-3"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="13" r="1.6"/></svg>
+        <span>路线</span>
+      </button>
+      <button class="tool-btn active tool-pipes" id="pipesBtn" title="显示端到端管线">
+        <svg viewBox="0 0 24 24"><path d="M3 8h7a3 3 0 0 1 3 3v2a3 3 0 0 0 3 3h5"/><path d="M3 5v6M21 13v6"/><path d="M10 11h4"/></svg>
+        <span>管线</span>
+      </button>
+      <button class="tool-btn" id="resetBtn" title="复位视角">
+        <svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1 .8 7"/></svg>
+        <span>复位</span>
+      </button>
+      <button class="tool-btn tool-immersive" id="immersiveBtn" title="宽屏查看全厂">
+        <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        <span>宽屏</span>
+      </button>
+      <span class="tool-sep"></span>
+      <button class="tool-btn tool-play" id="tourBtn" title="流程自动巡演">
+        <svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8V4Z"/></svg>
+        <span>巡演</span>
+      </button>
+    </div>
+
+    <div class="scene-hint">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      滚轮缩放 · 拖拽旋转 · 点击设备查看实时数据
+    </div>
+
+    <!-- Right insight panel: switches between overview / flow / equipment / quality / energy -->
+    <section class="panel right-panel" id="insightPanel" aria-label="运营洞察面板" data-view="overview">
+      <div class="panel-head view-head">
+        <div>
+          <span class="eyebrow" id="viewEyebrow">PLANT OVERVIEW</span>
+          <h2 id="viewTitle">全厂总览</h2>
+        </div>
+        <div class="view-head-right">
+          <span class="live-chip"><i></i>LIVE</span>
+          <button class="view-close" id="viewClose" type="button" aria-label="收起洞察面板" title="收起">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="view-tabs" id="viewTabs" role="tablist" aria-label="运营视图切换">
+      </div>
+
+      <div class="view-panes" id="viewPanes">
+</div>
+    </section>
+
+    <!-- Bottom process bar -->
+    <section class="flow-panel" aria-label="原料到成品全流程">
+      <div class="flow-head">
+        <div class="flow-title">
+          <span class="eyebrow">MATERIAL FLOW / END-TO-END</span>
+          <h2>原料 <i>→</i> 成品 · 全流程追踪</h2>
+        </div>
+        <div class="flow-legend">
+          <span><i class="lg done"></i>已完成</span>
+          <span><i class="lg active"></i>执行中</span>
+          <span><i class="lg waiting"></i>待执行</span>
+        </div>
+        <button class="tour-cta" id="tourCta">
+          <svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8V4Z"/></svg>
+          <span>自动巡演</span>
+        </button>
+      </div>
+      <div class="flow-steps" id="flowSteps">
+        <div class="flow-track"><i id="flowTrackFill"></i></div>
+        <button class="flow-step active" data-index="0">
+          <span class="step-node"><i></i></span>
+          <span class="step-no">01</span>
+          <span class="step-copy"><strong>原料入库</strong><small>WH-01 · 库存充足</small></span>
+        </button>
+        <button class="flow-step" data-index="1">
+          <span class="step-node"><i></i></span>
+          <span class="step-no">02</span>
+          <span class="step-copy"><strong>下料锻坯</strong><small>OP-20 · 运行中</small></span>
+        </button>
+        <button class="flow-step" data-index="2">
+          <span class="step-node"><i></i></span>
+          <span class="step-no">03</span>
+          <span class="step-copy"><strong>齿轮加工</strong><small>OP-30 · 运行中</small></span>
+        </button>
+        <button class="flow-step" data-index="3">
+          <span class="step-node"><i></i></span>
+          <span class="step-no">04</span>
+          <span class="step-copy"><strong>热处理</strong><small>OP-40 · 保温中</small></span>
+        </button>
+        <button class="flow-step" data-index="4">
+          <span class="step-node"><i></i></span>
+          <span class="step-no">05</span>
+          <span class="step-copy"><strong>精密磨削</strong><small>OP-50 · 运行中</small></span>
+        </button>
+        <button class="flow-step" data-index="5">
+          <span class="step-node"><i></i></span>
+          <span class="step-no">06</span>
+          <span class="step-copy"><strong>总成装配</strong><small>OP-60 · 装配中</small></span>
+        </button>
+        <button class="flow-step" data-index="6">
+          <span class="step-node"><i></i></span>
+          <span class="step-no">07</span>
+          <span class="step-copy"><strong>在线检测</strong><small>QC-01 · 检测中</small></span>
+        </button>
+        <button class="flow-step" data-index="7">
+          <span class="step-node"><i></i></span>
+          <span class="step-no">08</span>
+          <span class="step-copy"><strong>成品入库</strong><small>FG-01 · 待发运</small></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Gearbox parametric designer -->
+    <div class="designer" id="designer" aria-hidden="true">
+      <div class="designer-backdrop" data-designer-close></div>
+      <section class="designer-panel" role="dialog" aria-modal="true" aria-labelledby="designerTitle">
+        <header class="designer-head">
+          <div class="designer-heading">
+            <span class="eyebrow">PARAMETRIC GEARBOX / GBX-2407</span>
+            <h2 id="designerTitle">齿轮箱参数化设计</h2>
+            <p>输入设计参数，实时求解齿轮副与箱体尺寸，同步生成三维模型与 A3 工程图纸</p>
+          </div>
+          <div class="designer-head-right">
+            <div class="dz-mode-switch" role="tablist" aria-label="设计视图切换">
+              <button type="button" role="tab" data-dz-mode="model" class="active" aria-selected="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.6 20.5 7.3v9.4L12 21.4 3.5 16.7V7.3L12 2.6Z"/><path d="M3.7 7.4 12 12l8.3-4.6M12 12v9.3"/></svg>
+                <span>三维模型</span>
+              </button>
+              <button type="button" role="tab" data-dz-mode="drawing" aria-selected="false">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="M7 15.5h4.5v-6H7zM14 9.5h3.5M14 12.5h3.5M14 15.5h2.2"/></svg>
+                <span>工程图纸</span>
+              </button>
+            </div>
+            <span class="designer-live"><i></i>实时求解</span>
+            <button class="designer-close" id="designerClose" aria-label="关闭参数化设计器">
+              <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="designer-body">
+          <aside class="designer-controls" id="dzControls">
+            <div class="designer-section-label"><span>DESIGN INPUTS</span><b>01</b></div>
+
+            <div class="ctl-group">
+              <div class="ctl-group-title"><span>功率与转速</span><small>POWER / SPEED</small></div>
+              <div class="dnum-row">
+                <label class="dnum" for="pPower"><span>输入功率 <em>P</em></span>
+                  <div class="dnum-field"><input type="number" id="pPower" min="0.5" max="30" step="0.1" value="7.5" inputmode="decimal" aria-label="输入功率 (kW)"><i>kW</i></div>
+                </label>
+                <label class="dnum" for="pSpeed"><span>输入转速 <em>n1</em></span>
+                  <div class="dnum-field"><input type="number" id="pSpeed" min="200" max="3000" step="10" value="1450" inputmode="numeric" aria-label="输入转速 (r/min)"><i>r/min</i></div>
+                </label>
+              </div>
+            </div>
+
+            <div class="ctl-group">
+              <div class="ctl-group-title"><span>齿轮副几何</span><small>滑块或输入数值</small></div>
+
+              <div class="dctl">
+                <div class="dctl-head"><label for="pModule">模数 <em>m</em> <small style="color:#6b919c;font-size:8px">GB/T 1357</small></label><output id="vModule">2.00 <small>mm</small></output></div>
+                <div class="dctl-body">
+                  <input type="range" id="pModule" min="0" max="6" step="1" value="3" aria-label="模数标准系列滑块（GB/T 1357 第一系列）" title="GB/T 1357 第一系列：1 / 1.25 / 1.5 / 2 / 2.5 / 3 / 4 mm">
+                  <label class="dctl-num" title="GB/T 1357 第一系列标准模数：1 / 1.25 / 1.5 / 2 / 2.5 / 3 / 4 mm，非标准值自动取最近标准模数">
+                    <input type="number" id="nModule" data-dz-num="module" min="1" max="4" step="0.25" value="2" inputmode="decimal" aria-label="模数数值输入 (mm)">
+                    <i>mm</i>
+                  </label>
+                </div>
+                <div class="dctl-scale"><span>1.0</span><span>2.0</span><span>4.0</span></div>
+              </div>
+
+              <div class="dctl">
+                <div class="dctl-head"><label for="pZ1">主动轮齿数 <em>z1</em></label><output id="vZ1">24 <small>T</small></output></div>
+                <div class="dctl-body">
+                  <input type="range" id="pZ1" min="12" max="40" step="1" value="24" aria-label="主动轮齿数滑块">
+                  <label class="dctl-num" title="直接输入主动轮齿数：12 – 40 T">
+                    <input type="number" id="nZ1" data-dz-num="z1" min="12" max="40" step="1" value="24" inputmode="numeric" aria-label="主动轮齿数数值输入 (T)">
+                    <i>T</i>
+                  </label>
+                </div>
+                <div class="dctl-scale"><span>12</span><span>40</span></div>
+              </div>
+
+              <div class="dctl">
+                <div class="dctl-head"><label for="pZ2">从动轮齿数 <em>z2</em></label><output id="vZ2">48 <small>T</small></output></div>
+                <div class="dctl-body">
+                  <input type="range" id="pZ2" min="24" max="90" step="1" value="48" aria-label="从动轮齿数滑块">
+                  <label class="dctl-num" title="直接输入从动轮齿数：24 – 90 T">
+                    <input type="number" id="nZ2" data-dz-num="z2" min="24" max="90" step="1" value="48" inputmode="numeric" aria-label="从动轮齿数数值输入 (T)">
+                    <i>T</i>
+                  </label>
+                </div>
+                <div class="dctl-scale"><span>24</span><span>90</span></div>
+              </div>
+
+              <div class="dctl">
+                <div class="dctl-head"><label for="pWidth">齿宽 <em>b</em></label><output id="vWidth">20 <small>mm</small></output></div>
+                <div class="dctl-body">
+                  <input type="range" id="pWidth" min="10" max="40" step="1" value="20" aria-label="齿宽滑块">
+                  <label class="dctl-num" title="直接输入齿宽：10 – 40 mm">
+                    <input type="number" id="nWidth" data-dz-num="width" min="10" max="40" step="1" value="20" inputmode="numeric" aria-label="齿宽数值输入 (mm)">
+                    <i>mm</i>
+                  </label>
+                </div>
+                <div class="dctl-scale"><span>10</span><span>40</span></div>
+              </div>
+
+              <div class="dctl">
+                <div class="dctl-head"><label for="pAlpha">压力角 <em>α</em> <small style="color:#6b919c;font-size:8px">GB/T 1356</small></label><output id="vAlpha">20.0 <small>°</small></output></div>
+                <div class="dctl-body">
+                  <input type="range" id="pAlpha" min="20" max="20" step="0.5" value="20" aria-label="压力角（GB/T 1356 标准值 20°）" title="GB/T 1356 标准基本齿廓压力角 α = 20°（国标固定值）">
+                  <label class="dctl-num" title="GB/T 1356 标准基本齿廓压力角 α = 20°（国标固定值）">
+                    <input type="number" id="nAlpha" data-dz-num="alpha" min="20" max="20" step="0.5" value="20" inputmode="decimal" aria-label="压力角数值输入 (°)，国标固定 20°" readonly>
+                    <i>°</i>
+                  </label>
+                </div>
+                <div class="dctl-scale"><span>20°</span><span>GB/T 1356</span><span>20°</span></div>
+              </div>
+            </div>
+
+            <div class="ctl-group">
+              <div class="ctl-group-title"><span>材料与精度</span><small>MATERIAL / GRADE</small></div>
+              <div class="dselect-row">
+                <label class="dselect"><span>齿轮材料</span>
+                  <select id="pMaterial">
+                    <option value="20CrMnTi">20CrMnTi 渗碳钢</option>
+                    <option value="42CrMo">42CrMo 调质钢</option>
+                    <option value="40Cr">40Cr 合金钢</option>
+                  </select>
+                </label>
+                <label class="dselect"><span>精度等级</span>
+                  <select id="pPrecision" title="GB/T 10095.1 圆柱齿轮精度制">
+                    <option value="6">GB/T 10095.1 · 6 级</option>
+                    <option value="7" selected>GB/T 10095.1 · 7 级</option>
+                    <option value="8">GB/T 10095.1 · 8 级</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="designer-section-label preset-label"><span>QUICK PRESETS</span><b>02</b></div>
+            <div class="preset-row">
+              <button type="button" data-preset="economy">经济型</button>
+              <button type="button" data-preset="torque">大扭矩</button>
+              <button type="button" data-preset="ratio">高速比</button>
+              <button type="button" data-preset="compact">紧凑型</button>
+            </div>
+
+            <button class="dz-btn dz-btn-drawing" id="dzOpenDrawing" type="button">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="M7 15.5h4.5v-6H7zM14 9.5h3.5M14 12.5h3.5M14 15.5h2.2"/></svg>
+              <span>生成工程图纸</span><small>4 张 A3 图纸 · 实时联动</small>
+            </button>
+
+            <div class="designer-buttons">
+              <button class="dz-btn" id="designerReset" type="button">重置参数</button>
+              <button class="dz-btn" id="designerExport" type="button">导出 JSON</button>
+              <button class="dz-btn dz-btn-primary" id="designerSync" type="button">同步至 MES</button>
+            </div>
+          </aside>
+
+          <div class="designer-workspace">
+            <div class="designer-model" id="dzModelPane">
+              <div class="designer-stage">
+                <canvas id="designerCanvas" aria-label="参数化齿轮箱三维预览"></canvas>
+                <div class="stage-grid"></div>
+                <div class="stage-top">
+                  <span class="stage-chip"><i></i>LIVE GEOMETRY</span>
+                  <span class="stage-chip mono" id="stageTeeth">24T / 48T</span>
+                </div>
+                <div class="stage-actions" role="group" aria-label="三维模型导出">
+                  <button type="button" class="stage-btn" id="dzExport3d" title="导出 AutoCAD 三维模型（3D DXF · R2007 / AC1021 · 3DFACE 三角网格 · 按部件分层 · 单位 mm）">
+                    <svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="m8 13 4-2 4 2v3l-4 2-4-2z"/></svg>
+                    <span>导出 3D DXF</span>
+                  </button>
+                  <button type="button" class="stage-btn stage-btn-accent" id="dzRenderPng" title="渲染 2400 × 1800 工作室级三维效果图（PNG · 金属反射 / 接触阴影 / 渐变背景）">
+                    <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><circle cx="9" cy="10.5" r="1.6"/><path d="m5 17 4.5-4 3 2.6L16 12l3 3.4"/></svg>
+                    <span>渲染 PNG</span>
+                  </button>
+                </div>
+                <div class="stage-ratio">
+                  <span>TRANSMISSION RATIO</span>
+                  <strong id="stageRatio">i = 2.00</strong>
+                </div>
+                <div class="stage-tag driver">
+                  <span>主动轮</span><b id="tagDriver">z1 24 · d1 48.0</b>
+                </div>
+                <div class="stage-tag driven">
+                  <span>从动轮</span><b id="tagDriven">z2 48 · d2 96.0</b>
+                </div>
+                <div class="stage-hint">
+                  <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg>
+                  拖拽旋转 · 滚轮缩放
+                </div>
+              </div>
+
+              <aside class="designer-metrics">
+                <div class="designer-section-label"><span>SOLVER OUTPUT</span><b>03</b></div>
+                <div class="dm-grid">
+                  <div class="dm-card"><span>传动比</span><strong id="dmRatio">2.00</strong><small>i = z2 / z1</small></div>
+                  <div class="dm-card"><span>中心距</span><strong id="dmCenter">72.0</strong><small>a / mm</small></div>
+                  <div class="dm-card"><span>分度圆 d1</span><strong id="dmD1">48.0</strong><small>mm</small></div>
+                  <div class="dm-card"><span>分度圆 d2</span><strong id="dmD2">96.0</strong><small>mm</small></div>
+                  <div class="dm-card"><span>齿顶圆</span><strong id="dmDa">52 / 100</strong><small>da1 / da2 · mm</small></div>
+                  <div class="dm-card"><span>重合度</span><strong id="dmContact">1.68</strong><small>εα</small></div>
+                  <div class="dm-card"><span>输出扭矩</span><strong id="dmTorque">96</strong><small>T2 / N·m</small></div>
+                  <div class="dm-card"><span>节线速度</span><strong id="dmVelocity">3.64</strong><small>v / m/s</small></div>
+                </div>
+
+                <div class="dm-note">
+                  <span>齿轮副几何</span>
+                  <b id="dmSummary">m2 · 24/48 · α20.0° · b20 · P7.5kW</b>
+                </div>
+                <div class="dm-power" id="dmPower">P 7.5 kW · n1 1450 → n2 725 r/min · Ft 2058 N · Fr 749 N</div>
+                <div class="check-list" id="designerCheck">
+                  <div class="check-item"><span>根切校核</span><b class="ok">通过</b></div>
+                  <div class="check-item"><span>重合度校核</span><b class="ok">通过</b></div>
+                  <div class="check-item"><span>传动比校核</span><b class="ok">合理</b></div>
+                  <div class="check-item"><span>齿宽系数</span><b class="ok">适中</b></div>
+                  <div class="check-item"><span>轮毂壁厚</span><b class="ok">足够</b></div>
+                </div>
+                <div class="designer-status" id="designerStatus">
+                  <i class="ok"></i><span>几何求解完成 · 齿轮副可制造</span>
+                </div>
+                <button class="dz-btn dz-btn-ghost" id="dzOpenDrawing2" type="button" onclick="document.getElementById('dzOpenDrawing').click()">
+                  查看对应工程图纸 →
+                </button>
+              </aside>
+            </div>
+
+            <div class="designer-drawing" id="dzDrawingPane">
+              <div class="drawing-bar">
+                <div class="drawing-tabs" role="tablist" aria-label="图纸列表">
+                  <button type="button" role="tab" data-dz-sheet="assembly" class="active" aria-selected="true"><b>01</b><span>总装图</span></button>
+                  <button type="button" role="tab" data-dz-sheet="gear1" aria-selected="false"><b>02</b><span>主动齿轮</span></button>
+                  <button type="button" role="tab" data-dz-sheet="gear2" aria-selected="false"><b>03</b><span>从动齿轮</span></button>
+                  <button type="button" role="tab" data-dz-sheet="schedule" aria-selected="false"><b>04</b><span>参数表</span></button>
+                </div>
+                <div class="drawing-meta">
+                  <span class="drawing-code" id="dzSheetCode">GBX-2407-ZZ-01</span>
+                  <span class="drawing-stage" id="dzSheetStage">张次 1 / 4</span>
+                </div>
+              </div>
+
+              <div class="sheet-viewport" id="dzSheetViewport" tabindex="0" aria-label="工程图纸预览，可拖拽平移、滚轮缩放">
+                <div class="sheet-move" id="dzSheetMove"><div class="sheet-paper" id="dzSheetHolder"></div></div>
+                <div class="sheet-hud"><span id="dzSheetTitle">总装图</span><em>·</em><span>A3 横向 420 × 297 mm</span><em>·</em><span class="sheet-zoom-tag" id="dzZoomLabel">100%</span></div>
+                <div class="sheet-hint">拖拽平移 · 滚轮缩放 · 双击复位</div>
+              </div>
+
+              <div class="drawing-toolbar">
+                <div class="drawing-tool-group">
+                  <button type="button" class="dtool" id="dzBackModel">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.6 20.5 7.3v9.4L12 21.4 3.5 16.7V7.3L12 2.6Z"/><path d="M3.7 7.4 12 12l8.3-4.6M12 12v9.3"/></svg>
+                    <span>三维模型</span>
+                  </button>
+                </div>
+                <div class="drawing-tool-group">
+                  <button type="button" class="dtool dtool-icon" id="dzZoomOut" aria-label="缩小图纸" title="缩小">−</button>
+                  <button type="button" class="dtool" id="dzZoomFit" title="适应窗口（双击图纸亦可）"><span>适应窗口</span></button>
+                  <button type="button" class="dtool dtool-icon" id="dzZoomIn" aria-label="放大图纸" title="放大">+</button>
+                  <button type="button" class="dtool" id="dzFocus" title="全屏查看图纸（Esc 退出）">
+                    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                    <span>全屏查看</span>
+                  </button>
+                </div>
+                <div class="drawing-tool-group">
+                  <button type="button" class="dtool" id="dzNewWindow" title="在新窗口打开当前图纸">
+                    <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M10 6H5v13h13v-5"/></svg>
+                    <span>新窗口</span>
+                  </button>
+                  <button type="button" class="dtool" id="dzExportSvg" title="下载矢量 SVG 图纸">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
+                    <span>导出 SVG</span>
+                  </button>
+                  <button type="button" class="dtool dtool-accent" id="dzExportDxf" title="导出 AutoCAD DXF 图纸（R2007 / AC1021 · A3 1:1 · mm · 分层）">
+                    <svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="m8 13 4-2 4 2v3l-4 2-4-2z"/></svg>
+                    <span>导出 DXF</span>
+                  </button>
+                  <button type="button" class="dtool dtool-accent" id="dzExportPng" title="下载 3360 × 2376 高清 PNG 图纸">
+                    <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><circle cx="9" cy="10.5" r="1.6"/><path d="m5 17 4.5-4 3 2.6L16 12l3 3.4"/></svg>
+                    <span>导出 PNG</span>
+                  </button>
+                  <button type="button" class="dtool dtool-accent" id="dzPrint" title="调用打印，可另存为 A3 PDF">
+                    <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5V9h14v8h-2M7 14h10v6H7z"/></svg>
+                    <span>打印 / PDF</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="designer-foot">
+          <span><i></i>参数变更即时重建几何体与 4 张 A3 工程图纸 · 标准直齿圆柱齿轮副 · 单位 mm</span>
+          <span class="designer-foot-mono" id="designerFootMono">GBX-2407 · P 7.5 kW · n1 1450 rpm · i 2.00 · 20CrMnTi</span>
+        </footer>
+      </section>
+    </div>
+
+    <!-- Fastener parametric designer -->
+    <div class="designer designer-fastener" id="fastener" aria-hidden="true" data-type="bolt">
+      <div class="designer-backdrop" data-fastener-close></div>
+      <section class="designer-panel" role="dialog" aria-modal="true" aria-labelledby="fastenerTitle">
+        <header class="designer-head">
+          <div class="designer-heading">
+            <span class="eyebrow">PARAMETRIC FASTENER / FST SERIES</span>
+            <h2 id="fastenerTitle">紧固件参数化设计</h2>
+            <p>六类标准紧固件实时建模 · 预紧力、扭矩与强度校核 · 自动生成 A3 零件简图</p>
+          </div>
+          <div class="designer-head-right">
+            <div class="dz-mode-switch" role="tablist" aria-label="设计视图切换">
+              <button type="button" role="tab" data-ft-mode="model" class="active" aria-selected="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.6 20.5 7.3v9.4L12 21.4 3.5 16.7V7.3L12 2.6Z"/><path d="M3.7 7.4 12 12l8.3-4.6M12 12v9.3"/></svg>
+                <span>三维模型</span>
+              </button>
+              <button type="button" role="tab" data-ft-mode="drawing" aria-selected="false">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="M7 15.5h4.5v-6H7zM14 9.5h3.5M14 12.5h3.5M14 15.5h2.2"/></svg>
+                <span>工程图纸</span>
+              </button>
+            </div>
+            <span class="designer-live"><i></i>实时求解</span>
+            <button class="designer-close" id="fastenerClose" aria-label="关闭紧固件参数化设计器">
+              <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="designer-body">
+          <aside class="designer-controls" id="ftControls">
+            <div class="designer-section-label"><span>FASTENER LIBRARY</span><b>01</b></div>
+            <div class="ft-type-grid" id="ftTypeGrid" role="group" aria-label="紧固件类型"></div>
+            <div id="ftFields"></div>
+            <div class="designer-section-label preset-label"><span>QUICK PRESETS</span><b>04</b></div>
+            <div class="preset-row ft-preset-row" id="ftPresets"></div>
+            <button class="dz-btn dz-btn-drawing" id="ftOpenDrawing" type="button">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4z"/><path d="M7 15.5h4.5v-6H7zM14 9.5h3.5M14 12.5h3.5M14 15.5h2.2"/></svg>
+              <span>生成零件简图</span><small>A3 图纸 · 实时联动</small>
+            </button>
+            <div class="designer-buttons">
+              <button class="dz-btn" id="ftReset" type="button">重置参数</button>
+              <button class="dz-btn" id="ftExport" type="button">导出 JSON</button>
+              <button class="dz-btn dz-btn-primary" id="ftSync" type="button">同步至 MES</button>
+            </div>
+          </aside>
+
+          <div class="designer-workspace">
+            <div class="designer-model" id="ftModelPane">
+              <div class="designer-stage">
+                <canvas id="fastenerCanvas" aria-label="参数化紧固件三维预览" tabindex="-1"></canvas>
+                <div class="stage-grid"></div>
+                <div class="stage-top">
+                  <span class="stage-chip"><i></i>LIVE GEOMETRY</span>
+                  <span class="stage-chip mono" id="ftStageSpec">M12 × 50</span>
+                </div>
+                <div class="stage-actions" role="group" aria-label="三维模型导出">
+                  <button type="button" class="stage-btn" id="ftExport3d" title="导出 AutoCAD 三维模型（3D DXF · R2007 / AC1021 · 3DFACE 三角网格 · 按部件分层 · 单位 mm）">
+                    <svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="m8 13 4-2 4 2v3l-4 2-4-2z"/></svg>
+                    <span>导出 3D DXF</span>
+                  </button>
+                  <button type="button" class="stage-btn stage-btn-accent" id="ftRenderPng" title="渲染 2400 × 1800 工作室级三维效果图（PNG · 金属反射 / 接触阴影 / 渐变背景）">
+                    <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><circle cx="9" cy="10.5" r="1.6"/><path d="m5 17 4.5-4 3 2.6L16 12l3 3.4"/></svg>
+                    <span>渲染 PNG</span>
+                  </button>
+                </div>
+                <div class="stage-ratio ft-stage-ratio">
+                  <span>FASTENER PART</span>
+                  <strong id="ftStageCode">FST-HB-M12X50</strong>
+                </div>
+                <div class="stage-tag driver ft-tag">
+                  <span>标准 STANDARD</span><b id="ftTagStd">六角头螺栓 · GB/T 5782</b>
+                </div>
+                <div class="stage-tag driven ft-tag">
+                  <span>材料 / 表面</span><b id="ftTagMaterial">40Cr 合金钢 · 镀锌钝化</b>
+                </div>
+                <div class="stage-hint">
+                  <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg>
+                  拖拽旋转 · 滚轮缩放
+                </div>
+              </div>
+
+              <aside class="designer-metrics">
+                <div class="designer-section-label"><span>SOLVER OUTPUT</span><b>05</b></div>
+                <div class="dm-grid" id="ftMetrics"></div>
+                <div class="dm-note">
+                  <span>设计输出 DESIGNATION</span>
+                  <b id="ftDesignation">六角头螺栓 M12×50 8.8 级 · 镀锌钝化</b>
+                </div>
+                <div class="dm-power ft-mechanics" id="ftMechanics"></div>
+                <div class="check-list" id="ftChecks"></div>
+                <div class="designer-status" id="ftStatus">
+                  <i class="ok"></i><span>校核通过 · 几何与承载能力满足要求</span>
+                </div>
+                <button class="dz-btn dz-btn-ghost" id="ftOpenDrawing2" type="button" onclick="document.getElementById('ftOpenDrawing').click()">
+                  查看对应零件简图 →
+                </button>
+              </aside>
+            </div>
+
+            <div class="designer-drawing" id="ftDrawingPane">
+              <div class="drawing-bar">
+                <div class="drawing-tabs" role="tablist" aria-label="图纸列表">
+                  <button type="button" role="tab" class="active" aria-selected="true" tabindex="-1"><b>01</b><span>零件简图 · A3</span></button>
+                </div>
+                <div class="drawing-meta">
+                  <span class="drawing-code" id="ftSheetCode">FST-HB-M12X50</span>
+                  <span class="drawing-stage" id="ftSheetStage">张次 1 / 1</span>
+                </div>
+              </div>
+
+              <div class="sheet-viewport" id="ftSheetViewport" tabindex="0" aria-label="紧固件零件简图预览，可拖拽平移、滚轮缩放">
+                <div class="sheet-move" id="ftSheetMove"><div class="sheet-paper" id="ftSheetHolder"></div></div>
+                <div class="sheet-hud"><span id="ftSheetHudTitle">六角头螺栓 零件简图</span><em>·</em><span>A3 横向 420 × 297 mm</span><em>·</em><span class="sheet-zoom-tag" id="ftZoomLabel">100%</span></div>
+                <div class="sheet-hint">拖拽平移 · 滚轮缩放 · 双击复位</div>
+              </div>
+
+              <div class="drawing-toolbar">
+                <div class="drawing-tool-group">
+                  <button type="button" class="dtool" id="ftBackModel">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.6 20.5 7.3v9.4L12 21.4 3.5 16.7V7.3L12 2.6Z"/><path d="M3.7 7.4 12 12l8.3-4.6M12 12v9.3"/></svg>
+                    <span>三维模型</span>
+                  </button>
+                </div>
+                <div class="drawing-tool-group">
+                  <button type="button" class="dtool dtool-icon" id="ftZoomOut" aria-label="缩小图纸" title="缩小">−</button>
+                  <button type="button" class="dtool" id="ftZoomFit" title="适应窗口（双击图纸亦可）"><span>适应窗口</span></button>
+                  <button type="button" class="dtool dtool-icon" id="ftZoomIn" aria-label="放大图纸" title="放大">+</button>
+                  <button type="button" class="dtool" id="ftFocus" title="全屏查看图纸（Esc 退出）">
+                    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                    <span>全屏查看</span>
+                  </button>
+                </div>
+                <div class="drawing-tool-group">
+                  <button type="button" class="dtool" id="ftExportSvg" title="下载矢量 SVG 简图">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
+                    <span>导出 SVG</span>
+                  </button>
+                  <button type="button" class="dtool dtool-accent" id="ftExportDxf" title="导出 AutoCAD DXF 简图（R2007 / AC1021 · A3 1:1 · mm · 分层）">
+                    <svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="m8 13 4-2 4 2v3l-4 2-4-2z"/></svg>
+                    <span>导出 DXF</span>
+                  </button>
+                  <button type="button" class="dtool dtool-accent" id="ftExportPng" title="下载 3360 × 2376 高清 PNG 简图">
+                    <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><circle cx="9" cy="10.5" r="1.6"/><path d="m5 17 4.5-4 3 2.6L16 12l3 3.4"/></svg>
+                    <span>导出 PNG</span>
+                  </button>
+                  <button type="button" class="dtool dtool-accent" id="ftPrint" title="调用打印，可另存为 A3 PDF">
+                    <svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5V9h14v8h-2M7 14h10v6H7z"/></svg>
+                    <span>打印 / PDF</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="designer-foot">
+          <span><i></i>参数变更即时重建三维几何、力学校核与 A3 零件简图 · 公制粗牙螺纹 · 单位 mm</span>
+          <span class="designer-foot-mono" id="ftFootMono">FST-HB-M12X50 · 8.8 级 · 镀锌钝化 · F 25.0 kN · T 54.2 N·m</span>
+        </footer>
+      </section>
+    </div>
+
+    <div class="tooltip" id="tooltip">
+      <span class="tooltip-kicker" id="tooltipCode">OP-60</span>
+      <strong id="tooltipName">总成装配</strong>
+      <span id="tooltipState"><i></i>运行中 · 点击查看</span>
+    </div>
+
+    <div class="toast" id="toast">
+      <span class="toast-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+      <span id="toastText">已复位至全厂视角</span>
+    </div>
+  </div>
+
+  <!-- Print / headless export stage: one sheet is mounted here in ?print= mode (kept outside #app so it survives print mode) -->
+  <div class="print-root" id="printRoot" aria-hidden="true"></div>
+
+  <script src="../../gb-standards.js"></script>
+  <script src="../../dxf-export.js"></script>
+  <script src="../../vendor/three.min.js"></script>
+  <script src="../../model-export.js"></script>
+  <script src="../../drawing.js"></script>
+  <script>window.NEXUS_SINGLE_MODULE = 'overview';</script>
+  <script src="../../core/nexus-modules.js"></script>
+  <script src="../../modules/overview/module.js" data-module-script="overview"></script>
+  <script src="../../app.js"></script>
+  <script src="../../fastener-core.js"></script>
+  <script src="../../fastener-drawing.js"></script>
+  <script src="../../fastener.js"></script>
+  <script src="../../search.js"></script>
+</body>
+</html>

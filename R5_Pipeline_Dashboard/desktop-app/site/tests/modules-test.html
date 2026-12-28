@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS GEARWORKS · 模块化离线自测</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 32px 48px; background: #070c15; color: #dbe7f5;
+         font: 14px/1.65 "Segoe UI", "Microsoft YaHei", sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: .04em; color: #eaf6ff; }
+  .sub { margin: 0 0 18px; color: #7f95ad; font-size: 13px; }
+  .summary { display: inline-block; margin-bottom: 16px; padding: 8px 14px; border-radius: 8px;
+             border: 1px solid rgba(56,189,248,.35); background: rgba(14,165,233,.1); color: #7dd3fc; font-weight: 600; }
+  .summary.fail { border-color: rgba(248,113,113,.5); background: rgba(239,68,68,.12); color: #fca5a5; }
+  ol { list-style: none; margin: 0; padding: 0; max-width: 980px; }
+  li { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; margin-bottom: 6px;
+       border: 1px solid rgba(148,163,184,.14); border-radius: 8px; background: rgba(15,23,42,.58); }
+  li .tag { flex: 0 0 46px; font-weight: 700; font-size: 12px; letter-spacing: .06em; }
+  li.pass .tag { color: #34d399; }
+  li.fail .tag { color: #f87171; }
+  li.fail { border-color: rgba(248,113,113,.45); }
+  .name { flex: 1 1 auto; color: #e2e8f0; }
+  .detail { flex: 0 1 42%; color: #8aa0b8; font-size: 12px; text-align: right; }
+  a { color: #38bdf8; }
+  .back { margin-top: 20px; display: block; }
+</style>
+</head>
+<body>
+<h1>模块化离线自测 · NEXUS GEARWORKS</h1>
+<p class="sub">直接双击本页即可运行（file:// 离线，无网络依赖）。验证模块内核、5 个业务模块的注册元数据与 manifest 一致性，以及模块间零直接引用 / 仅经 host API 协作。</p>
+<div id="summary" class="summary">运行中…</div>
+<ol id="results"></ol>
+<a class="back" href="../index.html">← 返回数字孪生车间首页</a>
+
+<script src="../core/nexus-modules.js"></script>
+<script src="../modules/overview/module.js"></script>
+<script src="../modules/flow/module.js"></script>
+<script src="../modules/equipment/module.js"></script>
+<script src="../modules/quality/module.js"></script>
+<script src="../modules/energy/module.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var EXPECTED = ['overview', 'flow', 'equipment', 'quality', 'energy'];
+  var MANIFESTS = {
+    overview: {
+      id: 'overview', order: 1, name: '全厂总览', tab: '总览',
+      entry: 'modules/overview/index.html', script: 'modules/overview/module.js',
+      style: 'modules/overview/module.css', kernel: 'core/nexus-modules.js',
+      standalone: true, dependencies: ['styles.css', 'core/nexus-modules.js', 'app.js']
+    },
+    flow: {
+      id: 'flow', order: 2, name: '流程分析', tab: '流程',
+      entry: 'modules/flow/index.html', script: 'modules/flow/module.js',
+      style: 'modules/flow/module.css', kernel: 'core/nexus-modules.js',
+      standalone: true, dependencies: ['styles.css', 'core/nexus-modules.js', 'app.js']
+    },
+    equipment: {
+      id: 'equipment', order: 3, name: '设备管理', tab: '设备',
+      entry: 'modules/equipment/index.html', script: 'modules/equipment/module.js',
+      style: 'modules/equipment/module.css', kernel: 'core/nexus-modules.js',
+      standalone: true, dependencies: ['styles.css', 'core/nexus-modules.js', 'app.js']
+    },
+    quality: {
+      id: 'quality', order: 4, name: '质量管理', tab: '质量',
+      entry: 'modules/quality/index.html', script: 'modules/quality/module.js',
+      style: 'modules/quality/module.css', kernel: 'core/nexus-modules.js',
+      standalone: true, dependencies: ['styles.css', 'core/nexus-modules.js', 'app.js']
+    },
+    energy: {
+      id: 'energy', order: 5, name: '能耗分析', tab: '能耗',
+      entry: 'modules/energy/index.html', script: 'modules/energy/module.js',
+      style: 'modules/energy/module.css', kernel: 'core/nexus-modules.js',
+      standalone: true, dependencies: ['styles.css', 'core/nexus-modules.js', 'app.js']
+    }
+  };
+
+  var list = document.getElementById('results');
+  var summary = document.getElementById('summary');
+  var passed = 0, failed = 0;
+
+  function check(name, cond, detail) {
+    var item = document.createElement('li');
+    item.className = cond ? 'pass' : 'fail';
+    var tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = cond ? 'PASS' : 'FAIL';
+    var title = document.createElement('span');
+    title.className = 'name';
+    title.textContent = name;
+    var info = document.createElement('span');
+    info.className = 'detail';
+    info.textContent = detail || '';
+    item.appendChild(tag); item.appendChild(title); item.appendChild(info);
+    list.appendChild(item);
+    if (cond) passed += 1; else failed += 1;
+  }
+
+  function fakeModule(id, order) {
+    return {
+      id: id, order: order, tab: id, icon: '<svg></svg>', panelHtml: '<div>' + id + '</div>',
+      meta: { eyebrow: 'E', title: id, kicker: 'K', heading: 'H', subline: 'S' }
+    };
+  }
+
+  var M = window.NexusModules;
+  check('内核加载且导出版本号与工厂函数',
+        !!(M && typeof M.register === 'function' && typeof M.createRegistry === 'function'
+           && typeof M.validate === 'function' && typeof M.version === 'string'),
+        M ? ('version=' + M.version) : 'NexusModules missing');
+
+  var ids = M ? M.ids() : [];
+  check('根站点共注册 5 个模块且按 order 排序',
+        ids.join(',') === EXPECTED.join(','), ids.join(' → '));
+  check('size()/has()/get() 元数据一致',
+        M.size() === 5 && EXPECTED.every(function (id) { return M.has(id) && M.get(id).id === id; }),
+        'size=' + M.size());
+
+  EXPECTED.forEach(function (id) {
+    var mod = M.get(id);
+    var errs = mod ? M.validate(mod, MANIFESTS[id]) : ['missing module'];
+    check('模块 ' + id + ' 注册字段完整且与 manifest.json 一致', errs.length === 0,
+          errs.length ? errs.join('; ') : 'id/order/tab/meta/hooks 全部匹配');
+  });
+
+  var hooksOk = EXPECTED.every(function (id) {
+    var mod = M.get(id);
+    return mod && ['mount', 'render', 'activate'].every(function (h) {
+      return typeof mod[h] === 'function';
+    }) && (mod.live == null || typeof mod.live === 'function');
+  });
+  check('每个模块实现 mount/render/activate（live 按需实现且内核可安全跳过）', hooksOk,
+        'equipment 无 live 钩子，call/live 跳过缺失钩子');
+
+  // ---- 隔离注册表：重复注册 / 排序 / 调用隔离 ----
+  var iso = M.createRegistry();
+  iso.register(fakeModule('late', 20));
+  iso.register(fakeModule('early', 10));
+  check('createRegistry() 实例与全局注册表隔离',
+        iso.size() === 2 && M.size() === 5, 'isolated=' + iso.size() + ', global=' + M.size());
+  check('独立内核按 order 升序排列', iso.ids().join(',') === 'early,late', iso.ids().join(','));
+
+  var dupThrown = false;
+  try { iso.register(fakeModule('early', 15)); } catch (e) { dupThrown = /duplicate module: early/.test(e.message); }
+  check('重复 id 注册抛出明确错误', dupThrown, 'duplicate module: early');
+
+  var missingIdThrown = false;
+  try { iso.register({ order: 1 }); } catch (e) { missingIdThrown = /module id required/.test(e.message); }
+  check('缺少 id 注册抛出明确错误', missingIdThrown, 'module id required');
+
+  var callOrder = [];
+  var iso2 = M.createRegistry();
+  var a = fakeModule('a', 2); a.live = function () { return callOrder.push('a'); };
+  var b = fakeModule('b', 1); b.live = function () { return callOrder.push('b'); };
+  var c = fakeModule('c', 3);
+  iso2.register(a); iso2.register(b); iso2.register(c);
+  iso2.call('live', {});
+  check('call() 按 order 遍历并安全跳过未实现钩子的模块', callOrder.join(',') === 'b,a',
+        'order=' + callOrder.join(','));
+  var beforeInvoke = callOrder.length;
+  var retA = iso2.invoke('a', 'live', {});
+  check('invoke() 只触发目标模块并返回其结果',
+        retA === beforeInvoke + 1 && callOrder.length === beforeInvoke + 1
+        && callOrder[callOrder.length - 1] === 'a' && iso2.invoke('c', 'live', {}) === undefined,
+        '仅 a 被调用（返回 push 长度）；未实现钩子返回 undefined');
+  iso2.get('a').live = function (root, host, x) { return host.v * x; };
+  check('invoke() 透传 host 与附加参数',
+        iso2.invoke('a', 'live', { v: 6 }, 7) === 42, '6 × 7 = 42');
+  check('invoke() 对未知模块返回 undefined', iso2.invoke('nope', 'live', {}) === undefined, '');
+
+  // ---- 校验函数对缺陷模块的拒绝能力 ----
+  var bad = { id: 'bad', order: 0, tab: '', panelHtml: '', meta: {}, mount: 'not-a-function' };
+  var badErrs = M.validate(bad, { id: 'other', order: 9, standalone: false, dependencies: [] });
+  check('validate() 能识别缺失/非法字段与 manifest 不一致',
+        badErrs.length >= 8 && badErrs.some(function (e) { return /order/.test(e); })
+        && badErrs.some(function (e) { return /meta\./.test(e); })
+        && badErrs.some(function (e) { return /mount must be a function/.test(e); })
+        && badErrs.some(function (e) { return /manifest\.id mismatch/.test(e); }),
+        '发现 ' + badErrs.length + ' 项问题');
+
+  // ---- 松耦合：模块脚本不直接访问其它模块实现或内核私有状态 ----
+  var scripts = ['overview', 'flow', 'equipment', 'quality', 'energy'];
+  var crossRefs = [];
+  var xhr = new XMLHttpRequest();
+  var sourcesLoaded = 0;
+  try {
+    scripts.forEach(function (id) {
+      xhr.open('GET', '../modules/' + id + '/module.js', false);
+      try {
+        xhr.send(null);
+        if (xhr.status === 200 || xhr.status === 0) {
+          var src = xhr.responseText || '';
+          if (/NexusModules\.(call|invoke|get|list|ids|size|rootOf)\b/.test(src)) crossRefs.push(id + ':kernel-api');
+          if (/__NEXUS_MODULE_HOST__|window\.(app|scene|stations)\b/.test(src)) crossRefs.push(id + ':global');
+          sourcesLoaded += 1;
+        }
+      } catch (e) { /* file:// XHR 可能被浏览器策略拦截，跳过静态扫描 */ }
+    });
+  } catch (e) { /* ignore */ }
+  if (sourcesLoaded === scripts.length) {
+    check('模块脚本之间零直接引用（只经 register 与 host API 协作）', crossRefs.length === 0,
+          crossRefs.length ? crossRefs.join('; ') : '静态扫描 5 个 module.js 无跨模块/全局依赖');
+  } else {
+    check('模块脚本之间零直接引用（file:// XHR 受限，改为运行时协作对象检查）',
+          typeof M.call === 'function' && typeof M.invoke === 'function',
+          '浏览器拦截 file:// XHR，静态扫描改由 validate_system.py F-06 在构建期执行');
+  }
+
+  summary.textContent = 'PASS ' + passed + ' / FAIL ' + failed + ' · 共 ' + (passed + failed) + ' 项自测';
+  summary.className = 'summary' + (failed ? ' fail' : '');
+  document.body.setAttribute('data-test-status', failed ? 'fail' : 'pass');
+  document.title = (failed ? 'FAIL' : 'PASS') + ' · 模块化离线自测 · NEXUS GEARWORKS';
+})();
+</script>
+</body>
+</html>

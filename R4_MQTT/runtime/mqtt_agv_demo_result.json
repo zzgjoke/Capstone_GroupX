@@ -1,0 +1,127 @@
+{
+  "schema": "capstone3.mqtt_agv_bridge.result.v1",
+  "generated_at": "2026-12-28T16:31:33.056+08:00",
+  "mode": "embedded-in-process",
+  "broker": {
+    "host": "127.0.0.1",
+    "port": 49210
+  },
+  "duration_s": 2.288,
+  "agv_count": 2,
+  "tasks_published": 4,
+  "tasks_completed": 4,
+  "expected_task_ids": [
+    "WH-T01",
+    "WH-T02",
+    "WH-T05",
+    "WH-T07"
+  ],
+  "completed_task_ids": [
+    "WH-T01",
+    "WH-T02",
+    "WH-T05",
+    "WH-T07"
+  ],
+  "all_completed": true,
+  "statuses_received": 30,
+  "positions_received": 40,
+  "invalid_messages": [],
+  "publish_log": [
+    {
+      "topic": "twin/shop/agv/AGV-01/task",
+      "agv_id": "AGV-01",
+      "task_id": "WH-T01",
+      "dispatch_seq": 1,
+      "published_at": "2026-12-28T16:31:30.790+08:00"
+    },
+    {
+      "topic": "twin/shop/agv/AGV-02/task",
+      "agv_id": "AGV-02",
+      "task_id": "WH-T05",
+      "dispatch_seq": 2,
+      "published_at": "2026-12-28T16:31:30.791+08:00"
+    },
+    {
+      "topic": "twin/shop/agv/AGV-01/task",
+      "agv_id": "AGV-01",
+      "task_id": "WH-T07",
+      "dispatch_seq": 3,
+      "published_at": "2026-12-28T16:31:30.792+08:00"
+    },
+    {
+      "topic": "twin/shop/agv/AGV-02/task",
+      "agv_id": "AGV-02",
+      "task_id": "WH-T02",
+      "dispatch_seq": 4,
+      "published_at": "2026-12-28T16:31:30.792+08:00"
+    }
+  ],
+  "agvs": {
+    "AGV-01": {
+      "start_node": "AGV-DEPOT",
+      "tasks_processed": [
+        "WH-T01",
+        "WH-T07"
+      ],
+      "status_count": 15,
+      "position_count": 20,
+      "states_seen": [
+        "IDLE",
+        "LOADING",
+        "TO_DROPOFF",
+        "TO_PICKUP",
+        "UNLOADING"
+      ],
+      "final_state": "IDLE",
+      "battery_pct": 88.0,
+      "last_position": {
+        "schema": "twin.agv.position.v1",
+        "message_type": "agv_position",
+        "agv_id": "AGV-01",
+        "x_m": 31.5,
+        "y_m": 4.2,
+        "node_id": "WH-A",
+        "task_id": "WH-T07",
+        "leg": "to_dropoff",
+        "seq": 4,
+        "heading_deg": 359.63,
+        "speed_mps": 1.2,
+        "timestamp": "2026-12-28T16:31:32.418+08:00"
+      },
+      "error": null
+    },
+    "AGV-02": {
+      "start_node": "CONV-01",
+      "tasks_processed": [
+        "WH-T05",
+        "WH-T02"
+      ],
+      "status_count": 15,
+      "position_count": 20,
+      "states_seen": [
+        "IDLE",
+        "LOADING",
+        "TO_DROPOFF",
+        "TO_PICKUP",
+        "UNLOADING"
+      ],
+      "final_state": "IDLE",
+      "battery_pct": 88.0,
+      "last_position": {
+        "schema": "twin.agv.position.v1",
+        "message_type": "agv_position",
+        "agv_id": "AGV-02",
+        "x_m": 36.0,
+        "y_m": 4.2,
+        "node_id": "WH-B",
+        "task_id": "WH-T02",
+        "leg": "to_dropoff",
+        "seq": 4,
+        "heading_deg": 359.71,
+        "speed_mps": 1.2,
+        "timestamp": "2026-12-28T16:31:32.377+08:00"
+      },
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "capstone3.road_astar.v1",
+  "generated_at": "2026-12-28T16:31:27+08:00",
+  "start": "CONV-IN",
+  "goal": "WH-B",
+  "found": true,
+  "cost_s": 26.667,
+  "length_m": 20.001,
+  "raw_path": [
+    "CONV-IN",
+    "CONV-01",
+    "R09",
+    "J07",
+    "J06",
+    "J05",
+    "J08",
+    "J04",
+    "R10",
+    "WH-A",
+    "WH-B"
+  ],
+  "raw_length_m": 20.001,
+  "stats": {
+    "expanded": 14,
+    "generated": 18,
+    "pushed": 19,
+    "reopened": 0,
+    "max_frontier": 7,
+    "elapsed_ms": 0.05,
+    "optimal": true
+  },
+  "raw_cost_s": 26.667,
+  "smoothed_path": [
+    "CONV-IN",
+    "J07",
+    "R10",
+    "WH-B"
+  ],
+  "smoothed_points_m": [
+    [
+      16.0,
+      4.3
+    ],
+    [
+      26.322,
+      4.292
+    ],
+    [
+      30.0,
+      4.2
+    ],
+    [
+      36.0,
+      4.2
+    ]
+  ],
+  "smoothed_length_m": 20.001,
+  "smoothing": {
+    "method": "graph_shortcut+collinear_merge",
+    "collinear_removed": 7,
+    "shortcuts_applied": 0,
+    "corner_tol_m": 0.02,
+    "raw_waypoints": 11,
+    "smoothed_waypoints": 4
+  }
+}

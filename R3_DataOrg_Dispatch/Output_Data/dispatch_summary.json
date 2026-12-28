@@ -1,0 +1,772 @@
+{
+  "schema": "capstone3.multi_agv_dispatch.v1",
+  "generated_at": "2026-12-28T16:31:29+08:00",
+  "algorithm": "greedy assignment + prioritized time-expanded A* (node/edge reservation + wait)",
+  "map_schema": "mes.map.v1",
+  "agv_count": 2,
+  "task_count": 12,
+  "makespan_ticks": 1126,
+  "makespan_s": 1126,
+  "makespan_min": 18.767,
+  "total_distance_m": 316.919,
+  "total_service_ticks": 1142,
+  "total_wait_ticks": 218,
+  "conflict_free": true,
+  "verification": {
+    "node_conflicts": 0,
+    "edge_conflicts": 0,
+    "assigned_unique_tasks": 12,
+    "expected_tasks": 12,
+    "all_tasks_assigned_once": true,
+    "node_capacity": {
+      "AGV-DEPOT": 1,
+      "CHG-02": 1
+    },
+    "reserved_edge_ticks": 536
+  },
+  "agvs": [
+    {
+      "agv_id": "AGV-01",
+      "start_node": "AGV-DEPOT",
+      "end_node": "CONV-OUT",
+      "task_ids": [
+        "WH-T01",
+        "WH-T07",
+        "WH-T03",
+        "WH-T08",
+        "WH-T09",
+        "WH-T11"
+      ],
+      "finish_tick": 770,
+      "finish_min": 12.833,
+      "tasks": [
+        {
+          "dispatch_order": 1,
+          "task_id": "WH-T01",
+          "agv_id": "AGV-01",
+          "type": "OUTBOUND",
+          "order_id": "WO-1001",
+          "pickup": "WH-A",
+          "dropoff": "CONV-OUT",
+          "priority": "HIGH",
+          "deadhead_ticks": 9,
+          "service_ticks": 101,
+          "loaded_ticks": 8,
+          "wait_ticks": 0,
+          "deadhead_m": 4.574,
+          "loaded_m": 4.841,
+          "pickup_tick": 9,
+          "finish_tick": 118,
+          "finish_min": 1.967,
+          "route": "AGV-DEPOT>J05>J08>J04>R10>WH-A>R10>J04>CONV-OUT"
+        },
+        {
+          "dispatch_order": 3,
+          "task_id": "WH-T07",
+          "agv_id": "AGV-01",
+          "type": "INBOUND",
+          "order_id": "WO-1007",
+          "pickup": "CONV-IN",
+          "dropoff": "WH-A",
+          "priority": "HIGH",
+          "deadhead_ticks": 21,
+          "service_ticks": 92,
+          "loaded_ticks": 25,
+          "wait_ticks": 0,
+          "deadhead_m": 12.384,
+          "loaded_m": 15.501,
+          "pickup_tick": 139,
+          "finish_tick": 256,
+          "finish_min": 4.267,
+          "route": "CONV-OUT>J04>J08>J05>J06>J07>R09>CONV-01>CONV-IN>CONV-01>R09>J07>J06>J05>J08>J04>R10>WH-A"
+        },
+        {
+          "dispatch_order": 5,
+          "task_id": "WH-T03",
+          "agv_id": "AGV-01",
+          "type": "INBOUND",
+          "order_id": "WO-1003",
+          "pickup": "CONV-IN",
+          "dropoff": "WH-C",
+          "priority": "NORMAL",
+          "deadhead_ticks": 25,
+          "service_ticks": 96,
+          "loaded_ticks": 30,
+          "wait_ticks": 0,
+          "deadhead_m": 15.501,
+          "loaded_m": 17.701,
+          "pickup_tick": 281,
+          "finish_tick": 407,
+          "finish_min": 6.783,
+          "route": "WH-A>R10>J04>J08>J05>J06>J07>R09>CONV-01>CONV-IN>CONV-01>R09>J07>J06>J05>J08>J04>R10>WH-A>WH-C"
+        },
+        {
+          "dispatch_order": 8,
+          "task_id": "WH-T08",
+          "agv_id": "AGV-01",
+          "type": "OUTBOUND",
+          "order_id": "WO-1002",
+          "pickup": "WH-B",
+          "dropoff": "CONV-OUT",
+          "priority": "NORMAL",
+          "deadhead_ticks": 11,
+          "service_ticks": 92,
+          "loaded_ticks": 14,
+          "wait_ticks": 0,
+          "deadhead_m": 6.7,
+          "loaded_m": 9.341,
+          "pickup_tick": 418,
+          "finish_tick": 524,
+          "finish_min": 8.733,
+          "route": "WH-C>WH-A>WH-B>WH-A>R10>J04>CONV-OUT"
+        },
+        {
+          "dispatch_order": 9,
+          "task_id": "WH-T09",
+          "agv_id": "AGV-01",
+          "type": "OUTBOUND",
+          "order_id": "WO-1006",
+          "pickup": "WH-A",
+          "dropoff": "CONV-OUT",
+          "priority": "NORMAL",
+          "deadhead_ticks": 8,
+          "service_ticks": 96,
+          "loaded_ticks": 8,
+          "wait_ticks": 0,
+          "deadhead_m": 4.841,
+          "loaded_m": 4.841,
+          "pickup_tick": 532,
+          "finish_tick": 636,
+          "finish_min": 10.6,
+          "route": "CONV-OUT>J04>R10>WH-A>R10>J04>CONV-OUT"
+        },
+        {
+          "dispatch_order": 11,
+          "task_id": "WH-T11",
+          "agv_id": "AGV-01",
+          "type": "OUTBOUND",
+          "order_id": "WO-1008",
+          "pickup": "WH-D",
+          "dropoff": "CONV-OUT",
+          "priority": "NORMAL",
+          "deadhead_ticks": 19,
+          "service_ticks": 96,
+          "loaded_ticks": 19,
+          "wait_ticks": 0,
+          "deadhead_m": 11.541,
+          "loaded_m": 11.541,
+          "pickup_tick": 655,
+          "finish_tick": 770,
+          "finish_min": 12.833,
+          "route": "CONV-OUT>J04>R10>WH-A>WH-B>WH-D>WH-B>WH-A>R10>J04>CONV-OUT"
+        }
+      ]
+    },
+    {
+      "agv_id": "AGV-02",
+      "start_node": "CHG-02",
+      "end_node": "WH-B",
+      "task_ids": [
+        "WH-T05",
+        "WH-T02",
+        "WH-T04",
+        "WH-T06",
+        "WH-T10",
+        "WH-T12"
+      ],
+      "finish_tick": 1126,
+      "finish_min": 18.767,
+      "tasks": [
+        {
+          "dispatch_order": 2,
+          "task_id": "WH-T05",
+          "agv_id": "AGV-02",
+          "type": "OUTBOUND",
+          "order_id": "WO-1006",
+          "pickup": "WH-C",
+          "dropoff": "CONV-OUT",
+          "priority": "HIGH",
+          "deadhead_ticks": 128,
+          "service_ticks": 96,
+          "loaded_ticks": 13,
+          "wait_ticks": 100,
+          "deadhead_m": 14.302,
+          "loaded_m": 7.041,
+          "pickup_tick": 128,
+          "finish_tick": 237,
+          "finish_min": 3.95,
+          "route": "CHG-02>J08>J04>R10>J04>J08>J04>R10>WH-A>WH-C>WH-A>R10>J04>CONV-OUT"
+        },
+        {
+          "dispatch_order": 4,
+          "task_id": "WH-T02",
+          "agv_id": "AGV-02",
+          "type": "INBOUND",
+          "order_id": "WO-1002",
+          "pickup": "CONV-IN",
+          "dropoff": "WH-B",
+          "priority": "NORMAL",
+          "deadhead_ticks": 141,
+          "service_ticks": 92,
+          "loaded_ticks": 53,
+          "wait_ticks": 118,
+          "deadhead_m": 18.538,
+          "loaded_m": 24.401,
+          "pickup_tick": 378,
+          "finish_tick": 523,
+          "finish_min": 8.717,
+          "route": "CONV-OUT>J04>J08>J05>J06>J07>R09>J07>J06>J05>AGV-DEPOT>J05>J06>J07>R09>CONV-01>CONV-IN>R08>CONV-IN>CONV-01>R09>J07>J06>J05>J08>J04>R10>WH-A>WH-C>WH-A>WH-B"
+        },
+        {
+          "dispatch_order": 6,
+          "task_id": "WH-T04",
+          "agv_id": "AGV-02",
+          "type": "OUTBOUND",
+          "order_id": "WO-1004",
+          "pickup": "WH-D",
+          "dropoff": "CONV-OUT",
+          "priority": "NORMAL",
+          "deadhead_ticks": 5,
+          "service_ticks": 92,
+          "loaded_ticks": 33,
+          "wait_ticks": 0,
+          "deadhead_m": 2.2,
+          "loaded_m": 18.941,
+          "pickup_tick": 528,
+          "finish_tick": 653,
+          "finish_min": 10.883,
+          "route": "WH-B>WH-D>WH-B>WH-A>R10>WH-A>WH-C>WH-A>R10>J04>CONV-OUT"
+        },
+        {
+          "dispatch_order": 7,
+          "task_id": "WH-T06",
+          "agv_id": "AGV-02",
+          "type": "INBOUND",
+          "order_id": "WO-1005",
+          "pickup": "CONV-IN",
+          "dropoff": "WH-D",
+          "priority": "NORMAL",
+          "deadhead_ticks": 21,
+          "service_ticks": 101,
+          "loaded_ticks": 36,
+          "wait_ticks": 0,
+          "deadhead_m": 12.384,
+          "loaded_m": 22.201,
+          "pickup_tick": 674,
+          "finish_tick": 811,
+          "finish_min": 13.517,
+          "route": "CONV-OUT>J04>J08>J05>J06>J07>R09>CONV-01>CONV-IN>CONV-01>R09>J07>J06>J05>J08>J04>R10>WH-A>WH-B>WH-D"
+        },
+        {
+          "dispatch_order": 10,
+          "task_id": "WH-T10",
+          "agv_id": "AGV-02",
+          "type": "INBOUND",
+          "order_id": "WO-1008",
+          "pickup": "CONV-IN",
+          "dropoff": "WH-C",
+          "priority": "NORMAL",
+          "deadhead_ticks": 36,
+          "service_ticks": 96,
+          "loaded_ticks": 30,
+          "wait_ticks": 0,
+          "deadhead_m": 22.201,
+          "loaded_m": 17.701,
+          "pickup_tick": 847,
+          "finish_tick": 973,
+          "finish_min": 16.217,
+          "route": "WH-D>WH-B>WH-A>R10>J04>J08>J05>J06>J07>R09>CONV-01>CONV-IN>CONV-01>R09>J07>J06>J05>J08>J04>R10>WH-A>WH-C"
+        },
+        {
+          "dispatch_order": 12,
+          "task_id": "WH-T12",
+          "agv_id": "AGV-02",
+          "type": "INBOUND",
+          "order_id": "WO-1004",
+          "pickup": "CONV-IN",
+          "dropoff": "WH-B",
+          "priority": "NORMAL",
+          "deadhead_ticks": 30,
+          "service_ticks": 92,
+          "loaded_ticks": 31,
+          "wait_ticks": 0,
+          "deadhead_m": 17.701,
+          "loaded_m": 20.001,
+          "pickup_tick": 1003,
+          "finish_tick": 1126,
+          "finish_min": 18.767,
+          "route": "WH-C>WH-A>R10>J04>J08>J05>J06>J07>R09>CONV-01>CONV-IN>CONV-01>R09>J07>J06>J05>J08>J04>R10>WH-A>WH-B"
+        }
+      ]
+    }
+  ],
+  "legs": [
+    {
+      "agv_id": "AGV-01",
+      "task_id": "WH-T01",
+      "deadhead": {
+        "start_tick": 0,
+        "arrival_tick": 9,
+        "wait_ticks": 0,
+        "path": [
+          "AGV-DEPOT",
+          "J05",
+          "J08",
+          "J04",
+          "R10",
+          "WH-A"
+        ]
+      },
+      "service": {
+        "start_tick": 9,
+        "end_tick": 110
+      },
+      "loaded": {
+        "start_tick": 110,
+        "end_tick": 118,
+        "wait_ticks": 0,
+        "path": [
+          "WH-A",
+          "R10",
+          "J04",
+          "CONV-OUT"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-01",
+      "task_id": "WH-T07",
+      "deadhead": {
+        "start_tick": 118,
+        "arrival_tick": 139,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-OUT",
+          "J04",
+          "J08",
+          "J05",
+          "J06",
+          "J07",
+          "R09",
+          "CONV-01",
+          "CONV-IN"
+        ]
+      },
+      "service": {
+        "start_tick": 139,
+        "end_tick": 231
+      },
+      "loaded": {
+        "start_tick": 231,
+        "end_tick": 256,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-IN",
+          "CONV-01",
+          "R09",
+          "J07",
+          "J06",
+          "J05",
+          "J08",
+          "J04",
+          "R10",
+          "WH-A"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-01",
+      "task_id": "WH-T03",
+      "deadhead": {
+        "start_tick": 256,
+        "arrival_tick": 281,
+        "wait_ticks": 0,
+        "path": [
+          "WH-A",
+          "R10",
+          "J04",
+          "J08",
+          "J05",
+          "J06",
+          "J07",
+          "R09",
+          "CONV-01",
+          "CONV-IN"
+        ]
+      },
+      "service": {
+        "start_tick": 281,
+        "end_tick": 377
+      },
+      "loaded": {
+        "start_tick": 377,
+        "end_tick": 407,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-IN",
+          "CONV-01",
+          "R09",
+          "J07",
+          "J06",
+          "J05",
+          "J08",
+          "J04",
+          "R10",
+          "WH-A",
+          "WH-C"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-01",
+      "task_id": "WH-T08",
+      "deadhead": {
+        "start_tick": 407,
+        "arrival_tick": 418,
+        "wait_ticks": 0,
+        "path": [
+          "WH-C",
+          "WH-A",
+          "WH-B"
+        ]
+      },
+      "service": {
+        "start_tick": 418,
+        "end_tick": 510
+      },
+      "loaded": {
+        "start_tick": 510,
+        "end_tick": 524,
+        "wait_ticks": 0,
+        "path": [
+          "WH-B",
+          "WH-A",
+          "R10",
+          "J04",
+          "CONV-OUT"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-01",
+      "task_id": "WH-T09",
+      "deadhead": {
+        "start_tick": 524,
+        "arrival_tick": 532,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-OUT",
+          "J04",
+          "R10",
+          "WH-A"
+        ]
+      },
+      "service": {
+        "start_tick": 532,
+        "end_tick": 628
+      },
+      "loaded": {
+        "start_tick": 628,
+        "end_tick": 636,
+        "wait_ticks": 0,
+        "path": [
+          "WH-A",
+          "R10",
+          "J04",
+          "CONV-OUT"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-01",
+      "task_id": "WH-T11",
+      "deadhead": {
+        "start_tick": 636,
+        "arrival_tick": 655,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-OUT",
+          "J04",
+          "R10",
+          "WH-A",
+          "WH-B",
+          "WH-D"
+        ]
+      },
+      "service": {
+        "start_tick": 655,
+        "end_tick": 751
+      },
+      "loaded": {
+        "start_tick": 751,
+        "end_tick": 770,
+        "wait_ticks": 0,
+        "path": [
+          "WH-D",
+          "WH-B",
+          "WH-A",
+          "R10",
+          "J04",
+          "CONV-OUT"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-02",
+      "task_id": "WH-T05",
+      "deadhead": {
+        "start_tick": 0,
+        "arrival_tick": 128,
+        "wait_ticks": 100,
+        "path": [
+          "CHG-02",
+          "J08",
+          "J04",
+          "R10",
+          "J04",
+          "J08",
+          "J04",
+          "R10",
+          "WH-A",
+          "WH-C"
+        ]
+      },
+      "service": {
+        "start_tick": 128,
+        "end_tick": 224
+      },
+      "loaded": {
+        "start_tick": 224,
+        "end_tick": 237,
+        "wait_ticks": 0,
+        "path": [
+          "WH-C",
+          "WH-A",
+          "R10",
+          "J04",
+          "CONV-OUT"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-02",
+      "task_id": "WH-T02",
+      "deadhead": {
+        "start_tick": 237,
+        "arrival_tick": 378,
+        "wait_ticks": 106,
+        "path": [
+          "CONV-OUT",
+          "J04",
+          "J08",
+          "J05",
+          "J06",
+          "J07",
+          "R09",
+          "J07",
+          "J06",
+          "J05",
+          "AGV-DEPOT",
+          "J05",
+          "J06",
+          "J07",
+          "R09",
+          "CONV-01",
+          "CONV-IN",
+          "R08",
+          "CONV-IN"
+        ]
+      },
+      "service": {
+        "start_tick": 378,
+        "end_tick": 470
+      },
+      "loaded": {
+        "start_tick": 470,
+        "end_tick": 523,
+        "wait_ticks": 12,
+        "path": [
+          "CONV-IN",
+          "CONV-01",
+          "R09",
+          "J07",
+          "J06",
+          "J05",
+          "J08",
+          "J04",
+          "R10",
+          "WH-A",
+          "WH-C",
+          "WH-A",
+          "WH-B"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-02",
+      "task_id": "WH-T04",
+      "deadhead": {
+        "start_tick": 523,
+        "arrival_tick": 528,
+        "wait_ticks": 0,
+        "path": [
+          "WH-B",
+          "WH-D"
+        ]
+      },
+      "service": {
+        "start_tick": 528,
+        "end_tick": 620
+      },
+      "loaded": {
+        "start_tick": 620,
+        "end_tick": 653,
+        "wait_ticks": 0,
+        "path": [
+          "WH-D",
+          "WH-B",
+          "WH-A",
+          "R10",
+          "WH-A",
+          "WH-C",
+          "WH-A",
+          "R10",
+          "J04",
+          "CONV-OUT"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-02",
+      "task_id": "WH-T06",
+      "deadhead": {
+        "start_tick": 653,
+        "arrival_tick": 674,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-OUT",
+          "J04",
+          "J08",
+          "J05",
+          "J06",
+          "J07",
+          "R09",
+          "CONV-01",
+          "CONV-IN"
+        ]
+      },
+      "service": {
+        "start_tick": 674,
+        "end_tick": 775
+      },
+      "loaded": {
+        "start_tick": 775,
+        "end_tick": 811,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-IN",
+          "CONV-01",
+          "R09",
+          "J07",
+          "J06",
+          "J05",
+          "J08",
+          "J04",
+          "R10",
+          "WH-A",
+          "WH-B",
+          "WH-D"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-02",
+      "task_id": "WH-T10",
+      "deadhead": {
+        "start_tick": 811,
+        "arrival_tick": 847,
+        "wait_ticks": 0,
+        "path": [
+          "WH-D",
+          "WH-B",
+          "WH-A",
+          "R10",
+          "J04",
+          "J08",
+          "J05",
+          "J06",
+          "J07",
+          "R09",
+          "CONV-01",
+          "CONV-IN"
+        ]
+      },
+      "service": {
+        "start_tick": 847,
+        "end_tick": 943
+      },
+      "loaded": {
+        "start_tick": 943,
+        "end_tick": 973,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-IN",
+          "CONV-01",
+          "R09",
+          "J07",
+          "J06",
+          "J05",
+          "J08",
+          "J04",
+          "R10",
+          "WH-A",
+          "WH-C"
+        ]
+      }
+    },
+    {
+      "agv_id": "AGV-02",
+      "task_id": "WH-T12",
+      "deadhead": {
+        "start_tick": 973,
+        "arrival_tick": 1003,
+        "wait_ticks": 0,
+        "path": [
+          "WH-C",
+          "WH-A",
+          "R10",
+          "J04",
+          "J08",
+          "J05",
+          "J06",
+          "J07",
+          "R09",
+          "CONV-01",
+          "CONV-IN"
+        ]
+      },
+      "service": {
+        "start_tick": 1003,
+        "end_tick": 1095
+      },
+      "loaded": {
+        "start_tick": 1095,
+        "end_tick": 1126,
+        "wait_ticks": 0,
+        "path": [
+          "CONV-IN",
+          "CONV-01",
+          "R09",
+          "J07",
+          "J06",
+          "J05",
+          "J08",
+          "J04",
+          "R10",
+          "WH-A",
+          "WH-B"
+        ]
+      }
+    }
+  ]
+}

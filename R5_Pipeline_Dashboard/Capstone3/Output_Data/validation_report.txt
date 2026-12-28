@@ -1,0 +1,194 @@
+================================================================================
+CAPSTONE 3 数字孪生车间 — 系统验证报告 / VALIDATION REPORT
+课程：数字孪生车间 — 工艺路径、加工优先级与出入库次序优化
+生成时间：2026-12-28 12:25:29
+验证模式：最终交付验证（--require-docs）
+结论：PASS — 全部必需检查通过  (PASS=54, WARN=0, FAIL=0, TOTAL=54)
+================================================================================
+
+一、关键指标
+  · 布局尺寸: 40.0 m × 24.0 m
+  · 设备: 4×CNC + 1×CMM + 原料缓冲区 + 成品输送带 + 仓储区(4 库区) + AGV 待命点
+  · 传感器: 13 点，全部空间包含校验通过
+  · 工艺路径优化: A* 269.474 min vs 贪心 357.22 min（-24.56%）
+  · 生产调度优化: A* 71.04 min vs EDD 贪心 76.79 min（-7.49%）
+  · 出入库/AGV 优化: A* 240.8 m vs 贪心 405.2 m（-40.57%），紧急超期惩罚 0.0 m
+  · 告警重优化: REPLAN-001 禁用 CNC-02：makespan 71.04 → 112.16 min（重排 A* 优于贪心 4.59%）
+  · MQTT 遥测: 312 行 × 13 传感器，CNC-02 注入故障后 15 条超阈值记录
+
+二、逐项检查
+
+[工程结构]
+  [PASS] S-01  scripts/ 恰好包含 14 个核心 Python 脚本（实际 14 个）
+          数量=14，与课程交付清单一致
+  [PASS] S-02  全部核心脚本语法编译通过
+          14/14 compiled
+
+[技术栈]
+  [PASS] S-03  ezdxf / shapely / paho-mqtt / numpy / matplotlib / Flask / reportlab / imageio 均可导入
+          课程要求的技术栈全部可用（另含 pyautocad 可选 COM 同步）
+
+[交付物]
+  [PASS] S-04  11 项课程交付物全部存在
+          11/11 项存在（Output_Data 与 Capstone3 根目录）
+  [PASS] S-05  文档类交付物已生成
+          MP4 / PDF / Peer_Review_Form.md 均存在
+  [PASS] S-11  Output_Data/factory_data.json 存在且非空
+          61803 bytes
+  [PASS] S-12  Output_Data/process_plan.csv 存在且非空
+          5470 bytes
+  [PASS] S-13  Output_Data/schedule.csv 存在且非空
+          5000 bytes
+  [PASS] S-14  Output_Data/warehouse_sequence.csv 存在且非空
+          2351 bytes
+  [PASS] S-15  Output_Data/sensor_log.csv 存在且非空
+          38042 bytes
+  [PASS] S-16  Output_Data/replan_log.csv 存在且非空
+          901 bytes
+
+[工程结构]
+  [PASS] S-07  模块间松耦合：业务脚本不直接 import/调用其它模块内部函数，仅通过子进程 CLI + JSON/CSV 文件契约传数据
+          mqtt_processor→alarm_replan、alarm_replan→process/schedule_optimizer、run_digital_twin→组件 均为 CLI 子进程 + JSON/CSV 契约
+  [PASS] S-08  每个模块可脱离 AutoCAD/网络独立单元测试（Capstone3/tests，unittest 自动发现）
+          9 个测试文件；Ran 41 tests in 3.076s；OK
+
+[A 工厂数据提取]
+  [PASS] A-00  factory_data.json 可解析且 schema=capstone3.factory.v2
+          capstone3.factory.v2
+  [PASS] A-01  从 DXF 提取 4 台 CNC 加工中心
+          CNC=4 ids=['CNC-01', 'CNC-02', 'CNC-03', 'CNC-04']
+  [PASS] A-02  提取 1 个 CMM 三坐标质检站
+          ['CMM-01']
+  [PASS] A-03  提取原料缓冲区 / 成品输送带 / 仓储区 / AGV 待命点
+          areas=['raw_buffer', 'conveyor', 'warehouse', 'agv_depot'], zones=['WH-A', 'WH-B', 'WH-C', 'WH-D']
+  [PASS] A-04  提取仓储区 4 个库位分区 WH-A..WH-D
+          ['WH-A', 'WH-B', 'WH-C', 'WH-D']
+  [PASS] A-05  提取 ≥10 个带阈值/单位的传感器块属性点
+          sensors=13
+  [PASS] A-06  Shapely 空间查询：全部传感器位于目标设备/区域占地内
+          inside_target=True inside_building=13/13
+  [PASS] A-07  Shapely 空间查询：4 台 CNC 占地无重叠
+          overlaps=[]
+  [PASS] A-08  DXF 图层/块属性可追溯（MACHINE/INSPECTION/BUFFER/CONVEYOR/WAREHOUSE/SENSOR）
+          layers=14 entities
+  [PASS] A-09  数据模型包含 8 工单 / 4 产品族 / 12 仓储任务 / 转运矩阵
+          orders=8 pieces=39 tasks=12
+
+[B 工艺数据模型]
+  [PASS] B-01  process_plan.csv 覆盖 8 工单 × 4 工序 = 32 行
+          rows=32
+  [PASS] B-02  工艺路线满足设备能力约束（OP10∈CNC01/02/03，OP20∈CNC02/03/04，OP30=CMM-01，OP40=CONV-01）
+          8 工单全部满足 OP10→OP20→OP30→OP40
+
+[C A* 工艺路径优化]
+  [PASS] C-01  A* 工艺总代价严格优于贪心基线
+          A*=269.474 min < 贪心=357.22 min，节省 87.746 min（24.56%）；A* 路线={'F-A': 'CNC-01->CNC-04', 'F-B': 'CNC-03->CNC-03', 'F-C': 'CNC-02->CNC-02', 'F-D': 'CNC-01->CNC-04'}，负载={'CNC-01': 49.0, 'CNC-02': 58.26, 'CNC-03': 48.06, 'CNC-04': 55.0}
+
+[C A* 生产调度优化]
+  [PASS] C-02  schedule.csv 覆盖 8 工单 × 4 工序 = 32 行，且时间连续合法
+          rows=32
+  [PASS] C-03  A* 排产 makespan 严格优于 EDD 贪心基线
+          A*=71.04 min < 贪心 EDD=76.79 min，节省 5.75 min（7.49%）；展开 3573 状态；顺序=['WO-1002', 'WO-1005', 'WO-1004', 'WO-1001', 'WO-1003', 'WO-1008', 'WO-1006', 'WO-1007']
+  [PASS] C-04  A* 调度搜索统计有效（使用优先队列+启发式，展开状态数 > 100）
+          expanded=3573, generated=8872
+
+[C A* 仓储出入库优化]
+  [PASS] C-05  warehouse_sequence.csv 为 12 个任务的合法全排列（6 入库 + 6 出库）
+          rows=12 unique=12 type=6/6
+  [PASS] C-06  A* AGV/出入库总代价严格优于最近邻贪心基线
+          A*=240.8 m < 贪心=405.2 m，节省 164.4 m（40.57%）；紧急任务惩罚 A*=0.0 vs 贪心=80.0；展开 21985 状态
+
+[D MQTT 集成]
+  [PASS] D-01  paho-mqtt 发布/订阅遥测日志覆盖 13 个传感器点
+          sensors=13 rows=312
+  [PASS] D-02  遥测日志包含完整多轮采样（≥13×20=260 行）
+          rows=312（期望 13×24=312）
+  [PASS] D-03  遥测中注入并检出 CNC-02 温度/振动超阈值告警
+          ALARM 行=15（温度 8，振动 7），注入故障行=18
+
+[E 告警重优化]
+  [PASS] E-01  阈值告警触发自动重优化并写入 replan_log.csv
+          events=1
+  [PASS] E-02  告警设备被禁用（CNC-02 ∈ disabled_machines）且动作=禁用+重优化
+          event=REPLAN-001 trigger=S-CNC-02-T temperature=80.9>80.0 disabled=CNC-02
+  [PASS] E-03  自动重优化后重新生成 process_plan_replanned.csv 与 schedule_replanned.csv，且 CNC-02 不再被分配任何工序
+          replanned schedule rows=32, CNC-02 assignments=0
+  [PASS] E-04  重优化同样使用 A* 并严格优于重排贪心基线
+          重排 A*=112.16 min < 重排贪心=117.56 min；影响工单=WO-1005|WO-1006
+  [PASS] E-05  运行时状态：CNC-02=DISABLED、重优化计数≥1、最终阶段=COMPLETE
+          phase=COMPLETE disabled=['CNC-02'] replan.count=1 alarms=2
+
+[D MQTT 集成]
+  [PASS] D-04  MQTT 消息序列/告警/状态已写入 runtime/state.json 供 SSE 广播
+          sequence=316 telemetry_rows=312 sensor_online=13
+
+[F/CAD 同步与仪表板]
+  [PASS] F-01  告警状态同步到实时 CAD DXF（CNC-02 图层/标注变为 DISABLED，生成预览图）
+          live=factory_layout_live.dxf blocks_synced=5 disabled_blocks=1 overlay_texts=2 preview=Output_Data/cad_live_preview.png
+
+[F 实时仪表板]
+  [PASS] F-02  Flask REST API 全部端点返回 200（state/factory/optimization/process/schedule/warehouse/replan/cad）
+          9 endpoints OK
+  [PASS] F-03  实时大屏前端资源可访问（/、dashboard.css、dashboard.js，尺寸 > 1 KB）
+          index=10664B css=34807B js=59329B
+  [PASS] F-04  SSE /api/stream 返回 text/event-stream 并立即推送 state 事件
+          content-type=text/event-stream; charset=utf-8, first_chunk=15427B
+
+[F 现有网站集成]
+  [PASS] F-05  NEXUS 前端接入 twin-bridge.js/css；桌面版自动启动本地实时后端并在退出时关闭自有后端，网页版提供“启动实时大屏.cmd”一键后端，离线保留演示模式
+          index.html + app.js + twin-bridge.js/css 已接入；桌面版自动拉起 dashboard_server.py(:5055) 并响应 ensure-backend；根目录提供 start-live.ps1 / 启动实时大屏.cmd；file:// 离线时原演示模式保留
+  [PASS] F-06  网站模块化三原则：5 个模块 manifest 与注册字段一致、仅经 host API 协作（无跨模块/全局泄漏）、单模块页独立加载、tests/modules-test.html 可离线自测
+          overview→flow→equipment→quality→energy · manifest 一致 · 跨模块引用 0 · 离线自测页存在
+
+[G 系统集成]
+  [PASS] G-01  run_digital_twin.py 一键编排完成（broker/dashboard/processor/simulator/CAD 全部启动并优雅关闭）
+          phase=COMPLETE, runtime=18.01 s, telemetry=312, replan=REPLAN-001
+  [PASS] G-02  编排脚本以子进程 + CLI/文件契约启动全部组件并在 finally 中优雅关闭（不直接 import 组件内部类）
+          cli_components=mqtt_broker/dashboard_server/mqtt_processor/mqtt_simulator/cad_sync + stop-file + finally shutdown
+
+[H/I 文档与评审]
+  [PASS] H-digi  digital_twin_demo.mp4 存在且大小合理
+          digital_twin_demo.mp4: 1754370 bytes (min 100000)
+  [PASS] H-Caps  Capstone3_Report.pdf 存在且大小合理
+          Capstone3_Report.pdf: 5864803 bytes (min 30000)
+  [PASS] H-Peer  Peer_Review_Form.md 存在且大小合理
+          Peer_Review_Form.md: 18678 bytes (min 500)
+  [PASS] H-REA  README.md 已提供
+          E:\数字孪生车间\Capstone3\README.md: 40113 bytes
+  [PASS] H-Pro  Prompt_Log.md 已提供
+          E:\数字孪生车间\Capstone3\Prompt_Log.md: 30345 bytes
+  [PASS] H-req  requirements.txt 已提供
+          E:\数字孪生车间\Capstone3\requirements.txt: 902 bytes
+
+三、11 项交付物清单
+  [OK] factory_data.json            工厂布局空间数据                    61803 bytes
+  [OK] process_plan.csv             A* 工艺路径计划                    5470 bytes
+  [OK] schedule.csv                 A* 生产调度排程                    5000 bytes
+  [OK] warehouse_sequence.csv       A* 成品出入库序列                   2351 bytes
+  [OK] sensor_log.csv               MQTT 传感器日志                  38042 bytes
+  [OK] replan_log.csv               告警禁用与自动重优化日志                  901 bytes
+  [OK] validation_report.txt        系统验证报告                      12267 bytes
+  [OK] scripts/                     14 个 Python 核心脚本           213836 bytes
+  [OK] digital_twin_demo.mp4        30 秒数字孪生演示视频              1754370 bytes
+  [OK] Capstone3_Report.pdf         中文技术报告                    5864803 bytes
+  [OK] Peer_Review_Form.md          同行评审表                       18678 bytes
+
+四、评分标准对照（满分 100 + 同行评审 5）
+  A 工厂数据提取        10 分  A-01..A-09：ezdxf 图层/块属性 + shapely 空间查询，4 CNC/1 CMM/仓储/13 传感器
+  B 调度模型          10 分  B-01..B-02：8 工单 × 4 工序、4 产品族、设备能力/时间/换型/转运/阈值数据模型
+  C A* 优化         15 分  C-01..C-06：工艺路径 / 生产调度 / 仓储出入库三类 A* 均严格优于贪心基线
+  D MQTT 集成       10 分  D-01..D-04：paho-mqtt 13 传感器多轮发布/订阅 + sensor_log.csv
+  E 告警重优化         15 分  E-01..E-05：CNC-02 超阈值 → 禁用 → A* 自动重排 → replan_log.csv
+  F 仪表板           15 分  F-01..F-05：Flask REST + SSE 实时大屏 + 现有 NEXUS 站点桥接 + CAD 同步
+  G 集成            10 分  G-01..G-02：run_digital_twin.py 一键启动全部组件并优雅关闭
+  H 报告            10 分  Capstone3_Report.pdf 中文技术报告（架构、算法、实验、结果、复现）
+  I 同行评审           5 分  Peer_Review_Form.md 评审表
+
+五、复现命令
+  cd E:\数字孪生车间\Capstone3
+  python scripts\run_digital_twin.py
+  python scripts\validate_system.py --require-docs
+  python tools\make_report.py
+  python tools\record_demo.py
+
+说明：本报告由 scripts/validate_system.py 自动生成；FAIL=0 表示系统当前满足 Capstone 3 运行时验收。

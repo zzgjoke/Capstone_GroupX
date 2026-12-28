@@ -1,0 +1,16 @@
+{
+  "id": "overview",
+  "order": 1,
+  "name": "全厂总览",
+  "tab": "总览",
+  "entry": "modules/overview/index.html",
+  "script": "modules/overview/module.js",
+  "style": "modules/overview/module.css",
+  "kernel": "core/nexus-modules.js",
+  "standalone": true,
+  "dependencies": [
+    "styles.css",
+    "core/nexus-modules.js",
+    "app.js"
+  ]
+}

@@ -1,0 +1,822 @@
+{
+  "schema": "mes.map.v1",
+  "generated_at": "2026-12-28T16:31:29+08:00",
+  "coordinate_unit": "m",
+  "source": {
+    "workstations_csv": "workstations.csv",
+    "agv_nodes_csv": "agv_nodes.csv",
+    "agv_edges_csv": "agv_edges.csv",
+    "factory_data": "factory_data.json"
+  },
+  "layout": {
+    "x_min_m": 0.0,
+    "y_min_m": 0.0,
+    "x_max_m": 40.0,
+    "y_max_m": 24.0,
+    "width_m": 40.0,
+    "height_m": 24.0
+  },
+  "stations": [
+    {
+      "id": "CNC-01",
+      "type": "cnc",
+      "x_m": 10.5,
+      "y_m": 18.5,
+      "label": "CNC-01 CNC 加工中心",
+      "source": "INSERT:CNC_MACHINE"
+    },
+    {
+      "id": "CNC-02",
+      "type": "cnc",
+      "x_m": 21.5,
+      "y_m": 18.5,
+      "label": "CNC-02 CNC 加工中心",
+      "source": "INSERT:CNC_MACHINE"
+    },
+    {
+      "id": "CNC-03",
+      "type": "cnc",
+      "x_m": 10.5,
+      "y_m": 10.5,
+      "label": "CNC-03 CNC 加工中心",
+      "source": "INSERT:CNC_MACHINE"
+    },
+    {
+      "id": "CNC-04",
+      "type": "cnc",
+      "x_m": 21.5,
+      "y_m": 10.5,
+      "label": "CNC-04 CNC 加工中心",
+      "source": "INSERT:CNC_MACHINE"
+    },
+    {
+      "id": "CMM-01",
+      "type": "cmm",
+      "x_m": 10.5,
+      "y_m": 5.0,
+      "label": "CMM-01 三坐标质检站",
+      "source": "INSERT:CMM_STATION"
+    },
+    {
+      "id": "RAW-BUF",
+      "type": "buffer",
+      "x_m": 4.0,
+      "y_m": 19.5,
+      "label": "原料缓冲区",
+      "source": "LWPOLYLINE"
+    },
+    {
+      "id": "CONV-01",
+      "type": "conveyor",
+      "x_m": 21.5,
+      "y_m": 4.3,
+      "label": "成品输送带中心",
+      "source": "LWPOLYLINE"
+    },
+    {
+      "id": "CONV-IN",
+      "type": "handoff",
+      "x_m": 16.0,
+      "y_m": 4.3,
+      "label": "成品输送带进料交接点",
+      "source": "DERIVED:CONVEYOR_WEST+2m"
+    },
+    {
+      "id": "CONV-OUT",
+      "type": "handoff",
+      "x_m": 27.5,
+      "y_m": 3.4,
+      "label": "成品输送带出库装车点",
+      "source": "DERIVED:AGV_EAST-0.4m,SOUTH-0.2m"
+    },
+    {
+      "id": "WH-A",
+      "type": "warehouse_zone",
+      "x_m": 31.5,
+      "y_m": 4.2,
+      "label": "仓库库区 WH-A",
+      "source": "LWPOLYLINE+TEXT"
+    },
+    {
+      "id": "WH-B",
+      "type": "warehouse_zone",
+      "x_m": 36.0,
+      "y_m": 4.2,
+      "label": "仓库库区 WH-B",
+      "source": "LWPOLYLINE+TEXT"
+    },
+    {
+      "id": "WH-C",
+      "type": "warehouse_zone",
+      "x_m": 31.5,
+      "y_m": 6.4,
+      "label": "仓库库区 WH-C",
+      "source": "LWPOLYLINE+TEXT"
+    },
+    {
+      "id": "WH-D",
+      "type": "warehouse_zone",
+      "x_m": 36.0,
+      "y_m": 6.4,
+      "label": "仓库库区 WH-D",
+      "source": "LWPOLYLINE+TEXT"
+    },
+    {
+      "id": "AGV-DEPOT",
+      "type": "agv_depot",
+      "x_m": 27.0,
+      "y_m": 4.2,
+      "label": "AGV 待命点",
+      "source": "LWPOLYLINE"
+    },
+    {
+      "id": "HT-01",
+      "type": "heat_treat",
+      "x_m": 32.0,
+      "y_m": 19.0,
+      "label": "热处理区 HT-01",
+      "source": "LWPOLYLINE"
+    },
+    {
+      "id": "HT-FURN-01",
+      "type": "furnace",
+      "x_m": 29.6,
+      "y_m": 19.1,
+      "label": "HT-FURN-01 去应力退火炉",
+      "source": "INSERT:HEAT_TREAT_FURNACE"
+    },
+    {
+      "id": "HT-FURN-02",
+      "type": "furnace",
+      "x_m": 34.4,
+      "y_m": 19.1,
+      "label": "HT-FURN-02 调质/淬火回火炉",
+      "source": "INSERT:HEAT_TREAT_FURNACE"
+    },
+    {
+      "id": "CHG-ZONE",
+      "type": "charger_zone",
+      "x_m": 26.8,
+      "y_m": 1.5,
+      "label": "AGV 充电区",
+      "source": "LWPOLYLINE"
+    },
+    {
+      "id": "CHG-01",
+      "type": "charger",
+      "x_m": 26.25,
+      "y_m": 1.4,
+      "label": "AGV 充电桩 CHG-01",
+      "source": "INSERT:AGV_CHARGER"
+    },
+    {
+      "id": "CHG-02",
+      "type": "charger",
+      "x_m": 27.35,
+      "y_m": 1.4,
+      "label": "AGV 充电桩 CHG-02",
+      "source": "INSERT:AGV_CHARGER"
+    }
+  ],
+  "transport_locations": {
+    "AGV-DEPOT": {
+      "x_m": 27.0,
+      "y_m": 4.2,
+      "label": "AGV 待命点"
+    },
+    "CMM-01": {
+      "x_m": 10.5,
+      "y_m": 5.0,
+      "label": "CMM-01 三坐标质检站"
+    },
+    "CNC-01": {
+      "x_m": 10.5,
+      "y_m": 18.5,
+      "label": "CNC-01 CNC 加工中心"
+    },
+    "CNC-02": {
+      "x_m": 21.5,
+      "y_m": 18.5,
+      "label": "CNC-02 CNC 加工中心"
+    },
+    "CNC-03": {
+      "x_m": 10.5,
+      "y_m": 10.5,
+      "label": "CNC-03 CNC 加工中心"
+    },
+    "CNC-04": {
+      "x_m": 21.5,
+      "y_m": 10.5,
+      "label": "CNC-04 CNC 加工中心"
+    },
+    "CONV-01": {
+      "x_m": 21.5,
+      "y_m": 4.3,
+      "label": "成品输送带中心"
+    },
+    "CONV-IN": {
+      "x_m": 16.0,
+      "y_m": 4.3,
+      "label": "成品输送带进料交接点"
+    },
+    "CONV-OUT": {
+      "x_m": 27.5,
+      "y_m": 3.4,
+      "label": "成品输送带出库装车点"
+    },
+    "RAW-BUF": {
+      "x_m": 4.0,
+      "y_m": 19.5,
+      "label": "原料缓冲区"
+    },
+    "WH-A": {
+      "x_m": 31.5,
+      "y_m": 4.2,
+      "label": "仓库库区 WH-A"
+    },
+    "WH-B": {
+      "x_m": 36.0,
+      "y_m": 4.2,
+      "label": "仓库库区 WH-B"
+    },
+    "WH-C": {
+      "x_m": 31.5,
+      "y_m": 6.4,
+      "label": "仓库库区 WH-C"
+    },
+    "WH-D": {
+      "x_m": 36.0,
+      "y_m": 6.4,
+      "label": "仓库库区 WH-D"
+    }
+  },
+  "road_network": {
+    "node_count": 38,
+    "edge_count": 37,
+    "nodes": [
+      {
+        "id": "AGV-DEPOT",
+        "kind": "station",
+        "x_m": 27.0,
+        "y_m": 4.2
+      },
+      {
+        "id": "CHG-01",
+        "kind": "station",
+        "x_m": 26.25,
+        "y_m": 1.4
+      },
+      {
+        "id": "CHG-02",
+        "kind": "station",
+        "x_m": 27.35,
+        "y_m": 1.4
+      },
+      {
+        "id": "CHG-ZONE",
+        "kind": "station",
+        "x_m": 26.8,
+        "y_m": 1.5
+      },
+      {
+        "id": "CMM-01",
+        "kind": "station",
+        "x_m": 10.5,
+        "y_m": 5.0
+      },
+      {
+        "id": "CNC-01",
+        "kind": "station",
+        "x_m": 10.5,
+        "y_m": 18.5
+      },
+      {
+        "id": "CNC-02",
+        "kind": "station",
+        "x_m": 21.5,
+        "y_m": 18.5
+      },
+      {
+        "id": "CNC-03",
+        "kind": "station",
+        "x_m": 10.5,
+        "y_m": 10.5
+      },
+      {
+        "id": "CNC-04",
+        "kind": "station",
+        "x_m": 21.5,
+        "y_m": 10.5
+      },
+      {
+        "id": "CONV-01",
+        "kind": "station",
+        "x_m": 21.5,
+        "y_m": 4.3
+      },
+      {
+        "id": "CONV-IN",
+        "kind": "station",
+        "x_m": 16.0,
+        "y_m": 4.3
+      },
+      {
+        "id": "CONV-OUT",
+        "kind": "station",
+        "x_m": 27.5,
+        "y_m": 3.4
+      },
+      {
+        "id": "HT-01",
+        "kind": "station",
+        "x_m": 32.0,
+        "y_m": 19.0
+      },
+      {
+        "id": "HT-FURN-01",
+        "kind": "station",
+        "x_m": 29.6,
+        "y_m": 19.1
+      },
+      {
+        "id": "HT-FURN-02",
+        "kind": "station",
+        "x_m": 34.4,
+        "y_m": 19.1
+      },
+      {
+        "id": "J01",
+        "kind": "junction",
+        "x_m": 10.124,
+        "y_m": 16.058
+      },
+      {
+        "id": "J02",
+        "kind": "junction",
+        "x_m": 12.259,
+        "y_m": 6.103
+      },
+      {
+        "id": "J03",
+        "kind": "junction",
+        "x_m": 20.5,
+        "y_m": 11.5
+      },
+      {
+        "id": "J04",
+        "kind": "junction",
+        "x_m": 27.522,
+        "y_m": 4.262
+      },
+      {
+        "id": "J05",
+        "kind": "junction",
+        "x_m": 27.002,
+        "y_m": 4.275
+      },
+      {
+        "id": "J06",
+        "kind": "junction",
+        "x_m": 26.869,
+        "y_m": 4.278
+      },
+      {
+        "id": "J07",
+        "kind": "junction",
+        "x_m": 26.322,
+        "y_m": 4.292
+      },
+      {
+        "id": "J08",
+        "kind": "junction",
+        "x_m": 27.422,
+        "y_m": 4.264
+      },
+      {
+        "id": "R01",
+        "kind": "route",
+        "x_m": 4.0,
+        "y_m": 17.0
+      },
+      {
+        "id": "R02",
+        "kind": "route",
+        "x_m": 10.5,
+        "y_m": 16.0
+      },
+      {
+        "id": "R03",
+        "kind": "route",
+        "x_m": 16.0,
+        "y_m": 14.0
+      },
+      {
+        "id": "R04",
+        "kind": "route",
+        "x_m": 21.5,
+        "y_m": 16.0
+      },
+      {
+        "id": "R05",
+        "kind": "route",
+        "x_m": 21.5,
+        "y_m": 12.5
+      },
+      {
+        "id": "R06",
+        "kind": "route",
+        "x_m": 17.0,
+        "y_m": 8.0
+      },
+      {
+        "id": "R07",
+        "kind": "route",
+        "x_m": 12.0,
+        "y_m": 6.0
+      },
+      {
+        "id": "R08",
+        "kind": "route",
+        "x_m": 14.0,
+        "y_m": 4.3
+      },
+      {
+        "id": "R09",
+        "kind": "route",
+        "x_m": 26.0,
+        "y_m": 4.3
+      },
+      {
+        "id": "R10",
+        "kind": "route",
+        "x_m": 30.0,
+        "y_m": 4.2
+      },
+      {
+        "id": "RAW-BUF",
+        "kind": "station",
+        "x_m": 4.0,
+        "y_m": 19.5
+      },
+      {
+        "id": "WH-A",
+        "kind": "station",
+        "x_m": 31.5,
+        "y_m": 4.2
+      },
+      {
+        "id": "WH-B",
+        "kind": "station",
+        "x_m": 36.0,
+        "y_m": 4.2
+      },
+      {
+        "id": "WH-C",
+        "kind": "station",
+        "x_m": 31.5,
+        "y_m": 6.4
+      },
+      {
+        "id": "WH-D",
+        "kind": "station",
+        "x_m": 36.0,
+        "y_m": 6.4
+      }
+    ],
+    "edges": [
+      {
+        "id": "E001",
+        "from": "R01",
+        "to": "J01",
+        "length_m": 6.196,
+        "speed_mps": 0.75,
+        "travel_s": 8.261,
+        "kind": "route"
+      },
+      {
+        "id": "E002",
+        "from": "J01",
+        "to": "R02",
+        "length_m": 0.38,
+        "speed_mps": 0.75,
+        "travel_s": 0.507,
+        "kind": "route"
+      },
+      {
+        "id": "E003",
+        "from": "R02",
+        "to": "R03",
+        "length_m": 5.852,
+        "speed_mps": 0.75,
+        "travel_s": 7.803,
+        "kind": "route"
+      },
+      {
+        "id": "E004",
+        "from": "R03",
+        "to": "R04",
+        "length_m": 5.852,
+        "speed_mps": 0.75,
+        "travel_s": 7.803,
+        "kind": "route"
+      },
+      {
+        "id": "E005",
+        "from": "R04",
+        "to": "R05",
+        "length_m": 3.5,
+        "speed_mps": 0.75,
+        "travel_s": 4.667,
+        "kind": "route"
+      },
+      {
+        "id": "E006",
+        "from": "R05",
+        "to": "J03",
+        "length_m": 1.414,
+        "speed_mps": 0.75,
+        "travel_s": 1.886,
+        "kind": "route"
+      },
+      {
+        "id": "E007",
+        "from": "J03",
+        "to": "R06",
+        "length_m": 4.95,
+        "speed_mps": 0.75,
+        "travel_s": 6.6,
+        "kind": "route"
+      },
+      {
+        "id": "E008",
+        "from": "R06",
+        "to": "J02",
+        "length_m": 5.106,
+        "speed_mps": 0.75,
+        "travel_s": 6.809,
+        "kind": "route"
+      },
+      {
+        "id": "E009",
+        "from": "J02",
+        "to": "R07",
+        "length_m": 0.279,
+        "speed_mps": 0.75,
+        "travel_s": 0.372,
+        "kind": "route"
+      },
+      {
+        "id": "E010",
+        "from": "R07",
+        "to": "R08",
+        "length_m": 2.625,
+        "speed_mps": 0.75,
+        "travel_s": 3.5,
+        "kind": "route"
+      },
+      {
+        "id": "E011",
+        "from": "R08",
+        "to": "CONV-IN",
+        "length_m": 2.0,
+        "speed_mps": 0.75,
+        "travel_s": 2.667,
+        "kind": "route"
+      },
+      {
+        "id": "E012",
+        "from": "CONV-IN",
+        "to": "CONV-01",
+        "length_m": 5.5,
+        "speed_mps": 0.75,
+        "travel_s": 7.333,
+        "kind": "route"
+      },
+      {
+        "id": "E013",
+        "from": "CONV-01",
+        "to": "R09",
+        "length_m": 4.5,
+        "speed_mps": 0.75,
+        "travel_s": 6.0,
+        "kind": "route"
+      },
+      {
+        "id": "E014",
+        "from": "R09",
+        "to": "J07",
+        "length_m": 0.322,
+        "speed_mps": 0.75,
+        "travel_s": 0.429,
+        "kind": "route"
+      },
+      {
+        "id": "E015",
+        "from": "J07",
+        "to": "J06",
+        "length_m": 0.547,
+        "speed_mps": 0.75,
+        "travel_s": 0.73,
+        "kind": "route"
+      },
+      {
+        "id": "E016",
+        "from": "J06",
+        "to": "J05",
+        "length_m": 0.133,
+        "speed_mps": 0.75,
+        "travel_s": 0.177,
+        "kind": "route"
+      },
+      {
+        "id": "E017",
+        "from": "J05",
+        "to": "J08",
+        "length_m": 0.42,
+        "speed_mps": 0.75,
+        "travel_s": 0.56,
+        "kind": "route"
+      },
+      {
+        "id": "E018",
+        "from": "J08",
+        "to": "J04",
+        "length_m": 0.1,
+        "speed_mps": 0.75,
+        "travel_s": 0.133,
+        "kind": "route"
+      },
+      {
+        "id": "E019",
+        "from": "J04",
+        "to": "R10",
+        "length_m": 2.479,
+        "speed_mps": 0.75,
+        "travel_s": 3.305,
+        "kind": "route"
+      },
+      {
+        "id": "E020",
+        "from": "R10",
+        "to": "WH-A",
+        "length_m": 1.5,
+        "speed_mps": 0.75,
+        "travel_s": 2.0,
+        "kind": "route"
+      },
+      {
+        "id": "E021",
+        "from": "WH-A",
+        "to": "WH-B",
+        "length_m": 4.5,
+        "speed_mps": 0.75,
+        "travel_s": 6.0,
+        "kind": "route"
+      },
+      {
+        "id": "E022",
+        "from": "CNC-01",
+        "to": "J01",
+        "length_m": 2.471,
+        "speed_mps": 0.5,
+        "travel_s": 4.942,
+        "kind": "spur"
+      },
+      {
+        "id": "E023",
+        "from": "CNC-02",
+        "to": "R04",
+        "length_m": 2.5,
+        "speed_mps": 0.5,
+        "travel_s": 5.0,
+        "kind": "spur"
+      },
+      {
+        "id": "E024",
+        "from": "CNC-03",
+        "to": "J02",
+        "length_m": 4.735,
+        "speed_mps": 0.5,
+        "travel_s": 9.47,
+        "kind": "spur"
+      },
+      {
+        "id": "E025",
+        "from": "CNC-04",
+        "to": "J03",
+        "length_m": 1.414,
+        "speed_mps": 0.5,
+        "travel_s": 2.828,
+        "kind": "spur"
+      },
+      {
+        "id": "E026",
+        "from": "CMM-01",
+        "to": "R07",
+        "length_m": 1.803,
+        "speed_mps": 0.5,
+        "travel_s": 3.606,
+        "kind": "spur"
+      },
+      {
+        "id": "E027",
+        "from": "RAW-BUF",
+        "to": "R01",
+        "length_m": 2.5,
+        "speed_mps": 0.5,
+        "travel_s": 5.0,
+        "kind": "spur"
+      },
+      {
+        "id": "E028",
+        "from": "CONV-OUT",
+        "to": "J04",
+        "length_m": 0.862,
+        "speed_mps": 0.5,
+        "travel_s": 1.724,
+        "kind": "spur"
+      },
+      {
+        "id": "E029",
+        "from": "WH-C",
+        "to": "WH-A",
+        "length_m": 2.2,
+        "speed_mps": 0.5,
+        "travel_s": 4.4,
+        "kind": "spur"
+      },
+      {
+        "id": "E030",
+        "from": "WH-D",
+        "to": "WH-B",
+        "length_m": 2.2,
+        "speed_mps": 0.5,
+        "travel_s": 4.4,
+        "kind": "spur"
+      },
+      {
+        "id": "E031",
+        "from": "AGV-DEPOT",
+        "to": "J05",
+        "length_m": 0.075,
+        "speed_mps": 0.5,
+        "travel_s": 0.15,
+        "kind": "spur"
+      },
+      {
+        "id": "E032",
+        "from": "HT-01",
+        "to": "R04",
+        "length_m": 10.92,
+        "speed_mps": 0.5,
+        "travel_s": 21.84,
+        "kind": "spur"
+      },
+      {
+        "id": "E033",
+        "from": "HT-FURN-01",
+        "to": "R04",
+        "length_m": 8.673,
+        "speed_mps": 0.5,
+        "travel_s": 17.346,
+        "kind": "spur"
+      },
+      {
+        "id": "E034",
+        "from": "HT-FURN-02",
+        "to": "R04",
+        "length_m": 13.267,
+        "speed_mps": 0.5,
+        "travel_s": 26.535,
+        "kind": "spur"
+      },
+      {
+        "id": "E035",
+        "from": "CHG-ZONE",
+        "to": "J06",
+        "length_m": 2.779,
+        "speed_mps": 0.5,
+        "travel_s": 5.558,
+        "kind": "spur"
+      },
+      {
+        "id": "E036",
+        "from": "CHG-01",
+        "to": "J07",
+        "length_m": 2.893,
+        "speed_mps": 0.5,
+        "travel_s": 5.786,
+        "kind": "spur"
+      },
+      {
+        "id": "E037",
+        "from": "CHG-02",
+        "to": "J08",
+        "length_m": 2.865,
+        "speed_mps": 0.5,
+        "travel_s": 5.731,
+        "kind": "spur"
+      }
+    ]
+  }
+}

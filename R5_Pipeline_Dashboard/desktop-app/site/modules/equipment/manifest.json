@@ -1,0 +1,16 @@
+{
+  "id": "equipment",
+  "order": 3,
+  "name": "设备管理",
+  "tab": "设备",
+  "entry": "modules/equipment/index.html",
+  "script": "modules/equipment/module.js",
+  "style": "modules/equipment/module.css",
+  "kernel": "core/nexus-modules.js",
+  "standalone": true,
+  "dependencies": [
+    "styles.css",
+    "core/nexus-modules.js",
+    "app.js"
+  ]
+}

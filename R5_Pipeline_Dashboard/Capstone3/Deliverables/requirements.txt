@@ -1,0 +1,19 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+# Capstone 3 · 数字孪生车间 — Python 依赖清单（Python 3.12，Windows 10/11）
+# 安装：python -m pip install --only-binary=:all: -r requirements.txt
+#
+# 核心运行 / 交付物生成所需
+ezdxf>=1.4.5,<2
+pyautocad>=0.2.0            # 可选：--autocad 时尝试 COM 同步已打开的 AutoCAD；失败自动降级为 DXF 文件同步
+paho-mqtt>=2.2.0,<3
+numpy>=2.0
+shapely>=2.0
+matplotlib>=3.8
+Flask>=3.0
+reportlab>=4.0              # tools/make_report.py 生成中文 PDF 技术报告
+Pillow>=10.0                # tools/record_demo.py 绘制 1280x720 演示帧
+imageio>=2.34
+imageio-ffmpeg>=0.5         # 自带 ffmpeg，用于编码 H.264 / yuv420p MP4
+pandas>=2.2                 # 可选：数据检查辅助（核心脚本仅用标准库 csv）
+pypdfium2>=4.0              # 可选：将报告 PDF 渲染为 PNG 进行版面复核

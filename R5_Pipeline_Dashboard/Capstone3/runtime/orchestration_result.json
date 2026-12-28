@@ -1,0 +1,41 @@
+{
+  "finished_at": "2026-12-28T12:23:45.673+08:00",
+  "duration_s": 18.01,
+  "result": {
+    "simulator": {
+      "published": 312,
+      "alarms_injected": 15,
+      "ticks": 24,
+      "duration_s": 12.53
+    },
+    "phase": "COMPLETE",
+    "disabled_machines": [
+      "CNC-02"
+    ],
+    "alarms": 2,
+    "replan": {
+      "event_id": "REPLAN-001",
+      "timestamp": "2026-12-28T12:23:34+08:00",
+      "trigger_sensor": "S-CNC-02-T",
+      "trigger_metric": "temperature",
+      "trigger_value": 80.9,
+      "threshold": 80.0,
+      "target_device": "CNC-02",
+      "action": "DISABLE_DEVICE_AND_REOPTIMIZE",
+      "disabled_machines": "CNC-02",
+      "affected_orders": "WO-1005|WO-1006",
+      "old_process_cost": 269.474,
+      "replanned_process_cost": 311.772,
+      "old_makespan_min": 71.04,
+      "replanned_makespan_min": 112.16,
+      "replan_baseline_greedy_makespan_min": 117.56,
+      "improvement_vs_replan_greedy_pct": 4.59,
+      "schedule_file": "Output_Data/schedule_replanned.csv",
+      "process_file": "Output_Data/process_plan_replanned.csv",
+      "details": "{\"astar_routes\": {\"F-A\": \"CNC-01->CNC-04\", \"F-B\": \"CNC-03->CNC-03\", \"F-C\": \"CNC-03->CNC-03\", \"F-D\": \"CNC-01->CNC-04\"}, \"replanned_sequence\": [\"WO-1001\", \"WO-1007\", \"WO-1008\", \"WO-1002\", \"WO-1003\", \"WO-1006\", \"WO-1005\", \"WO-1004\"], \"replan_makespan_saving_min\": 5.4, \"schedule_replanned_rows\": 32}"
+    },
+    "telemetry_rows": 312,
+    "runtime_s": 16.78
+  },
+  "url": "http://127.0.0.1:5055/"
+}

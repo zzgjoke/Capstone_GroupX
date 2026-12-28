@@ -1,0 +1,16 @@
+{
+  "id": "flow",
+  "order": 2,
+  "name": "流程分析",
+  "tab": "流程",
+  "entry": "modules/flow/index.html",
+  "script": "modules/flow/module.js",
+  "style": "modules/flow/module.css",
+  "kernel": "core/nexus-modules.js",
+  "standalone": true,
+  "dependencies": [
+    "styles.css",
+    "core/nexus-modules.js",
+    "app.js"
+  ]
+}

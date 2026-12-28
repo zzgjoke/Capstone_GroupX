@@ -1,0 +1,21 @@
+{
+  "synced_at": "2026-12-28T12:23:45+08:00",
+  "state_updated_at": "2026-12-28T12:23:44.828+08:00",
+  "state_sequence": 316,
+  "phase": "COMPLETE",
+  "disabled_machines": [
+    "CNC-02"
+  ],
+  "status_by_machine": {
+    "CNC-01": "RUNNING",
+    "CNC-02": "DISABLED",
+    "CNC-03": "RUNNING",
+    "CNC-04": "RUNNING",
+    "CMM-01": "RUNNING"
+  },
+  "live_dxf": "CAD_Models/factory_layout_live.dxf",
+  "preview_png": "Output_Data/cad_live_preview.png",
+  "blocks_synced": 5,
+  "autocad": "disabled (DXF snapshot only)",
+  "engine": "ezdxf + shapely-derived factory_data"
+}

@@ -1,0 +1,2743 @@
+{
+  "schema_version": "capstone3.factory.v2",
+  "generated_at": "2026-12-28T12:23:28+08:00",
+  "source_dxf": "E:/数字孪生车间/Capstone3/CAD_Models/factory_layout.dxf",
+  "dxf_version": "AC1024",
+  "units": "mm",
+  "coordinate_system": "DXF WCS: origin bottom-left, X right, Y up; mm in CAD, m also provided",
+  "layout": {
+    "x_min": 0.0,
+    "y_min": 0.0,
+    "x_max": 40000.0,
+    "y_max": 24000.0,
+    "width_mm": 40000.0,
+    "height_mm": 24000.0,
+    "width_m": 40.0,
+    "height_m": 24.0,
+    "area_m2": 960.0
+  },
+  "machines": [
+    {
+      "id": "CNC-01",
+      "type": "CNC",
+      "name": "CNC-01 CNC 加工中心",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "capabilities": [
+        "OP10",
+        "OP20"
+      ],
+      "center_mm": [
+        10500.0,
+        18500.0
+      ],
+      "center_m": [
+        10.5,
+        18.5
+      ],
+      "footprint_mm": {
+        "x_min": 8700.0,
+        "y_min": 17200.0,
+        "x_max": 12300.0,
+        "y_max": 19800.0,
+        "width": 3600.0,
+        "height": 2600.0,
+        "area_m2": 9.36
+      },
+      "polygon_mm": [
+        [
+          8700.0,
+          17200.0
+        ],
+        [
+          12300.0,
+          17200.0
+        ],
+        [
+          12300.0,
+          19800.0
+        ],
+        [
+          8700.0,
+          19800.0
+        ]
+      ],
+      "sensors": [
+        "S-CNC-01-T",
+        "S-CNC-01-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    },
+    {
+      "id": "CNC-02",
+      "type": "CNC",
+      "name": "CNC-02 CNC 加工中心",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "capabilities": [
+        "OP10",
+        "OP20"
+      ],
+      "center_mm": [
+        21500.0,
+        18500.0
+      ],
+      "center_m": [
+        21.5,
+        18.5
+      ],
+      "footprint_mm": {
+        "x_min": 19700.0,
+        "y_min": 17200.0,
+        "x_max": 23300.0,
+        "y_max": 19800.0,
+        "width": 3600.0,
+        "height": 2600.0,
+        "area_m2": 9.36
+      },
+      "polygon_mm": [
+        [
+          19700.0,
+          17200.0
+        ],
+        [
+          23300.0,
+          17200.0
+        ],
+        [
+          23300.0,
+          19800.0
+        ],
+        [
+          19700.0,
+          19800.0
+        ]
+      ],
+      "sensors": [
+        "S-CNC-02-T",
+        "S-CNC-02-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    },
+    {
+      "id": "CNC-03",
+      "type": "CNC",
+      "name": "CNC-03 CNC 加工中心",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "capabilities": [
+        "OP10",
+        "OP20"
+      ],
+      "center_mm": [
+        10500.0,
+        10500.0
+      ],
+      "center_m": [
+        10.5,
+        10.5
+      ],
+      "footprint_mm": {
+        "x_min": 8700.0,
+        "y_min": 9200.0,
+        "x_max": 12300.0,
+        "y_max": 11800.0,
+        "width": 3600.0,
+        "height": 2600.0,
+        "area_m2": 9.36
+      },
+      "polygon_mm": [
+        [
+          8700.0,
+          9200.0
+        ],
+        [
+          12300.0,
+          9200.0
+        ],
+        [
+          12300.0,
+          11800.0
+        ],
+        [
+          8700.0,
+          11800.0
+        ]
+      ],
+      "sensors": [
+        "S-CNC-03-T",
+        "S-CNC-03-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    },
+    {
+      "id": "CNC-04",
+      "type": "CNC",
+      "name": "CNC-04 CNC 加工中心",
+      "layer": "MACHINE",
+      "block": "CNC_MACHINE",
+      "capabilities": [
+        "OP10",
+        "OP20"
+      ],
+      "center_mm": [
+        21500.0,
+        10500.0
+      ],
+      "center_m": [
+        21.5,
+        10.5
+      ],
+      "footprint_mm": {
+        "x_min": 19700.0,
+        "y_min": 9200.0,
+        "x_max": 23300.0,
+        "y_max": 11800.0,
+        "width": 3600.0,
+        "height": 2600.0,
+        "area_m2": 9.36
+      },
+      "polygon_mm": [
+        [
+          19700.0,
+          9200.0
+        ],
+        [
+          23300.0,
+          9200.0
+        ],
+        [
+          23300.0,
+          11800.0
+        ],
+        [
+          19700.0,
+          11800.0
+        ]
+      ],
+      "sensors": [
+        "S-CNC-04-T",
+        "S-CNC-04-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    }
+  ],
+  "inspection": [
+    {
+      "id": "CMM-01",
+      "type": "CMM",
+      "name": "CMM-01 三坐标质检站",
+      "layer": "INSPECTION",
+      "block": "CMM_STATION",
+      "capabilities": [
+        "OP30"
+      ],
+      "center_mm": [
+        10500.0,
+        5000.0
+      ],
+      "center_m": [
+        10.5,
+        5.0
+      ],
+      "footprint_mm": {
+        "x_min": 9200.0,
+        "y_min": 3900.0,
+        "x_max": 11800.0,
+        "y_max": 6100.0,
+        "width": 2600.0,
+        "height": 2200.0,
+        "area_m2": 5.72
+      },
+      "polygon_mm": [
+        [
+          9200.0,
+          3900.0
+        ],
+        [
+          11800.0,
+          3900.0
+        ],
+        [
+          11800.0,
+          6100.0
+        ],
+        [
+          9200.0,
+          6100.0
+        ]
+      ],
+      "sensors": [
+        "S-CMM-01-T",
+        "S-CMM-01-V"
+      ],
+      "status": "RUNNING",
+      "enabled": true
+    }
+  ],
+  "areas": {
+    "raw_buffer": {
+      "id": "RAW-BUF",
+      "type": "raw_buffer",
+      "name": "原料缓冲区",
+      "layer": "BUFFER",
+      "center_mm": [
+        4000.0,
+        19500.0
+      ],
+      "center_m": [
+        4.0,
+        19.5
+      ],
+      "footprint_mm": {
+        "x_min": 1500.0,
+        "y_min": 17000.0,
+        "x_max": 6500.0,
+        "y_max": 22000.0,
+        "width": 5000.0,
+        "height": 5000.0,
+        "area_m2": 25.0
+      },
+      "polygon_mm": [
+        [
+          1500.0,
+          17000.0
+        ],
+        [
+          6500.0,
+          17000.0
+        ],
+        [
+          6500.0,
+          22000.0
+        ],
+        [
+          1500.0,
+          22000.0
+        ]
+      ],
+      "sensors": [
+        "S-RAW-BUF-T"
+      ]
+    },
+    "conveyor": {
+      "id": "CONV-01",
+      "type": "conveyor",
+      "name": "成品输送带",
+      "layer": "CONVEYOR",
+      "center_mm": [
+        21500.0,
+        4300.0
+      ],
+      "center_m": [
+        21.5,
+        4.3
+      ],
+      "footprint_mm": {
+        "x_min": 14000.0,
+        "y_min": 3950.0,
+        "x_max": 29000.0,
+        "y_max": 4650.0,
+        "width": 15000.0,
+        "height": 700.0,
+        "area_m2": 10.5
+      },
+      "polygon_mm": [
+        [
+          14000.0,
+          3950.0
+        ],
+        [
+          29000.0,
+          3950.0
+        ],
+        [
+          29000.0,
+          4650.0
+        ],
+        [
+          14000.0,
+          4650.0
+        ]
+      ],
+      "sensors": []
+    },
+    "warehouse": {
+      "id": "WAREHOUSE",
+      "type": "warehouse",
+      "name": "成品仓储区",
+      "layer": "WAREHOUSE",
+      "center_mm": [
+        34000.0,
+        5250.0
+      ],
+      "center_m": [
+        34.0,
+        5.25
+      ],
+      "footprint_mm": {
+        "x_min": 29500.0,
+        "y_min": 2500.0,
+        "x_max": 38500.0,
+        "y_max": 8000.0,
+        "width": 9000.0,
+        "height": 5500.0,
+        "area_m2": 49.5
+      },
+      "polygon_mm": [
+        [
+          29500.0,
+          2500.0
+        ],
+        [
+          38500.0,
+          2500.0
+        ],
+        [
+          38500.0,
+          8000.0
+        ],
+        [
+          29500.0,
+          8000.0
+        ]
+      ],
+      "sensors": [
+        "S-WH-01-H",
+        "S-WH-01-T"
+      ]
+    },
+    "agv_depot": {
+      "id": "AGV-DEPOT",
+      "type": "agv_depot",
+      "name": "AGV待命点",
+      "layer": "AGV",
+      "center_mm": [
+        27000.0,
+        4200.0
+      ],
+      "center_m": [
+        27.0,
+        4.2
+      ],
+      "footprint_mm": {
+        "x_min": 26100.0,
+        "y_min": 3600.0,
+        "x_max": 27900.0,
+        "y_max": 4800.0,
+        "width": 1800.0,
+        "height": 1200.0,
+        "area_m2": 2.16
+      },
+      "polygon_mm": [
+        [
+          26100.0,
+          3600.0
+        ],
+        [
+          27900.0,
+          3600.0
+        ],
+        [
+          27900.0,
+          4800.0
+        ],
+        [
+          26100.0,
+          4800.0
+        ]
+      ],
+      "sensors": []
+    },
+    "warehouse_zones": [
+      {
+        "id": "WH-A",
+        "type": "warehouse_zone",
+        "name": "WH-A",
+        "layer": "WAREHOUSE_ZONE",
+        "center_mm": [
+          31500.0,
+          4200.0
+        ],
+        "center_m": [
+          31.5,
+          4.2
+        ],
+        "footprint_mm": {
+          "x_min": 30300.0,
+          "y_min": 3300.0,
+          "x_max": 32700.0,
+          "y_max": 5100.0,
+          "width": 2400.0,
+          "height": 1800.0,
+          "area_m2": 4.32
+        },
+        "polygon_mm": [
+          [
+            30300.0,
+            3300.0
+          ],
+          [
+            32700.0,
+            3300.0
+          ],
+          [
+            32700.0,
+            5100.0
+          ],
+          [
+            30300.0,
+            5100.0
+          ]
+        ],
+        "sensors": []
+      },
+      {
+        "id": "WH-B",
+        "type": "warehouse_zone",
+        "name": "WH-B",
+        "layer": "WAREHOUSE_ZONE",
+        "center_mm": [
+          36000.0,
+          4200.0
+        ],
+        "center_m": [
+          36.0,
+          4.2
+        ],
+        "footprint_mm": {
+          "x_min": 34800.0,
+          "y_min": 3300.0,
+          "x_max": 37200.0,
+          "y_max": 5100.0,
+          "width": 2400.0,
+          "height": 1800.0,
+          "area_m2": 4.32
+        },
+        "polygon_mm": [
+          [
+            34800.0,
+            3300.0
+          ],
+          [
+            37200.0,
+            3300.0
+          ],
+          [
+            37200.0,
+            5100.0
+          ],
+          [
+            34800.0,
+            5100.0
+          ]
+        ],
+        "sensors": []
+      },
+      {
+        "id": "WH-C",
+        "type": "warehouse_zone",
+        "name": "WH-C",
+        "layer": "WAREHOUSE_ZONE",
+        "center_mm": [
+          31500.0,
+          6400.0
+        ],
+        "center_m": [
+          31.5,
+          6.4
+        ],
+        "footprint_mm": {
+          "x_min": 30300.0,
+          "y_min": 5500.0,
+          "x_max": 32700.0,
+          "y_max": 7300.0,
+          "width": 2400.0,
+          "height": 1800.0,
+          "area_m2": 4.32
+        },
+        "polygon_mm": [
+          [
+            30300.0,
+            5500.0
+          ],
+          [
+            32700.0,
+            5500.0
+          ],
+          [
+            32700.0,
+            7300.0
+          ],
+          [
+            30300.0,
+            7300.0
+          ]
+        ],
+        "sensors": []
+      },
+      {
+        "id": "WH-D",
+        "type": "warehouse_zone",
+        "name": "WH-D",
+        "layer": "WAREHOUSE_ZONE",
+        "center_mm": [
+          36000.0,
+          6400.0
+        ],
+        "center_m": [
+          36.0,
+          6.4
+        ],
+        "footprint_mm": {
+          "x_min": 34800.0,
+          "y_min": 5500.0,
+          "x_max": 37200.0,
+          "y_max": 7300.0,
+          "width": 2400.0,
+          "height": 1800.0,
+          "area_m2": 4.32
+        },
+        "polygon_mm": [
+          [
+            34800.0,
+            5500.0
+          ],
+          [
+            37200.0,
+            5500.0
+          ],
+          [
+            37200.0,
+            7300.0
+          ],
+          [
+            34800.0,
+            7300.0
+          ]
+        ],
+        "sensors": []
+      }
+    ]
+  },
+  "sensors": [
+    {
+      "id": "S-CMM-01-T",
+      "target_id": "CMM-01",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 35.0,
+      "label": "CMM 温度",
+      "center_mm": [
+        11200.0,
+        5600.0
+      ],
+      "center_m": [
+        11.2,
+        5.6
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CMM-01-V",
+      "target_id": "CMM-01",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 2.5,
+      "label": "CMM 振动",
+      "center_mm": [
+        9800.0,
+        5600.0
+      ],
+      "center_m": [
+        9.8,
+        5.6
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-01-T",
+      "target_id": "CNC-01",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 80.0,
+      "label": "CNC-01 温度",
+      "center_mm": [
+        11400.0,
+        19120.0
+      ],
+      "center_m": [
+        11.4,
+        19.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-01-V",
+      "target_id": "CNC-01",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "label": "CNC-01 振动",
+      "center_mm": [
+        9600.0,
+        19120.0
+      ],
+      "center_m": [
+        9.6,
+        19.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-02-T",
+      "target_id": "CNC-02",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 80.0,
+      "label": "CNC-02 温度",
+      "center_mm": [
+        22400.0,
+        19120.0
+      ],
+      "center_m": [
+        22.4,
+        19.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-02-V",
+      "target_id": "CNC-02",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "label": "CNC-02 振动",
+      "center_mm": [
+        20600.0,
+        19120.0
+      ],
+      "center_m": [
+        20.6,
+        19.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-03-T",
+      "target_id": "CNC-03",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 80.0,
+      "label": "CNC-03 温度",
+      "center_mm": [
+        11400.0,
+        11120.0
+      ],
+      "center_m": [
+        11.4,
+        11.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-03-V",
+      "target_id": "CNC-03",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "label": "CNC-03 振动",
+      "center_mm": [
+        9600.0,
+        11120.0
+      ],
+      "center_m": [
+        9.6,
+        11.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-04-T",
+      "target_id": "CNC-04",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 80.0,
+      "label": "CNC-04 温度",
+      "center_mm": [
+        22400.0,
+        11120.0
+      ],
+      "center_m": [
+        22.4,
+        11.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-CNC-04-V",
+      "target_id": "CNC-04",
+      "metric": "vibration",
+      "unit": "mm/s",
+      "alarm_high": 4.5,
+      "label": "CNC-04 振动",
+      "center_mm": [
+        20600.0,
+        11120.0
+      ],
+      "center_m": [
+        20.6,
+        11.12
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-RAW-BUF-T",
+      "target_id": "RAW-BUF",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 38.0,
+      "label": "原料区温度",
+      "center_mm": [
+        2400.0,
+        21200.0
+      ],
+      "center_m": [
+        2.4,
+        21.2
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-WH-01-H",
+      "target_id": "WAREHOUSE",
+      "metric": "humidity",
+      "unit": "%RH",
+      "alarm_high": 70.0,
+      "label": "仓储区湿度",
+      "center_mm": [
+        31000.0,
+        5950.0
+      ],
+      "center_m": [
+        31.0,
+        5.95
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    },
+    {
+      "id": "S-WH-01-T",
+      "target_id": "WAREHOUSE",
+      "metric": "temperature",
+      "unit": "C",
+      "alarm_high": 35.0,
+      "label": "仓储区温度",
+      "center_mm": [
+        31000.0,
+        6750.0
+      ],
+      "center_m": [
+        31.0,
+        6.75
+      ],
+      "layer": "SENSOR",
+      "inside_target": true,
+      "distance_to_target_mm": 0.0
+    }
+  ],
+  "spatial_summary": {
+    "machine_count": 4,
+    "cnc_count": 4,
+    "inspection_count": 1,
+    "sensor_count": 13,
+    "warehouse_zone_count": 4,
+    "all_sensors_inside_target": true,
+    "sensors_inside_building": 13,
+    "machine_overlaps": [],
+    "all_machines_have_sensors": true,
+    "spatial_engine": "shapely"
+  },
+  "layer_entity_counts": {
+    "AGV": 1,
+    "BUFFER": 1,
+    "CHARGER": 3,
+    "CONVEYOR": 22,
+    "DIM": 14,
+    "HEAT_TREAT": 3,
+    "INSPECTION": 1,
+    "MACHINE": 4,
+    "ROUTE": 1,
+    "SENSOR": 13,
+    "TEXT": 29,
+    "WALL": 2,
+    "WAREHOUSE": 1,
+    "WAREHOUSE_ZONE": 4
+  },
+  "text_entities": [
+    "RAW MATERIAL BUFFER / 原料缓冲区",
+    "RAW-BUF",
+    "CNC-01 · CNC",
+    "CNC-02 · CNC",
+    "CNC-03 · CNC",
+    "CNC-04 · CNC",
+    "CMM-01 · 质检站",
+    "CONV-01 · 成品输送带",
+    "WAREHOUSE / 成品仓储区",
+    "WH-A",
+    "WH-B",
+    "WH-C",
+    "WH-D",
+    "AGV-DEPOT",
+    "HT-01 · 热处理区 / HEAT TREATMENT",
+    "HT-FURN-01 · 去应力退火炉",
+    "HT-FURN-02 · 调质/淬火回火炉",
+    "工艺：550±10°C 去应力退火 | 840±10°C 淬火 + 560±10°C 回火",
+    "CHG-ZONE · AGV 充电区",
+    "CHG-01",
+    "CHG-02",
+    "LAYOUT NOTES / 图纸说明:",
+    "1. CONV-01 ELEVATED CONVEYOR: 成品输送带架空布置，底面标高 +2200 mm；AGV-DEPOT 位于输送带投影下方。",
+    "AGV 整机高度 <= 1400 mm，垂直净空 VERTICAL CLEARANCE >= 800 mm；平面投影重叠 1.26 m2 属已确认的立体交叉，不构成碰撞。",
+    "2. HT-01 热处理区（10.0 m x 6.0 m = 60.0 m2）：HT-FURN-01 去应力退火炉、HT-FURN-02 调质/淬火回火炉。",
+    "3. CHG-ZONE 充电区（2.8 m x 1.2 m = 3.36 m2）：CHG-01 / CHG-02 两台 AGV 充电桩（单台 7 kW），紧邻 AGV-DEPOT。",
+    "4. 零件工序流转见《工艺流转说明_两个零件.md》；几何校验见《几何校验记录.md》。",
+    "NEXUS GEARWORKS · DIGITAL TWIN SHOP FLOOR · CAPSTONE 3 · UNITS: mm",
+    "4 x CNC | 1 x CMM | RAW BUFFER | HEAT TREAT HT-01 | FINISHED CONVEYOR | WAREHOUSE | AGV CHARGING | 13 IoT SENSORS"
+  ],
+  "enriched_at": "2026-12-28T12:23:28+08:00",
+  "process_model": {
+    "families": {
+      "F-A": {
+        "product": "GBX-220 减速箱壳体",
+        "description": "大批量箱体，基准面与轴承孔加工量大",
+        "op10_per_piece_min": 2.2,
+        "op20_per_piece_min": 3.0,
+        "cmm_per_piece_min": 0.82,
+        "setup_family": "A"
+      },
+      "F-B": {
+        "product": "GBX-180 减速箱端盖",
+        "description": "端盖类薄壁件，钻孔与精铣节拍较短",
+        "op10_per_piece_min": 2.8,
+        "op20_per_piece_min": 2.4,
+        "cmm_per_piece_min": 0.95,
+        "setup_family": "B"
+      },
+      "F-C": {
+        "product": "FLG-260 输出法兰",
+        "description": "法兰盘类零件，精加工与检测占比较高",
+        "op10_per_piece_min": 2.0,
+        "op20_per_piece_min": 3.2,
+        "cmm_per_piece_min": 0.8,
+        "setup_family": "C"
+      },
+      "F-D": {
+        "product": "SHF-120 花键轴套",
+        "description": "轴套类零件，基准铣削时间长、检测项目多",
+        "op10_per_piece_min": 3.0,
+        "op20_per_piece_min": 2.6,
+        "cmm_per_piece_min": 1.1,
+        "setup_family": "D"
+      }
+    },
+    "operations": [
+      {
+        "seq": 10,
+        "code": "OP10",
+        "name": "基准面粗铣",
+        "resource_type": "CNC",
+        "eligible": [
+          "CNC-01",
+          "CNC-02",
+          "CNC-03"
+        ]
+      },
+      {
+        "seq": 20,
+        "code": "OP20",
+        "name": "型腔/孔系精加工",
+        "resource_type": "CNC",
+        "eligible": [
+          "CNC-02",
+          "CNC-03",
+          "CNC-04"
+        ]
+      },
+      {
+        "seq": 30,
+        "code": "OP30",
+        "name": "三坐标尺寸检测",
+        "resource_type": "CMM",
+        "eligible": [
+          "CMM-01"
+        ]
+      },
+      {
+        "seq": 40,
+        "code": "OP40",
+        "name": "成品输送与入库交接",
+        "resource_type": "CONVEYOR",
+        "eligible": [
+          "CONV-01"
+        ]
+      }
+    ],
+    "setup_min_per_machine_family": 6.0,
+    "conveyor_handling_min": 2.0,
+    "cnc_factors": {
+      "OP10": {
+        "CNC-01": 1.0,
+        "CNC-02": 1.08,
+        "CNC-03": 1.05,
+        "CNC-04": 1.12
+      },
+      "OP20": {
+        "CNC-01": 1.1,
+        "CNC-02": 0.98,
+        "CNC-03": 1.0,
+        "CNC-04": 1.03
+      }
+    },
+    "agv_speed_m_per_min": 45.0
+  },
+  "work_orders": [
+    {
+      "order_id": "WO-1001",
+      "family": "F-A",
+      "qty": 6,
+      "priority": "HIGH",
+      "due_slot": 155,
+      "customer": "华东重工",
+      "product": "GBX-220 减速箱壳体",
+      "description": "大批量箱体，基准面与轴承孔加工量大",
+      "setup_family": "A",
+      "operations": [
+        {
+          "seq": 10,
+          "code": "OP10",
+          "name": "基准面粗铣",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-01",
+            "CNC-02",
+            "CNC-03"
+          ],
+          "times_min": {
+            "CNC-01": 13.2,
+            "CNC-02": 14.26,
+            "CNC-03": 13.86
+          }
+        },
+        {
+          "seq": 20,
+          "code": "OP20",
+          "name": "型腔/孔系精加工",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-02",
+            "CNC-03",
+            "CNC-04"
+          ],
+          "times_min": {
+            "CNC-02": 17.64,
+            "CNC-03": 18.0,
+            "CNC-04": 18.54
+          }
+        },
+        {
+          "seq": 30,
+          "code": "OP30",
+          "name": "三坐标尺寸检测",
+          "resource_type": "CMM",
+          "eligible": [
+            "CMM-01"
+          ],
+          "times_min": {
+            "CMM-01": 4.92
+          }
+        },
+        {
+          "seq": 40,
+          "code": "OP40",
+          "name": "成品输送与入库交接",
+          "resource_type": "CONVEYOR",
+          "eligible": [
+            "CONV-01"
+          ],
+          "times_min": {
+            "CONV-01": 2.0
+          }
+        }
+      ],
+      "due_min": 155
+    },
+    {
+      "order_id": "WO-1002",
+      "family": "F-A",
+      "qty": 4,
+      "priority": "NORMAL",
+      "due_slot": 310,
+      "customer": "中原矿机",
+      "product": "GBX-220 减速箱壳体",
+      "description": "大批量箱体，基准面与轴承孔加工量大",
+      "setup_family": "A",
+      "operations": [
+        {
+          "seq": 10,
+          "code": "OP10",
+          "name": "基准面粗铣",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-01",
+            "CNC-02",
+            "CNC-03"
+          ],
+          "times_min": {
+            "CNC-01": 8.8,
+            "CNC-02": 9.5,
+            "CNC-03": 9.24
+          }
+        },
+        {
+          "seq": 20,
+          "code": "OP20",
+          "name": "型腔/孔系精加工",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-02",
+            "CNC-03",
+            "CNC-04"
+          ],
+          "times_min": {
+            "CNC-02": 11.76,
+            "CNC-03": 12.0,
+            "CNC-04": 12.36
+          }
+        },
+        {
+          "seq": 30,
+          "code": "OP30",
+          "name": "三坐标尺寸检测",
+          "resource_type": "CMM",
+          "eligible": [
+            "CMM-01"
+          ],
+          "times_min": {
+            "CMM-01": 3.28
+          }
+        },
+        {
+          "seq": 40,
+          "code": "OP40",
+          "name": "成品输送与入库交接",
+          "resource_type": "CONVEYOR",
+          "eligible": [
+            "CONV-01"
+          ],
+          "times_min": {
+            "CONV-01": 2.0
+          }
+        }
+      ],
+      "due_min": 310
+    },
+    {
+      "order_id": "WO-1003",
+      "family": "F-B",
+      "qty": 5,
+      "priority": "NORMAL",
+      "due_slot": 205,
+      "customer": "江南传动",
+      "product": "GBX-180 减速箱端盖",
+      "description": "端盖类薄壁件，钻孔与精铣节拍较短",
+      "setup_family": "B",
+      "operations": [
+        {
+          "seq": 10,
+          "code": "OP10",
+          "name": "基准面粗铣",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-01",
+            "CNC-02",
+            "CNC-03"
+          ],
+          "times_min": {
+            "CNC-01": 14.0,
+            "CNC-02": 15.12,
+            "CNC-03": 14.7
+          }
+        },
+        {
+          "seq": 20,
+          "code": "OP20",
+          "name": "型腔/孔系精加工",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-02",
+            "CNC-03",
+            "CNC-04"
+          ],
+          "times_min": {
+            "CNC-02": 11.76,
+            "CNC-03": 12.0,
+            "CNC-04": 12.36
+          }
+        },
+        {
+          "seq": 30,
+          "code": "OP30",
+          "name": "三坐标尺寸检测",
+          "resource_type": "CMM",
+          "eligible": [
+            "CMM-01"
+          ],
+          "times_min": {
+            "CMM-01": 4.75
+          }
+        },
+        {
+          "seq": 40,
+          "code": "OP40",
+          "name": "成品输送与入库交接",
+          "resource_type": "CONVEYOR",
+          "eligible": [
+            "CONV-01"
+          ],
+          "times_min": {
+            "CONV-01": 2.0
+          }
+        }
+      ],
+      "due_min": 205
+    },
+    {
+      "order_id": "WO-1004",
+      "family": "F-B",
+      "qty": 4,
+      "priority": "HIGH",
+      "due_slot": 120,
+      "customer": "东方风电",
+      "product": "GBX-180 减速箱端盖",
+      "description": "端盖类薄壁件，钻孔与精铣节拍较短",
+      "setup_family": "B",
+      "operations": [
+        {
+          "seq": 10,
+          "code": "OP10",
+          "name": "基准面粗铣",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-01",
+            "CNC-02",
+            "CNC-03"
+          ],
+          "times_min": {
+            "CNC-01": 11.2,
+            "CNC-02": 12.1,
+            "CNC-03": 11.76
+          }
+        },
+        {
+          "seq": 20,
+          "code": "OP20",
+          "name": "型腔/孔系精加工",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-02",
+            "CNC-03",
+            "CNC-04"
+          ],
+          "times_min": {
+            "CNC-02": 9.41,
+            "CNC-03": 9.6,
+            "CNC-04": 9.89
+          }
+        },
+        {
+          "seq": 30,
+          "code": "OP30",
+          "name": "三坐标尺寸检测",
+          "resource_type": "CMM",
+          "eligible": [
+            "CMM-01"
+          ],
+          "times_min": {
+            "CMM-01": 3.8
+          }
+        },
+        {
+          "seq": 40,
+          "code": "OP40",
+          "name": "成品输送与入库交接",
+          "resource_type": "CONVEYOR",
+          "eligible": [
+            "CONV-01"
+          ],
+          "times_min": {
+            "CONV-01": 2.0
+          }
+        }
+      ],
+      "due_min": 120
+    },
+    {
+      "order_id": "WO-1005",
+      "family": "F-C",
+      "qty": 6,
+      "priority": "NORMAL",
+      "due_slot": 360,
+      "customer": "海港机械",
+      "product": "FLG-260 输出法兰",
+      "description": "法兰盘类零件，精加工与检测占比较高",
+      "setup_family": "C",
+      "operations": [
+        {
+          "seq": 10,
+          "code": "OP10",
+          "name": "基准面粗铣",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-01",
+            "CNC-02",
+            "CNC-03"
+          ],
+          "times_min": {
+            "CNC-01": 12.0,
+            "CNC-02": 12.96,
+            "CNC-03": 12.6
+          }
+        },
+        {
+          "seq": 20,
+          "code": "OP20",
+          "name": "型腔/孔系精加工",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-02",
+            "CNC-03",
+            "CNC-04"
+          ],
+          "times_min": {
+            "CNC-02": 18.82,
+            "CNC-03": 19.2,
+            "CNC-04": 19.78
+          }
+        },
+        {
+          "seq": 30,
+          "code": "OP30",
+          "name": "三坐标尺寸检测",
+          "resource_type": "CMM",
+          "eligible": [
+            "CMM-01"
+          ],
+          "times_min": {
+            "CMM-01": 4.8
+          }
+        },
+        {
+          "seq": 40,
+          "code": "OP40",
+          "name": "成品输送与入库交接",
+          "resource_type": "CONVEYOR",
+          "eligible": [
+            "CONV-01"
+          ],
+          "times_min": {
+            "CONV-01": 2.0
+          }
+        }
+      ],
+      "due_min": 360
+    },
+    {
+      "order_id": "WO-1006",
+      "family": "F-C",
+      "qty": 5,
+      "priority": "HIGH",
+      "due_slot": 260,
+      "customer": "北方重装",
+      "product": "FLG-260 输出法兰",
+      "description": "法兰盘类零件，精加工与检测占比较高",
+      "setup_family": "C",
+      "operations": [
+        {
+          "seq": 10,
+          "code": "OP10",
+          "name": "基准面粗铣",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-01",
+            "CNC-02",
+            "CNC-03"
+          ],
+          "times_min": {
+            "CNC-01": 10.0,
+            "CNC-02": 10.8,
+            "CNC-03": 10.5
+          }
+        },
+        {
+          "seq": 20,
+          "code": "OP20",
+          "name": "型腔/孔系精加工",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-02",
+            "CNC-03",
+            "CNC-04"
+          ],
+          "times_min": {
+            "CNC-02": 15.68,
+            "CNC-03": 16.0,
+            "CNC-04": 16.48
+          }
+        },
+        {
+          "seq": 30,
+          "code": "OP30",
+          "name": "三坐标尺寸检测",
+          "resource_type": "CMM",
+          "eligible": [
+            "CMM-01"
+          ],
+          "times_min": {
+            "CMM-01": 4.0
+          }
+        },
+        {
+          "seq": 40,
+          "code": "OP40",
+          "name": "成品输送与入库交接",
+          "resource_type": "CONVEYOR",
+          "eligible": [
+            "CONV-01"
+          ],
+          "times_min": {
+            "CONV-01": 2.0
+          }
+        }
+      ],
+      "due_min": 260
+    },
+    {
+      "order_id": "WO-1007",
+      "family": "F-D",
+      "qty": 4,
+      "priority": "NORMAL",
+      "due_slot": 420,
+      "customer": "西南冶金",
+      "product": "SHF-120 花键轴套",
+      "description": "轴套类零件，基准铣削时间长、检测项目多",
+      "setup_family": "D",
+      "operations": [
+        {
+          "seq": 10,
+          "code": "OP10",
+          "name": "基准面粗铣",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-01",
+            "CNC-02",
+            "CNC-03"
+          ],
+          "times_min": {
+            "CNC-01": 12.0,
+            "CNC-02": 12.96,
+            "CNC-03": 12.6
+          }
+        },
+        {
+          "seq": 20,
+          "code": "OP20",
+          "name": "型腔/孔系精加工",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-02",
+            "CNC-03",
+            "CNC-04"
+          ],
+          "times_min": {
+            "CNC-02": 10.19,
+            "CNC-03": 10.4,
+            "CNC-04": 10.71
+          }
+        },
+        {
+          "seq": 30,
+          "code": "OP30",
+          "name": "三坐标尺寸检测",
+          "resource_type": "CMM",
+          "eligible": [
+            "CMM-01"
+          ],
+          "times_min": {
+            "CMM-01": 4.4
+          }
+        },
+        {
+          "seq": 40,
+          "code": "OP40",
+          "name": "成品输送与入库交接",
+          "resource_type": "CONVEYOR",
+          "eligible": [
+            "CONV-01"
+          ],
+          "times_min": {
+            "CONV-01": 2.0
+          }
+        }
+      ],
+      "due_min": 420
+    },
+    {
+      "order_id": "WO-1008",
+      "family": "F-D",
+      "qty": 5,
+      "priority": "HIGH",
+      "due_slot": 300,
+      "customer": "长江船机",
+      "product": "SHF-120 花键轴套",
+      "description": "轴套类零件，基准铣削时间长、检测项目多",
+      "setup_family": "D",
+      "operations": [
+        {
+          "seq": 10,
+          "code": "OP10",
+          "name": "基准面粗铣",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-01",
+            "CNC-02",
+            "CNC-03"
+          ],
+          "times_min": {
+            "CNC-01": 15.0,
+            "CNC-02": 16.2,
+            "CNC-03": 15.75
+          }
+        },
+        {
+          "seq": 20,
+          "code": "OP20",
+          "name": "型腔/孔系精加工",
+          "resource_type": "CNC",
+          "eligible": [
+            "CNC-02",
+            "CNC-03",
+            "CNC-04"
+          ],
+          "times_min": {
+            "CNC-02": 12.74,
+            "CNC-03": 13.0,
+            "CNC-04": 13.39
+          }
+        },
+        {
+          "seq": 30,
+          "code": "OP30",
+          "name": "三坐标尺寸检测",
+          "resource_type": "CMM",
+          "eligible": [
+            "CMM-01"
+          ],
+          "times_min": {
+            "CMM-01": 5.5
+          }
+        },
+        {
+          "seq": 40,
+          "code": "OP40",
+          "name": "成品输送与入库交接",
+          "resource_type": "CONVEYOR",
+          "eligible": [
+            "CONV-01"
+          ],
+          "times_min": {
+            "CONV-01": 2.0
+          }
+        }
+      ],
+      "due_min": 300
+    }
+  ],
+  "warehouse_tasks": [
+    {
+      "task_id": "WH-T01",
+      "type": "OUTBOUND",
+      "order_id": "WO-1001",
+      "item": "GBX-220 成品",
+      "qty": 6,
+      "pickup": "WH-A",
+      "dropoff": "CONV-OUT",
+      "urgent": true,
+      "deadline_slot": 2,
+      "pickup_xy_m": [
+        31.5,
+        4.2
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.68,
+      "distance_m": 4.8
+    },
+    {
+      "task_id": "WH-T02",
+      "type": "INBOUND",
+      "order_id": "WO-1002",
+      "item": "GBX-220 半成品",
+      "qty": 4,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-B",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        36.0,
+        4.2
+      ],
+      "service_min": 1.52,
+      "distance_m": 20.1
+    },
+    {
+      "task_id": "WH-T03",
+      "type": "INBOUND",
+      "order_id": "WO-1003",
+      "item": "GBX-180 半成品",
+      "qty": 5,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-C",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        31.5,
+        6.4
+      ],
+      "service_min": 1.6,
+      "distance_m": 17.6
+    },
+    {
+      "task_id": "WH-T04",
+      "type": "OUTBOUND",
+      "order_id": "WO-1004",
+      "item": "GBX-180 成品",
+      "qty": 4,
+      "pickup": "WH-D",
+      "dropoff": "CONV-OUT",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        36.0,
+        6.4
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.52,
+      "distance_m": 11.5
+    },
+    {
+      "task_id": "WH-T05",
+      "type": "OUTBOUND",
+      "order_id": "WO-1006",
+      "item": "FLG-260 成品",
+      "qty": 5,
+      "pickup": "WH-C",
+      "dropoff": "CONV-OUT",
+      "urgent": true,
+      "deadline_slot": 4,
+      "pickup_xy_m": [
+        31.5,
+        6.4
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.6,
+      "distance_m": 7.0
+    },
+    {
+      "task_id": "WH-T06",
+      "type": "INBOUND",
+      "order_id": "WO-1005",
+      "item": "FLG-260 半成品",
+      "qty": 6,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-D",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        36.0,
+        6.4
+      ],
+      "service_min": 1.68,
+      "distance_m": 22.1
+    },
+    {
+      "task_id": "WH-T07",
+      "type": "INBOUND",
+      "order_id": "WO-1007",
+      "item": "SHF-120 半成品",
+      "qty": 4,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-A",
+      "urgent": true,
+      "deadline_slot": 6,
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        31.5,
+        4.2
+      ],
+      "service_min": 1.52,
+      "distance_m": 15.6
+    },
+    {
+      "task_id": "WH-T08",
+      "type": "OUTBOUND",
+      "order_id": "WO-1002",
+      "item": "GBX-220 成品",
+      "qty": 4,
+      "pickup": "WH-B",
+      "dropoff": "CONV-OUT",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        36.0,
+        4.2
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.52,
+      "distance_m": 9.3
+    },
+    {
+      "task_id": "WH-T09",
+      "type": "OUTBOUND",
+      "order_id": "WO-1006",
+      "item": "FLG-260 成品",
+      "qty": 5,
+      "pickup": "WH-A",
+      "dropoff": "CONV-OUT",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        31.5,
+        4.2
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.6,
+      "distance_m": 4.8
+    },
+    {
+      "task_id": "WH-T10",
+      "type": "INBOUND",
+      "order_id": "WO-1008",
+      "item": "SHF-120 半成品",
+      "qty": 5,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-C",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        31.5,
+        6.4
+      ],
+      "service_min": 1.6,
+      "distance_m": 17.6
+    },
+    {
+      "task_id": "WH-T11",
+      "type": "OUTBOUND",
+      "order_id": "WO-1008",
+      "item": "SHF-120 成品",
+      "qty": 5,
+      "pickup": "WH-D",
+      "dropoff": "CONV-OUT",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        36.0,
+        6.4
+      ],
+      "dropoff_xy_m": [
+        27.5,
+        3.4
+      ],
+      "service_min": 1.6,
+      "distance_m": 11.5
+    },
+    {
+      "task_id": "WH-T12",
+      "type": "INBOUND",
+      "order_id": "WO-1004",
+      "item": "GBX-180 半成品",
+      "qty": 4,
+      "pickup": "CONV-IN",
+      "dropoff": "WH-B",
+      "urgent": false,
+      "deadline_slot": 99,
+      "pickup_xy_m": [
+        16.0,
+        4.3
+      ],
+      "dropoff_xy_m": [
+        36.0,
+        4.2
+      ],
+      "service_min": 1.52,
+      "distance_m": 20.1
+    }
+  ],
+  "transport": {
+    "speed_m_per_min": 45.0,
+    "locations": {
+      "AGV-DEPOT": {
+        "x_m": 27.0,
+        "y_m": 4.2,
+        "label": "AGV 待命点"
+      },
+      "CONV-01": {
+        "x_m": 21.5,
+        "y_m": 4.3,
+        "label": "成品输送带中心"
+      },
+      "WH-A": {
+        "x_m": 31.5,
+        "y_m": 4.2,
+        "label": "仓库库区 WH-A"
+      },
+      "WH-B": {
+        "x_m": 36.0,
+        "y_m": 4.2,
+        "label": "仓库库区 WH-B"
+      },
+      "WH-C": {
+        "x_m": 31.5,
+        "y_m": 6.4,
+        "label": "仓库库区 WH-C"
+      },
+      "WH-D": {
+        "x_m": 36.0,
+        "y_m": 6.4,
+        "label": "仓库库区 WH-D"
+      },
+      "CONV-IN": {
+        "x_m": 16.0,
+        "y_m": 4.3,
+        "label": "成品输送带进料交接点"
+      },
+      "CONV-OUT": {
+        "x_m": 27.5,
+        "y_m": 3.4,
+        "label": "成品输送带出库装车点"
+      },
+      "CNC-01": {
+        "x_m": 10.5,
+        "y_m": 18.5,
+        "label": "CNC-01 CNC 加工中心"
+      },
+      "CNC-02": {
+        "x_m": 21.5,
+        "y_m": 18.5,
+        "label": "CNC-02 CNC 加工中心"
+      },
+      "CNC-03": {
+        "x_m": 10.5,
+        "y_m": 10.5,
+        "label": "CNC-03 CNC 加工中心"
+      },
+      "CNC-04": {
+        "x_m": 21.5,
+        "y_m": 10.5,
+        "label": "CNC-04 CNC 加工中心"
+      },
+      "CMM-01": {
+        "x_m": 10.5,
+        "y_m": 5.0,
+        "label": "CMM-01 三坐标质检站"
+      },
+      "RAW-BUF": {
+        "x_m": 4.0,
+        "y_m": 19.5,
+        "label": "原料缓冲区"
+      }
+    },
+    "matrix": {
+      "AGV-DEPOT": {
+        "AGV-DEPOT": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "CONV-01": {
+          "distance_m": 5.6,
+          "travel_min": 0.124
+        },
+        "WH-A": {
+          "distance_m": 4.5,
+          "travel_min": 0.1
+        },
+        "WH-B": {
+          "distance_m": 9.0,
+          "travel_min": 0.2
+        },
+        "WH-C": {
+          "distance_m": 6.7,
+          "travel_min": 0.149
+        },
+        "WH-D": {
+          "distance_m": 11.2,
+          "travel_min": 0.249
+        },
+        "CONV-IN": {
+          "distance_m": 11.1,
+          "travel_min": 0.247
+        },
+        "CONV-OUT": {
+          "distance_m": 1.3,
+          "travel_min": 0.029
+        },
+        "CNC-01": {
+          "distance_m": 30.8,
+          "travel_min": 0.684
+        },
+        "CNC-02": {
+          "distance_m": 19.8,
+          "travel_min": 0.44
+        },
+        "CNC-03": {
+          "distance_m": 22.8,
+          "travel_min": 0.507
+        },
+        "CNC-04": {
+          "distance_m": 11.8,
+          "travel_min": 0.262
+        },
+        "CMM-01": {
+          "distance_m": 17.3,
+          "travel_min": 0.384
+        },
+        "RAW-BUF": {
+          "distance_m": 38.3,
+          "travel_min": 0.851
+        }
+      },
+      "CONV-01": {
+        "AGV-DEPOT": {
+          "distance_m": 5.6,
+          "travel_min": 0.124
+        },
+        "CONV-01": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "WH-A": {
+          "distance_m": 10.1,
+          "travel_min": 0.224
+        },
+        "WH-B": {
+          "distance_m": 14.6,
+          "travel_min": 0.324
+        },
+        "WH-C": {
+          "distance_m": 12.1,
+          "travel_min": 0.269
+        },
+        "WH-D": {
+          "distance_m": 16.6,
+          "travel_min": 0.369
+        },
+        "CONV-IN": {
+          "distance_m": 5.5,
+          "travel_min": 0.122
+        },
+        "CONV-OUT": {
+          "distance_m": 6.9,
+          "travel_min": 0.153
+        },
+        "CNC-01": {
+          "distance_m": 25.2,
+          "travel_min": 0.56
+        },
+        "CNC-02": {
+          "distance_m": 14.2,
+          "travel_min": 0.316
+        },
+        "CNC-03": {
+          "distance_m": 17.2,
+          "travel_min": 0.382
+        },
+        "CNC-04": {
+          "distance_m": 6.2,
+          "travel_min": 0.138
+        },
+        "CMM-01": {
+          "distance_m": 11.7,
+          "travel_min": 0.26
+        },
+        "RAW-BUF": {
+          "distance_m": 32.7,
+          "travel_min": 0.727
+        }
+      },
+      "WH-A": {
+        "AGV-DEPOT": {
+          "distance_m": 4.5,
+          "travel_min": 0.1
+        },
+        "CONV-01": {
+          "distance_m": 10.1,
+          "travel_min": 0.224
+        },
+        "WH-A": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "WH-B": {
+          "distance_m": 4.5,
+          "travel_min": 0.1
+        },
+        "WH-C": {
+          "distance_m": 2.2,
+          "travel_min": 0.049
+        },
+        "WH-D": {
+          "distance_m": 6.7,
+          "travel_min": 0.149
+        },
+        "CONV-IN": {
+          "distance_m": 15.6,
+          "travel_min": 0.347
+        },
+        "CONV-OUT": {
+          "distance_m": 4.8,
+          "travel_min": 0.107
+        },
+        "CNC-01": {
+          "distance_m": 35.3,
+          "travel_min": 0.784
+        },
+        "CNC-02": {
+          "distance_m": 24.3,
+          "travel_min": 0.54
+        },
+        "CNC-03": {
+          "distance_m": 27.3,
+          "travel_min": 0.607
+        },
+        "CNC-04": {
+          "distance_m": 16.3,
+          "travel_min": 0.362
+        },
+        "CMM-01": {
+          "distance_m": 21.8,
+          "travel_min": 0.484
+        },
+        "RAW-BUF": {
+          "distance_m": 42.8,
+          "travel_min": 0.951
+        }
+      },
+      "WH-B": {
+        "AGV-DEPOT": {
+          "distance_m": 9.0,
+          "travel_min": 0.2
+        },
+        "CONV-01": {
+          "distance_m": 14.6,
+          "travel_min": 0.324
+        },
+        "WH-A": {
+          "distance_m": 4.5,
+          "travel_min": 0.1
+        },
+        "WH-B": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "WH-C": {
+          "distance_m": 6.7,
+          "travel_min": 0.149
+        },
+        "WH-D": {
+          "distance_m": 2.2,
+          "travel_min": 0.049
+        },
+        "CONV-IN": {
+          "distance_m": 20.1,
+          "travel_min": 0.447
+        },
+        "CONV-OUT": {
+          "distance_m": 9.3,
+          "travel_min": 0.207
+        },
+        "CNC-01": {
+          "distance_m": 39.8,
+          "travel_min": 0.884
+        },
+        "CNC-02": {
+          "distance_m": 28.8,
+          "travel_min": 0.64
+        },
+        "CNC-03": {
+          "distance_m": 31.8,
+          "travel_min": 0.707
+        },
+        "CNC-04": {
+          "distance_m": 20.8,
+          "travel_min": 0.462
+        },
+        "CMM-01": {
+          "distance_m": 26.3,
+          "travel_min": 0.584
+        },
+        "RAW-BUF": {
+          "distance_m": 47.3,
+          "travel_min": 1.051
+        }
+      },
+      "WH-C": {
+        "AGV-DEPOT": {
+          "distance_m": 6.7,
+          "travel_min": 0.149
+        },
+        "CONV-01": {
+          "distance_m": 12.1,
+          "travel_min": 0.269
+        },
+        "WH-A": {
+          "distance_m": 2.2,
+          "travel_min": 0.049
+        },
+        "WH-B": {
+          "distance_m": 6.7,
+          "travel_min": 0.149
+        },
+        "WH-C": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "WH-D": {
+          "distance_m": 4.5,
+          "travel_min": 0.1
+        },
+        "CONV-IN": {
+          "distance_m": 17.6,
+          "travel_min": 0.391
+        },
+        "CONV-OUT": {
+          "distance_m": 7.0,
+          "travel_min": 0.156
+        },
+        "CNC-01": {
+          "distance_m": 33.1,
+          "travel_min": 0.736
+        },
+        "CNC-02": {
+          "distance_m": 22.1,
+          "travel_min": 0.491
+        },
+        "CNC-03": {
+          "distance_m": 25.1,
+          "travel_min": 0.558
+        },
+        "CNC-04": {
+          "distance_m": 14.1,
+          "travel_min": 0.313
+        },
+        "CMM-01": {
+          "distance_m": 22.4,
+          "travel_min": 0.498
+        },
+        "RAW-BUF": {
+          "distance_m": 40.6,
+          "travel_min": 0.902
+        }
+      },
+      "WH-D": {
+        "AGV-DEPOT": {
+          "distance_m": 11.2,
+          "travel_min": 0.249
+        },
+        "CONV-01": {
+          "distance_m": 16.6,
+          "travel_min": 0.369
+        },
+        "WH-A": {
+          "distance_m": 6.7,
+          "travel_min": 0.149
+        },
+        "WH-B": {
+          "distance_m": 2.2,
+          "travel_min": 0.049
+        },
+        "WH-C": {
+          "distance_m": 4.5,
+          "travel_min": 0.1
+        },
+        "WH-D": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "CONV-IN": {
+          "distance_m": 22.1,
+          "travel_min": 0.491
+        },
+        "CONV-OUT": {
+          "distance_m": 11.5,
+          "travel_min": 0.256
+        },
+        "CNC-01": {
+          "distance_m": 37.6,
+          "travel_min": 0.836
+        },
+        "CNC-02": {
+          "distance_m": 26.6,
+          "travel_min": 0.591
+        },
+        "CNC-03": {
+          "distance_m": 29.6,
+          "travel_min": 0.658
+        },
+        "CNC-04": {
+          "distance_m": 18.6,
+          "travel_min": 0.413
+        },
+        "CMM-01": {
+          "distance_m": 26.9,
+          "travel_min": 0.598
+        },
+        "RAW-BUF": {
+          "distance_m": 45.1,
+          "travel_min": 1.002
+        }
+      },
+      "CONV-IN": {
+        "AGV-DEPOT": {
+          "distance_m": 11.1,
+          "travel_min": 0.247
+        },
+        "CONV-01": {
+          "distance_m": 5.5,
+          "travel_min": 0.122
+        },
+        "WH-A": {
+          "distance_m": 15.6,
+          "travel_min": 0.347
+        },
+        "WH-B": {
+          "distance_m": 20.1,
+          "travel_min": 0.447
+        },
+        "WH-C": {
+          "distance_m": 17.6,
+          "travel_min": 0.391
+        },
+        "WH-D": {
+          "distance_m": 22.1,
+          "travel_min": 0.491
+        },
+        "CONV-IN": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "CONV-OUT": {
+          "distance_m": 12.4,
+          "travel_min": 0.276
+        },
+        "CNC-01": {
+          "distance_m": 19.7,
+          "travel_min": 0.438
+        },
+        "CNC-02": {
+          "distance_m": 19.7,
+          "travel_min": 0.438
+        },
+        "CNC-03": {
+          "distance_m": 11.7,
+          "travel_min": 0.26
+        },
+        "CNC-04": {
+          "distance_m": 11.7,
+          "travel_min": 0.26
+        },
+        "CMM-01": {
+          "distance_m": 6.2,
+          "travel_min": 0.138
+        },
+        "RAW-BUF": {
+          "distance_m": 27.2,
+          "travel_min": 0.604
+        }
+      },
+      "CONV-OUT": {
+        "AGV-DEPOT": {
+          "distance_m": 1.3,
+          "travel_min": 0.029
+        },
+        "CONV-01": {
+          "distance_m": 6.9,
+          "travel_min": 0.153
+        },
+        "WH-A": {
+          "distance_m": 4.8,
+          "travel_min": 0.107
+        },
+        "WH-B": {
+          "distance_m": 9.3,
+          "travel_min": 0.207
+        },
+        "WH-C": {
+          "distance_m": 7.0,
+          "travel_min": 0.156
+        },
+        "WH-D": {
+          "distance_m": 11.5,
+          "travel_min": 0.256
+        },
+        "CONV-IN": {
+          "distance_m": 12.4,
+          "travel_min": 0.276
+        },
+        "CONV-OUT": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "CNC-01": {
+          "distance_m": 32.1,
+          "travel_min": 0.713
+        },
+        "CNC-02": {
+          "distance_m": 21.1,
+          "travel_min": 0.469
+        },
+        "CNC-03": {
+          "distance_m": 24.1,
+          "travel_min": 0.536
+        },
+        "CNC-04": {
+          "distance_m": 13.1,
+          "travel_min": 0.291
+        },
+        "CMM-01": {
+          "distance_m": 18.6,
+          "travel_min": 0.413
+        },
+        "RAW-BUF": {
+          "distance_m": 39.6,
+          "travel_min": 0.88
+        }
+      },
+      "CNC-01": {
+        "AGV-DEPOT": {
+          "distance_m": 30.8,
+          "travel_min": 0.684
+        },
+        "CONV-01": {
+          "distance_m": 25.2,
+          "travel_min": 0.56
+        },
+        "WH-A": {
+          "distance_m": 35.3,
+          "travel_min": 0.784
+        },
+        "WH-B": {
+          "distance_m": 39.8,
+          "travel_min": 0.884
+        },
+        "WH-C": {
+          "distance_m": 33.1,
+          "travel_min": 0.736
+        },
+        "WH-D": {
+          "distance_m": 37.6,
+          "travel_min": 0.836
+        },
+        "CONV-IN": {
+          "distance_m": 19.7,
+          "travel_min": 0.438
+        },
+        "CONV-OUT": {
+          "distance_m": 32.1,
+          "travel_min": 0.713
+        },
+        "CNC-01": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "CNC-02": {
+          "distance_m": 11.0,
+          "travel_min": 0.244
+        },
+        "CNC-03": {
+          "distance_m": 8.0,
+          "travel_min": 0.178
+        },
+        "CNC-04": {
+          "distance_m": 19.0,
+          "travel_min": 0.422
+        },
+        "CMM-01": {
+          "distance_m": 13.5,
+          "travel_min": 0.3
+        },
+        "RAW-BUF": {
+          "distance_m": 7.5,
+          "travel_min": 0.167
+        }
+      },
+      "CNC-02": {
+        "AGV-DEPOT": {
+          "distance_m": 19.8,
+          "travel_min": 0.44
+        },
+        "CONV-01": {
+          "distance_m": 14.2,
+          "travel_min": 0.316
+        },
+        "WH-A": {
+          "distance_m": 24.3,
+          "travel_min": 0.54
+        },
+        "WH-B": {
+          "distance_m": 28.8,
+          "travel_min": 0.64
+        },
+        "WH-C": {
+          "distance_m": 22.1,
+          "travel_min": 0.491
+        },
+        "WH-D": {
+          "distance_m": 26.6,
+          "travel_min": 0.591
+        },
+        "CONV-IN": {
+          "distance_m": 19.7,
+          "travel_min": 0.438
+        },
+        "CONV-OUT": {
+          "distance_m": 21.1,
+          "travel_min": 0.469
+        },
+        "CNC-01": {
+          "distance_m": 11.0,
+          "travel_min": 0.244
+        },
+        "CNC-02": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "CNC-03": {
+          "distance_m": 19.0,
+          "travel_min": 0.422
+        },
+        "CNC-04": {
+          "distance_m": 8.0,
+          "travel_min": 0.178
+        },
+        "CMM-01": {
+          "distance_m": 24.5,
+          "travel_min": 0.544
+        },
+        "RAW-BUF": {
+          "distance_m": 18.5,
+          "travel_min": 0.411
+        }
+      },
+      "CNC-03": {
+        "AGV-DEPOT": {
+          "distance_m": 22.8,
+          "travel_min": 0.507
+        },
+        "CONV-01": {
+          "distance_m": 17.2,
+          "travel_min": 0.382
+        },
+        "WH-A": {
+          "distance_m": 27.3,
+          "travel_min": 0.607
+        },
+        "WH-B": {
+          "distance_m": 31.8,
+          "travel_min": 0.707
+        },
+        "WH-C": {
+          "distance_m": 25.1,
+          "travel_min": 0.558
+        },
+        "WH-D": {
+          "distance_m": 29.6,
+          "travel_min": 0.658
+        },
+        "CONV-IN": {
+          "distance_m": 11.7,
+          "travel_min": 0.26
+        },
+        "CONV-OUT": {
+          "distance_m": 24.1,
+          "travel_min": 0.536
+        },
+        "CNC-01": {
+          "distance_m": 8.0,
+          "travel_min": 0.178
+        },
+        "CNC-02": {
+          "distance_m": 19.0,
+          "travel_min": 0.422
+        },
+        "CNC-03": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "CNC-04": {
+          "distance_m": 11.0,
+          "travel_min": 0.244
+        },
+        "CMM-01": {
+          "distance_m": 5.5,
+          "travel_min": 0.122
+        },
+        "RAW-BUF": {
+          "distance_m": 15.5,
+          "travel_min": 0.344
+        }
+      },
+      "CNC-04": {
+        "AGV-DEPOT": {
+          "distance_m": 11.8,
+          "travel_min": 0.262
+        },
+        "CONV-01": {
+          "distance_m": 6.2,
+          "travel_min": 0.138
+        },
+        "WH-A": {
+          "distance_m": 16.3,
+          "travel_min": 0.362
+        },
+        "WH-B": {
+          "distance_m": 20.8,
+          "travel_min": 0.462
+        },
+        "WH-C": {
+          "distance_m": 14.1,
+          "travel_min": 0.313
+        },
+        "WH-D": {
+          "distance_m": 18.6,
+          "travel_min": 0.413
+        },
+        "CONV-IN": {
+          "distance_m": 11.7,
+          "travel_min": 0.26
+        },
+        "CONV-OUT": {
+          "distance_m": 13.1,
+          "travel_min": 0.291
+        },
+        "CNC-01": {
+          "distance_m": 19.0,
+          "travel_min": 0.422
+        },
+        "CNC-02": {
+          "distance_m": 8.0,
+          "travel_min": 0.178
+        },
+        "CNC-03": {
+          "distance_m": 11.0,
+          "travel_min": 0.244
+        },
+        "CNC-04": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "CMM-01": {
+          "distance_m": 16.5,
+          "travel_min": 0.367
+        },
+        "RAW-BUF": {
+          "distance_m": 26.5,
+          "travel_min": 0.589
+        }
+      },
+      "CMM-01": {
+        "AGV-DEPOT": {
+          "distance_m": 17.3,
+          "travel_min": 0.384
+        },
+        "CONV-01": {
+          "distance_m": 11.7,
+          "travel_min": 0.26
+        },
+        "WH-A": {
+          "distance_m": 21.8,
+          "travel_min": 0.484
+        },
+        "WH-B": {
+          "distance_m": 26.3,
+          "travel_min": 0.584
+        },
+        "WH-C": {
+          "distance_m": 22.4,
+          "travel_min": 0.498
+        },
+        "WH-D": {
+          "distance_m": 26.9,
+          "travel_min": 0.598
+        },
+        "CONV-IN": {
+          "distance_m": 6.2,
+          "travel_min": 0.138
+        },
+        "CONV-OUT": {
+          "distance_m": 18.6,
+          "travel_min": 0.413
+        },
+        "CNC-01": {
+          "distance_m": 13.5,
+          "travel_min": 0.3
+        },
+        "CNC-02": {
+          "distance_m": 24.5,
+          "travel_min": 0.544
+        },
+        "CNC-03": {
+          "distance_m": 5.5,
+          "travel_min": 0.122
+        },
+        "CNC-04": {
+          "distance_m": 16.5,
+          "travel_min": 0.367
+        },
+        "CMM-01": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        },
+        "RAW-BUF": {
+          "distance_m": 21.0,
+          "travel_min": 0.467
+        }
+      },
+      "RAW-BUF": {
+        "AGV-DEPOT": {
+          "distance_m": 38.3,
+          "travel_min": 0.851
+        },
+        "CONV-01": {
+          "distance_m": 32.7,
+          "travel_min": 0.727
+        },
+        "WH-A": {
+          "distance_m": 42.8,
+          "travel_min": 0.951
+        },
+        "WH-B": {
+          "distance_m": 47.3,
+          "travel_min": 1.051
+        },
+        "WH-C": {
+          "distance_m": 40.6,
+          "travel_min": 0.902
+        },
+        "WH-D": {
+          "distance_m": 45.1,
+          "travel_min": 1.002
+        },
+        "CONV-IN": {
+          "distance_m": 27.2,
+          "travel_min": 0.604
+        },
+        "CONV-OUT": {
+          "distance_m": 39.6,
+          "travel_min": 0.88
+        },
+        "CNC-01": {
+          "distance_m": 7.5,
+          "travel_min": 0.167
+        },
+        "CNC-02": {
+          "distance_m": 18.5,
+          "travel_min": 0.411
+        },
+        "CNC-03": {
+          "distance_m": 15.5,
+          "travel_min": 0.344
+        },
+        "CNC-04": {
+          "distance_m": 26.5,
+          "travel_min": 0.589
+        },
+        "CMM-01": {
+          "distance_m": 21.0,
+          "travel_min": 0.467
+        },
+        "RAW-BUF": {
+          "distance_m": 0.0,
+          "travel_min": 0.0
+        }
+      }
+    }
+  },
+  "kpi_baseline": {
+    "planned_orders": 8,
+    "planned_pieces": 39,
+    "warehouse_tasks": 12,
+    "cnc_count": 4,
+    "sensor_count": 13
+  }
+}

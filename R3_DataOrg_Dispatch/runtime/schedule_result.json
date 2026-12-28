@@ -1,0 +1,66 @@
+{
+  "module": "schedule_optimizer",
+  "summary": {
+    "task": "production_schedule",
+    "objective": "minimize makespan under fixed A* process routes (list-schedule decoder)",
+    "algorithm": "A* over order permutations with admissible machine-load / job-chain lower bound",
+    "disabled_machines": [],
+    "astar_sequence": [
+      "WO-1002",
+      "WO-1005",
+      "WO-1004",
+      "WO-1001",
+      "WO-1003",
+      "WO-1008",
+      "WO-1006",
+      "WO-1007"
+    ],
+    "baseline_sequence": [
+      "WO-1004",
+      "WO-1001",
+      "WO-1003",
+      "WO-1006",
+      "WO-1008",
+      "WO-1002",
+      "WO-1005",
+      "WO-1007"
+    ],
+    "astar_makespan_min": 71.04,
+    "baseline_makespan_min": 76.79,
+    "saving_min": 5.75,
+    "improvement_pct": 7.49,
+    "astar_total_tardiness_min": 0.0,
+    "baseline_total_tardiness_min": 0.0,
+    "astar_stats": {
+      "expanded": 3573,
+      "generated": 8872,
+      "pushed": 7917,
+      "reopened": 0,
+      "max_frontier": 4346,
+      "elapsed_ms": 62.51,
+      "optimal": true
+    },
+    "optimality_note": "strictly better than greedy incumbent (A* optimal under list-schedule decoder)",
+    "rows": 32
+  },
+  "astar_sequence": [
+    "WO-1002",
+    "WO-1005",
+    "WO-1004",
+    "WO-1001",
+    "WO-1003",
+    "WO-1008",
+    "WO-1006",
+    "WO-1007"
+  ],
+  "baseline_sequence": [
+    "WO-1004",
+    "WO-1001",
+    "WO-1003",
+    "WO-1006",
+    "WO-1008",
+    "WO-1002",
+    "WO-1005",
+    "WO-1007"
+  ]
+}

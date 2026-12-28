@@ -1,0 +1,68 @@
+{
+  "schema": "capstone3.road_astar.v1",
+  "generated_at": "2026-12-28T16:31:27+08:00",
+  "start": "AGV-DEPOT",
+  "goal": "WH-D",
+  "found": true,
+  "cost_s": 16.548,
+  "length_m": 11.274,
+  "raw_path": [
+    "AGV-DEPOT",
+    "J05",
+    "J08",
+    "J04",
+    "R10",
+    "WH-A",
+    "WH-B",
+    "WH-D"
+  ],
+  "raw_length_m": 11.274,
+  "stats": {
+    "expanded": 15,
+    "generated": 16,
+    "pushed": 17,
+    "reopened": 0,
+    "max_frontier": 7,
+    "elapsed_ms": 0.05,
+    "optimal": true
+  },
+  "raw_cost_s": 16.548,
+  "smoothed_path": [
+    "AGV-DEPOT",
+    "J05",
+    "R10",
+    "WH-B",
+    "WH-D"
+  ],
+  "smoothed_points_m": [
+    [
+      27.0,
+      4.2
+    ],
+    [
+      27.002,
+      4.275
+    ],
+    [
+      30.0,
+      4.2
+    ],
+    [
+      36.0,
+      4.2
+    ],
+    [
+      36.0,
+      6.4
+    ]
+  ],
+  "smoothed_length_m": 11.274,
+  "smoothing": {
+    "method": "graph_shortcut+collinear_merge",
+    "collinear_removed": 3,
+    "shortcuts_applied": 0,
+    "corner_tol_m": 0.02,
+    "raw_waypoints": 8,
+    "smoothed_waypoints": 5
+  }
+}
