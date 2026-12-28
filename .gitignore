@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 临时与备份文件
+*.tmp
+*.bak
+*.log
+~$*
+*.dwl
+*.dwl2
+*.ac$
+
+# 系统文件
+.DS_Store
+Thumbs.db
